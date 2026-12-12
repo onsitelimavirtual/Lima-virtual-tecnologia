@@ -1,0 +1,15 @@
+LIMA VIRTUAL CURSOS — RELEASE GATE QA
+Data: 29/11/2026
+STATUS: NÃO APROVADO PARA LANÇAMENTO COMERCIAL COMO PLATAFORMA DE ACESSO PAGO.
+
+Este pacote inclui o relatório técnico/comercial:
+QA_Auditoria_Comercial_Lima_Virtual_Cursos_2026-11-29.md
+
+Resumo:
+- ZIP e manifesto SHA-256 do pacote-base validados.
+- 5 arquivos JavaScript e 17 blocos inline passaram na verificação de sintaxe.
+- 6 tabelas LVC consultadas com RLS e políticas.
+- Bloqueadores: requireEnrollment=false, ausência de checkout/webhook confirmado para Programação Assistida por IA, documentos legais em minuta e certificado demonstrativo.
+- Teste visual em navegador não executado (Chromium não instalado).
+- Nenhuma alteração foi feita no banco Supabase durante a auditoria.
+Use o relatório completo e feche os gates comerciais antes de cobrar alunos.

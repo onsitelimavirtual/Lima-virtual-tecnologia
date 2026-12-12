@@ -1,0 +1,23 @@
+ACADEMIA LIMA VIRTUAL — QA PRÉ-RELEASE 1.0
+
+Resultado: PACOTE DE IMPLEMENTAÇÃO PRELIMINAR — NÃO HOMOLOGADO PARA VENDA.
+
+Verificações executadas nesta entrega:
+- [x] Arquivo ZIP de origem extraído e inventariado.
+- [x] Cursos e recursos originais preservados no diretório de trabalho.
+- [x] Portal institucional renomeado sem substituir os destinos dos cursos existentes.
+- [x] Novo curso adicionado como página curricular de apresentação.
+- [x] Carga horária e módulos identificados como proposta de 100h.
+- [x] Migration aditiva criada; curso fica em estado draft.
+- [x] Fluxo genérico de progresso/certificado exige matrícula ativa para cursos LVC.
+- [x] Fluxo IA Estendida explicitamente preservado como exceção.
+- [ ] Migration executada em Supabase remoto.
+- [ ] Testes RLS/RPC executados em ambiente de staging.
+- [ ] Checkout/webhook integrado e testado.
+- [ ] Conteúdo integral e avaliações produzidos.
+- [ ] Testes visuais em navegador desktop/Android.
+- [ ] QA comercial, LGPD e termos concluídos.
+
+Atenção: o QA anterior do pacote-base classificava a plataforma como não aprovada para lançamento comercial pago. Esta entrega não encerra os bloqueadores históricos. Consulte QA_Auditoria_Comercial_Lima_Virtual_Cursos_2026-11-29.md e CHECKLIST_VALIDACAO_COMERCIAL.md.
+
+Nenhuma alteração foi aplicada ao Supabase remoto nem publicada em hospedagem nesta execução.

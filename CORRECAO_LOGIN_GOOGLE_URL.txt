@@ -1,0 +1,23 @@
+CORREÇÃO — LOGIN GOOGLE / REDIRECIONAMENTO
+Data: 29/11/2026
+
+Pacote completo Lima Virtual Cursos — pré-release de validação comercial.
+
+Alteração:
+- Atualizado o curso Inteligência Artificial Estendida V5.9 no caminho:
+  cursos/Inteligencia_Artificial_Estendida_V5.9.html
+- Removido o endereço antigo fixo de retorno OAuth:
+  https://onsitelimavirtual.github.io/Curso_IA_Estendida/profissional.html
+- O código usa agora a URL da página atual, calculada por:
+  location.origin + location.pathname
+- Cadastro, login, confirmação e recuperação de senha passam a redirecionar para a página atual do curso.
+
+Endereço atual do portal:
+https://onsitelimavirtual.github.io/lima-virtual-cursos/
+
+Endereço do curso no portal:
+https://onsitelimavirtual.github.io/lima-virtual-cursos/cursos/Inteligencia_Artificial_Estendida_V5.9.html
+
+Este ZIP contém os arquivos completos do pacote de pré-release, com a correção incorporada. O pacote ainda precisa ser enviado/publicado na branch de GitHub Pages para que a alteração entre no site. Após publicar, confirmar a URL nova em Supabase Authentication > URL Configuration > Redirect URLs e testar Google OAuth em navegador real.
+
+Não foram alteradas credenciais, segredo de OAuth, banco de dados, políticas RLS ou webhook.

@@ -1,0 +1,23 @@
+LIMA VIRTUAL CURSOS — INTEGRAÇÃO EDUCACIONAL WRITE AND BACK 5.2
+
+ESTRUTURA
+- index.html: página principal do catálogo.
+- cursos/Programacao_Assistida_por_IA_100h.html: curso e laboratório de prompts.
+- cursos/write-and-back-educacional.html: edição educacional Write and Back 5.2.
+- cursos/Inteligencia_Artificial_Estendida_V5.9.html: curso independente de IA Estendida.
+- assets/: identidade visual do portal.
+
+REGRA DE LICENÇA
+1. A edição educacional do Write and Back é disponibilizada sem cobrança individual para realizar as atividades do curso Programação Assistida por IA.
+2. O uso educacional não transfere propriedade intelectual e não autoriza redistribuição, revenda ou sublicenciamento.
+3. A edição comercial PRO permanece separada e sujeita à licença paga vigente.
+4. O acesso educacional é iniciado pelo botão no ambiente do curso. A sessão local dura até 8 horas; o estudante pode reabri-la pelo curso.
+
+LIMITAÇÃO DE SEGURANÇA
+Este pacote é composto por HTML estático. A sessão local é um controle de fluxo/experiência, não autenticação de matrícula forte: pode ser inspecionada ou alterada no navegador e o portal não valida matrícula nem conclusão em servidor. Para impor acesso somente a alunos ativos e revogar automaticamente ao término, conectar a matrícula a backend autenticado (por exemplo, Supabase Auth + tabela de matrículas + função de entitlement) e servir/autorizar o recurso por esse backend. Não anunciar a sessão local como proteção inviolável.
+
+PUBLICAÇÃO
+Manter a estrutura de pastas. Publicar index.html na raiz do GitHub Pages. O curso de programação e o arquivo educacional precisam permanecer juntos em /cursos/. O curso de IA Estendida permanece independente.
+
+COPYRIGHT
+Write and Back PRO 5.2.0 é mantido como produto comercial independente. O arquivo comercial original não está incluído no diretório publicado do curso.

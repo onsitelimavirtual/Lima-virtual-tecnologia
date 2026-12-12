@@ -1,0 +1,40 @@
+ACADEMIA LIMA VIRTUAL — TECNOLOGIA E EDUCAÇÃO | PACOTE DE IMPLEMENTAÇÃO 1.0
+
+Este pacote preserva o portal e os cursos independentes e adiciona autenticação, solicitações de matrícula, sincronização de progresso, console administrativa e certificado verificável.
+
+Comece por LEIA-ME-PLATAFORMA-AUTENTICADA.md para arquitetura, configuração, transição e limites. QA detalhado: QA_LVC_Plataforma_Autenticada.txt.
+
+Portal: index.html
+Console administrativa: lvc-admin.html (aparece após login para administrador)
+Verificação pública: validar-certificado.html
+Certificado imprimível: lvc-certificate.html?code=CODIGO
+Cursos: cursos/
+SQL migrations aplicadas: supabase/migrations/
+
+O Supabase já foi configurado no projeto conectado. O acesso restrito está em modo de transição para não bloquear alunos atuais; leia a seção “Acesso em transição” antes de alterar requireEnrollment.
+
+ATUALIZAÇÃO DO PACOTE
+- Portal inicial responsivo, com visual navy/ciano/dourado e acesso direto a Programação Assistida por IA (100h).
+- A página inicial anterior foi preservada como index-plataforma-autenticada.html.
+- Arquivos de cursos, recursos, scripts e migrações do pacote-base foram mantidos.
+
+
+QA DE RELEASE — 29/11/2026
+Status: NÃO APROVADO PARA LANÇAMENTO COMERCIAL COMO PLATAFORMA DE ACESSO PAGO. Consulte QA_Auditoria_Comercial_Lima_Virtual_Cursos_2026-11-29.md.
+
+
+BUILD PRÉ-RELEASE PARA VALIDAÇÃO COMERCIAL — 29/11/2026
+- requireEnrollment ativado nas páginas que invocam o guard.
+- Contas sem matrícula ativa poderão ser bloqueadas; testar ativação administrativa antes da publicação.
+- Checkout/webhook não foram integrados/verificados nesta entrega.
+- Contato de suporte/privacidade: onsite.limavirtual@gmail.com.
+- Consulte CHECKLIST_VALIDACAO_COMERCIAL.md. Não anunciar como aprovado para venda até fechar as pendências.
+- HTML estático não é protegido contra download direto.
+
+
+ACADEMIA LIMA VIRTUAL 1.0 — ATUALIZAÇÃO PRELIMINAR
+- Portal institucional atualizado para Academia Lima Virtual — Tecnologia e Educação.
+- Novo curso curricular: Desenvolvimento Web com Inteligência Artificial (100h), unificando Criação de Sites com IA e Desenvolvimento de Aplicações Web.
+- O novo curso está em preparação e sua linha no Supabase permanece draft até homologação.
+- Consulte ACADEMIA_LIMA_VIRTUAL_1.0_IMPLEMENTACAO.md e QA_ACADEMIA_LIMA_VIRTUAL_1.0.txt.
+- Não publicar como oferta paga antes de concluir os gates de conteúdo, migration, checkout, segurança e QA.

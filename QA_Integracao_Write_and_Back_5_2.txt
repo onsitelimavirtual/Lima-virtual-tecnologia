@@ -1,0 +1,24 @@
+LIMA VIRTUAL CURSOS — QA DE INTEGRAÇÃO WRITE AND BACK 5.2
+Data: 29/11/2026
+
+IMPLEMENTADO
+- Edição educacional separada derivada do Write and Back 5.2.0.
+- Termos da edição educacional inseridos na área de licença.
+- Acesso educacional gratuito para atividades do curso, por sessão local de até 8 horas.
+- Botão de abertura no curso Programação Assistida por IA.
+- PRO comercial original preservado sem alteração e separado do pacote publicado.
+- Corrigido o botão “Copiar prompt”: Clipboard API, fallback document.execCommand('copy') e seleção do texto como último recurso.
+- Atualizada a redação SEO do portal para “formação prática”.
+
+VALIDAÇÕES
+- Node.js --check executado nos 11 scripts inline do portal, curso de programação, edição educacional e curso IA Estendida: todos passaram.
+- Verificada a existência do destino relativo write-and-back-educacional.html.
+- Verificada a regra de validade máxima da sessão de 8 horas.
+- Comparação binária confirmou que a cópia comercial é idêntica ao arquivo Write and Back PRO 5.2.0 original.
+- ZIP validado por listagem e teste de integridade: sem erro de CRC.
+
+LIMITAÇÕES
+- Não foi executado teste real de navegador Android neste ambiente.
+- Clipboard API depende de contexto seguro/permissões; fallback tenta document.execCommand e seleciona o texto quando a cópia é bloqueada.
+- O curso atual é HTML estático, sem validação de matrícula em servidor. A sessão educacional não é autenticação forte e pode ser manipulada localmente.
+- Para acesso restrito a matriculados e revogação por término do curso, integrar autenticação e matrícula backend antes de anunciar controle de acesso seguro.

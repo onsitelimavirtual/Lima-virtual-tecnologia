@@ -1,0 +1,39 @@
+LIMA VIRTUAL CURSOS — RELATÓRIO DE QA E ENTREGA
+Data: 28/11/2026
+
+ARQUITETURA
+- Criada uma página principal independente: Lima Virtual Cursos.
+- Os cursos aparecem como duas ofertas separadas no catálogo.
+- Inteligência Artificial Estendida permanece em seu próprio arquivo e ambiente.
+- Programação Assistida por IA permanece em seu próprio arquivo e ambiente.
+- O curso de programação não está incorporado dentro do curso Inteligência Artificial Estendida.
+- Cada cartão tem ação “Acessar curso” e botão “Inscrição” com ícone de usuário/adicionar.
+
+IDENTIDADE VISUAL
+- Logomarca tecnológica com livro, circuitos, órbita e seta de evolução.
+- Marca aplicada no cabeçalho e no hero da página.
+- Paleta institucional azul-marinho, ciano/teal e dourado.
+- Layout responsivo para desktop e celular.
+
+INSCRIÇÃO
+- Botão de inscrição abre formulário de pré-cadastro com curso pré-selecionado.
+- Campos: nome e e-mail.
+- Envio prepara uma mensagem mailto para onsite.limavirtual@gmail.com.
+- A página informa que o pré-cadastro não confirma matrícula nem pagamento.
+- Não foram inventados links de checkout ou IDs de produtos.
+
+QA EXECUTADO
+- JavaScript do portal verificado com Node.js --check: sem erros de sintaxe.
+- Verificada a existência dos dois arquivos de curso e dos links relativos.
+- Confirmado que o arquivo de IA Estendida não contém o launcher/iframe de programação integrado.
+- Confirmado que o arquivo de programação contém o título próprio do curso.
+
+LIMITAÇÕES / PRÓXIMA ETAPA
+- Não foi realizado teste de navegador automatizado nem publicado no GitHub Pages.
+- O formulário depende do aplicativo de e-mail do usuário para concluir o envio.
+- Para matrícula automática, pagamento e provisionamento de acesso, será necessário integrar os links oficiais de checkout ou backend.
+- Antes da publicação, testar a extração do ZIP, os dois links de curso e o formulário em Android e desktop.
+
+AJUSTE EDITORIAL
+- Removida a expressão “formação tecnológica” do texto principal para evitar possível associação com graduação.
+- Texto atualizado para: “Formação prática para desenvolver competências, explorar a inteligência artificial e construir soluções digitais com propósito.”

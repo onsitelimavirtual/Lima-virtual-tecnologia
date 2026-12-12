@@ -1,0 +1,50 @@
+LIMA VIRTUAL CURSOS — QA DA CAMADA DE PLATAFORMA
+Versão: Integração autenticada v1.1
+Data: 29/11/2026
+
+IMPLEMENTADO
+- Preservado o pacote integrado anterior: portal, dois cursos independentes, currículo/flashcards/mapas/laboratório e Write and Back 5.2 educacional.
+- Portal integrado ao Supabase Auth: cadastro, login, recuperação, saída e solicitação de matrícula autenticada.
+- Solicitação de matrícula registrada com status pending; aluno não pode ativar a própria matrícula.
+- Console lvc-admin.html: fila de matrículas, ativação com expiração opcional, fila de certificados, emissão e revogação.
+- Programação Assistida por IA: sincronização remota do estado para matrícula ativa; localStorage permanece como fallback. Sincronização com debounce para reduzir chamadas durante digitação.
+- Pedido de certificado exige matrícula ativa e progresso remoto de 100%; emissão revalida progresso e matrícula e depende de aprovação administrativa.
+- Registro de certificado com código aleatório, QR Code e página pública de verificação.
+- Página lvc-certificate.html gera uma versão imprimível A4 paisagem; botão do navegador permite salvar como PDF.
+- IA Estendida V5.9 preservada; utiliza sua autenticação/licenciamento/certificação já existente.
+- Acesso estático mantido durante a transição (requireEnrollment=false) para evitar bloquear estudantes atuais.
+
+BACKEND REAL
+Projeto Supabase: piagfpnjiwpngbikkkfp (Painel-Lima-Virtual).
+Migrations aplicadas:
+1. lvc_courses_portal_enrollment_progress_certificate_v1
+2. lvc_certificate_request_requires_enrollment_progress_v1
+3. lvc_admin_console_queues_and_certificate_revocation_v1
+4. lvc_progress_rpc_only_and_certificate_issue_recheck_v1
+5. lvc_admins_self_read_policy_v1
+- RLS habilitada nas tabelas lvc_*.
+- Teste de privilégios: authenticated não possui INSERT/UPDATE direto em lvc_progress; SELECT permitido.
+- authenticated não possui INSERT direto em lvc_certificate_requests; pedido somente via RPC.
+- RPCs administrativas verificam membership em lvc_admins.
+- Administrador inicial provisionado a partir de iae_course_admins (1 conta).
+- Nenhuma service_role ou chave de webhook foi incluída no frontend.
+
+QA ESTÁTICO
+- 17 scripts inline em HTML verificados com Node.js --check: 0 erros.
+- Scripts lvc-platform.js e lvc-portal-auth.js verificados: 0 erros.
+- Links locais href/src: 0 destinos ausentes após inclusão dos materiais de apoio.
+- Links locais href/src: 0 destinos ausentes.
+- Advisor de segurança revisado: sem alerta de tabela lvc_* com RLS sem política; os avisos restantes referem-se a RPCs SECURITY DEFINER deliberadamente expostas, todas com verificação auth.uid/admin e acesso limitado (inclui verificação pública de certificado com dados mínimos).
+- ZIP final: teste CRC e inventário após empacotamento.
+
+LIMITAÇÕES / PENDÊNCIAS
+- Não foi executado teste real de navegador Android/Desktop nesta execução.
+- requireEnrollment permanece false até a migração/provisionamento de matrículas e teste de contas autorizadas e não autorizadas.
+- Kiwify para Programação Assistida por IA ainda depende do ID real do produto e validação do webhook; ativação administrativa disponível como etapa provisória.
+- HTML estático não protege o código-fonte contra download. Conteúdo privado deve migrar para backend/Storage com URL assinada para proteção forte.
+- A página de certificado gera impressão/PDF no navegador; assinatura manuscrita/institucional e revisão do emissor devem ser confirmadas antes da emissão comercial.
+- O portal e o curso IA Estendida ainda podem exigir login separado; o fluxo original de autenticação IA Estendida foi preservado para evitar regressão.
+- Revisar LGPD, termos, retenção, suporte, checkout e reembolso antes de venda em escala.
+
+STATUS
+MVP autenticado integrado ao Supabase, com matrícula pendente/ativa, progresso remoto e registro de certificados verificáveis. Adequado para piloto controlado após teste de campo; ainda não classificar como plataforma comercial plenamente escalável.
