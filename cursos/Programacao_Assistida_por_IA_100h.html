@@ -291,7 +291,7 @@ function editStudent(){let n=prompt("Como gostaria de ser identificado neste amb
 function showPage(p){document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));document.getElementById("page-"+p).classList.remove("hidden");document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));if(p==="modules")renderModules();if(p==="lab")renderLab();if(p==="assessment"){renderQuiz();}if(p==="portfolio")loadProject();if(p==="certificate")updateCertificate();}
 document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 function moduleDone(n){return !!state.done[n];}
-function renderModuleCards(target){document.getElementById(target).innerHTML=modules.map(m=>`<article class="module-card"><div class="module-top"><span class="module-num">MÓDULO ${m.n}</span><span class="tag">${m.h}h</span></div><h3>${m.t}</h3><p>${m.e}</p><div class="bottom"><span class="small muted">${moduleDone(m.n)?"✓ Concluído":"Em andamento"}</span><button class="secondary" type="button" data-study-module="${m.n}">${moduleDone(m.n)?"Revisar":"Estudar"}</button></div></article>`).join("");}
+function renderModuleCards(target){document.getElementById(target).innerHTML=modules.map(m=>`<article class="module-card"><div class="module-top"><span class="module-num">MÓDULO ${m.n}</span><span class="tag">${m.h}h</span></div><h3>${m.t}</h3><p>${m.e}</p><div class="bottom"><span class="small muted">${moduleDone(m.n)?"✓ Concluído":"Em andamento"}</span><button class="secondary" type="button" data-study-module="${m.n}" onclick="openLesson(${m.n})">${moduleDone(m.n)?"Revisar":"Estudar"}</button></div></article>`).join("");}
 function renderModules(){renderModuleCards("allModules");}
 let activeLesson=1,activeLessonTab="lesson",flashIndex=0,flashRevealed=false;
 function openLesson(n){
@@ -345,8 +345,6 @@ function flipLearningCard(){flashRevealed=!flashRevealed;renderLearningPanel(act
 function moveLearningCard(delta){const total=lessonFlashcards(modules[activeLesson-1]).length;flashIndex=(flashIndex+delta+total)%total;flashRevealed=false;renderLearningPanel(activeLesson,"flash");}
 function mapBranchText(topic,m,i){return `Relacione “${topic}” ao objetivo do módulo. Registre um exemplo, uma decisão técnica e uma forma de verificar sua compreensão.`;}
 document.addEventListener("click",function(ev){
- const study=ev.target.closest("[data-study-module]");
- if(study){ev.preventDefault();ev.stopPropagation();openLesson(study.getAttribute("data-study-module"));return;}
  const tab=ev.target.closest("[data-learning-tab]");
  if(tab){ev.preventDefault();renderLearningPanel(activeLesson,tab.getAttribute("data-learning-tab"));}
 });
