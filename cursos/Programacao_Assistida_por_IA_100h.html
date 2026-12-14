@@ -129,6 +129,23 @@ button:active{transform:translateY(1px)}
 @media(max-width:560px){.top{padding:17px 16px}.brand{gap:11px}.logo{width:45px;height:45px;flex-basis:45px;border-radius:14px}.brand p{font-size:8.5px;letter-spacing:.08em}.top-right{width:100%;justify-content:space-between}.layout{padding:0 12px}.hero{border-radius:20px;padding:23px 20px}.hero h2{font-size:34px}.hero>p{font-size:14.5px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:14px}.module-card{padding:18px}.sectionhead{align-items:flex-start;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 
+
+/* Auditoria responsiva Lima Virtual Cursos — prevenção de overflow em telas móveis */
+html,body{max-width:100%;overflow-x:hidden}
+img,video,canvas,svg,iframe{max-width:100%}
+main,header,footer,section,article,aside,.container,.wrap,.card,.panel,.content{min-width:0;max-width:100%}
+h1,h2,h3,p,small,a,label,td,th,span{overflow-wrap:anywhere}
+input,select,textarea,button{max-width:100%;min-width:0}
+pre,code{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+@media(max-width:780px){
+ .container,.wrap{width:100%;max-width:100%;padding-left:14px;padding-right:14px}
+ .grid,.layout,.hero-grid{grid-template-columns:minmax(0,1fr)!important}
+ .card,.panel{padding:15px}
+ .actions,.tabs,.nav,.right{max-width:100%;flex-wrap:wrap}
+ .table-wrap,.tablewrap{max-width:100%;overflow-x:auto}
+ dialog{width:calc(100% - 20px);max-width:560px;max-height:calc(100dvh - 24px);overflow:auto}
+}
+@media(max-width:380px){.container,.wrap{padding-left:10px;padding-right:10px}.card,.panel{padding:12px}}
 </style>
 </head>
 <body>
