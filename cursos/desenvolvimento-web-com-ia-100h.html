@@ -6,6 +6,23 @@
 <title>Desenvolvimento Web com IA — Academia Lima Virtual</title>
 <style>
 :root{color-scheme:dark;--bg:#071a2d;--panel:#102a43;--panel2:#0d2239;--teal:#35d9d6;--gold:#e6b957;--text:#f5f8ff;--muted:#bfd0df;--line:#ffffff20}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,Arial,sans-serif}a{color:#79e3dc}.wrap{width:min(1080px,calc(100% - 32px));margin:auto}.top{padding:22px 0;display:flex;justify-content:space-between;gap:16px;align-items:center}.brand{font-weight:900;color:#fff;text-decoration:none}.brand small{display:block;color:#9fc6d7;font-size:11px;letter-spacing:.12em}.hero{background:radial-gradient(ellipse at 85% 30%,#14506a,transparent 48%),linear-gradient(120deg,#06182b,#0d304b);padding:42px 0 54px;border-bottom:1px solid var(--line)}.eyebrow{color:#a9e9e4;font-size:12px;letter-spacing:.16em;font-weight:900}.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.04;letter-spacing:-.04em;margin:16px 0}.hero p{font-size:19px;color:#c6d8e6;max-width:780px}.pills{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.pill{border:1px solid #35d9d655;background:#35d9d611;padding:5px 12px;border-radius:99px;font-size:13px}.btn{display:inline-block;background:linear-gradient(135deg,#f0ce7f,#d5a349);color:#10263c;padding:13px 18px;border-radius:12px;font-weight:900;text-decoration:none}.section{padding:34px 0}.section h2{font-size:clamp(25px,4vw,34px);line-height:1.2;margin:0 0 12px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:linear-gradient(155deg,#142d49,#0d2037);border:1px solid var(--line);border-radius:17px;padding:19px}.card h3{margin:0 0 8px;color:#a9e9e4}.modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.module{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px}.module b{color:#f0d18a}.module ul{padding-left:20px;margin:8px 0 0;color:var(--muted)}.notice{border:1px solid #d9ae5144;background:#d9ae510c;padding:17px;border-radius:14px;color:#e9dfc8}.foot{padding:24px 0;border-top:1px solid var(--line);color:#9fb4c7;font-size:13px}@media(max-width:680px){.grid,.modules{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.hero{padding-top:26px}}
+
+/* Auditoria responsiva Lima Virtual Cursos — prevenção de overflow em telas móveis */
+html,body{max-width:100%;overflow-x:hidden}
+img,video,canvas,svg,iframe{max-width:100%}
+main,header,footer,section,article,aside,.container,.wrap,.card,.panel,.content{min-width:0;max-width:100%}
+h1,h2,h3,p,small,a,label,td,th,span{overflow-wrap:anywhere}
+input,select,textarea,button{max-width:100%;min-width:0}
+pre,code{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+@media(max-width:780px){
+ .container,.wrap{width:100%;max-width:100%;padding-left:14px;padding-right:14px}
+ .grid,.layout,.hero-grid{grid-template-columns:minmax(0,1fr)!important}
+ .card,.panel{padding:15px}
+ .actions,.tabs,.nav,.right{max-width:100%;flex-wrap:wrap}
+ .table-wrap,.tablewrap{max-width:100%;overflow-x:auto}
+ dialog{width:calc(100% - 20px);max-width:560px;max-height:calc(100dvh - 24px);overflow:auto}
+}
+@media(max-width:380px){.container,.wrap{padding-left:10px;padding-right:10px}.card,.panel{padding:12px}}
 </style></head>
 <body>
 <header class="wrap top"><a class="brand" href="../index.html">ACADEMIA LIMA VIRTUAL<small>TECNOLOGIA E EDUCAÇÃO</small></a><a href="../index.html">← Voltar ao catálogo</a></header>
