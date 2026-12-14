@@ -1,0 +1,21 @@
+ACADEMIA LIMA VIRTUAL — QA CURRICULAR 1.1
+
+Escopo executado nesta versão:
+[x] Três páginas curriculares criadas/expandidas.
+[x] Carga horária distribuída por módulos (100h, 40h proposta, 20h).
+[x] Objetivos, resultados de aprendizagem, práticas e evidências por módulo.
+[x] Projeto integrador e rubrica de avaliação propostos.
+[x] Questionário diagnóstico local em cada página (não registra progresso).
+[x] Referências primárias e institucionais com links.
+[x] Política de IA pedagógica confiável documentada.
+[x] Catálogo atualizado com links para as matrizes.
+[ ] Revisão pedagógica especializada formal.
+[ ] Videoaulas/apostilas completas e banco oficial de questões.
+[ ] Tutor de IA conectado e submetido a avaliação.
+[ ] Cadastro/matrícula/progresso remoto/certificado homologados para os novos cursos.
+[ ] Webhooks e checkout homologados para os novos produtos.
+[ ] Testes de navegador Android/desktop e acessibilidade assistiva.
+
+Resultado: ENTREGA CURRICULAR E PRÉ-IMPLEMENTAÇÃO. NÃO APROVADA PARA VENDA OU CERTIFICAÇÃO.
+
+Os questionários são demonstrativos, locais e não persistem resultados. Nenhum teste de pagamento, RLS, IA remota ou certificado foi executado nesta entrega.

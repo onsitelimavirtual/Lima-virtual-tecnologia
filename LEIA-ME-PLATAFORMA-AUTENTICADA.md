@@ -1,56 +1,53 @@
-# Lima Virtual Cursos — camada de plataforma autenticada
+# Lima Virtual Cursos — release candidate comercial
 
-## O que foi preservado
-- Portal e logomarca originais.
-- Os dois cursos independentes e seus HTML completos.
-- Programação Assistida por IA: currículo, laboratório, flashcards, mapas, avaliações e prévia local de certificado.
-- Inteligência Artificial Estendida V5.9: autenticação, estado, licenciamento e fluxo de certificado já existentes no projeto Supabase. Não foram substituídos.
-- Write and Back 5.2 educacional e seu arquivo comercial independente.
+## Entrada oficial
+A entrada canônica é `index.html`. Nesta versão 1.1, a página pública já carrega:
+- Supabase JS v2;
+- `lvc-config.js`;
+- `lvc-platform.js`;
+- `lvc-portal-auth.js`.
 
-## Implementação conectada
-Projeto Supabase existente: `piagfpnjiwpngbikkkfp` (Painel-Lima-Virtual).
+`index-plataforma-autenticada.html` permanece como página alternativa/legada de catálogo autenticado. Os links de retorno dos cursos devem apontar para `../index.html`.
 
-- Migration `202611290001_lvc_courses_portal_enrollment_progress_certificate_v1` aplicada.
-- Migration `202611290002_lvc_certificate_request_requires_enrollment_progress_v1` aplicada.
-- Migration `202611290003_lvc_admin_console_queues_and_certificate_revocation_v1` aplicada.
-- Migration `202611290004_lvc_progress_rpc_only_and_certificate_issue_recheck_v1` aplicada; gravação de progresso restrita à RPC e revalidação no ato da emissão.
-- Migration `202611290005_lvc_admins_self_read_policy_v1` aplicada; administrador pode consultar somente seu próprio vínculo.
-- Console `lvc-admin.html` com fila de matrícula, ativação, revisão/emissão e revogação de certificados.
-- Tabelas isoladas `lvc_*` para catálogo, matrícula, progresso, pedidos e certificados.
-- RLS aplicada; o aluno só lê seus próprios registros. Não há permissão de cliente para ativar matrícula ou emitir/revogar certificado.
-- Os administradores já cadastrados na tabela `iae_course_admins` foram habilitados como administradores Lima Virtual Cursos (1 conta).
-- RPCs para solicitar matrícula, sincronizar progresso, solicitar certificado, ativar matrícula e emitir certificado.
-- Verificação pública de certificado via `lvc_verify_certificate`.
+## Cursos e checkouts
+- Programação Assistida por IA — 100 horas; checkout Kiwify: https://pay.kiwify.com.br/xSn8xG2
+- Inteligência Artificial Estendida — 80 horas; checkout Kiwify: https://pay.kiwify.com.br/A1SE8Tb
 
-## Integração frontend
-- Portal: conta Supabase, cadastro/login/recuperação e solicitação de matrícula pendente.
-- Programação Assistida por IA: sincronização do estado com a conta quando a matrícula está ativa; mantém salvamento local como fallback.
-- Botão de solicitação de certificado oficial aparece após a prévia local e envia pedido para análise administrativa.
-- `validar-certificado.html`: página de consulta pública para certificados LVC e compatibilidade com a verificação existente de IA Estendida.
-- `lvc-certificate.html`: certificado individual em layout A4 paisagem, com QR; imprimir/salvar como PDF no navegador.
-- `cursos/verificar-certificado.html`: compatibilidade com o destino de QR usado pelo certificado premium já existente de IA Estendida.
-- `lvc-config.js` contém somente URL e chave publishable pública; não contém service-role ou segredo.
+Os links de checkout foram inseridos nos dois portais. A existência dos checkouts não prova, por si só, que os eventos Kiwify estejam vinculados ao provisionamento de matrícula LVC. A IA Estendida mantém seu webhook/licenciamento próprio (`iae-kiwify-webhook`); o curso Programação Assistida por IA usa matrícula LVC e ainda requer homologação específica do evento de pagamento antes da venda com liberação automática.
 
-## Importante: acesso em transição
-`requireEnrollment` está em `false` intencionalmente para não bloquear alunos atuais nem interromper a navegação durante a migração. Depois de cadastrar/confirmar matrículas ativas, altere para `true` em `lvc-config.js` e teste com uma conta autorizada e uma não autorizada.
+## Estado verificado do Supabase em 14/12/2026
+Projeto: `Painel-Lima-Virtual` (`piagfpnjiwpngbikkkfp`).
+- Projeto `ACTIVE_HEALTHY`.
+- Cinco migrações LVC presentes no histórico remoto.
+- Seis tabelas `lvc_*` com RLS habilitada.
+- Dois cursos publicados no catálogo: `programacao-assistida-ia` (100h) e `inteligencia-artificial-estendida` (80h).
+- Uma conta administrativa em `lvc_admins`.
+- No momento da consulta: zero matrículas, zero registros de progresso e zero certificados LVC.
 
-A matrícula de Programação Assistida por IA fica `pending` até ativação administrativa ou integração de checkout. O projeto Kiwify ainda precisa do ID real do produto e validação do webhook correspondente; não foram inventados IDs nem links de compra.
+## Correções desta revisão
+- O portal público `index.html` foi confirmado como entrada autenticada integrada.
+- Links de compra dos dois checkouts adicionados aos cartões dos cursos.
+- O guard do curso Programação Assistida por IA agora falha fechado: nega acesso quando a matrícula não é autorizada ou quando a verificação Supabase falha; a inicialização do curso é interrompida.
+- Mensagem antiga de “curso disponível nesta transição” removida para não contradizer `requireEnrollment=true`.
+- Documentação de release atualizada para não afirmar `requireEnrollment=false`.
 
-## Configuração administrativa
-A console fica em `lvc-admin.html` e aparece no portal para a conta administradora. Ela permite ativar matrículas pendentes, emitir certificados após revisão e revogar registros.
-A conta administradora já está vinculada com base na lista de administradores do curso IA Estendida. O portal e a IA Estendida usam o mesmo projeto Supabase, mas o ambiente IA Estendida mantém seu fluxo de sessão próprio; o aluno pode precisar autenticar novamente dentro desse curso até uma futura ponte SSO. Para ativar uma matrícula, use RPC `lvc_admin_activate_enrollment` com o ID do pedido. Para emitir, use `lvc_admin_issue_certificate` após revisar o pedido.
+## Limitações que ainda impedem declarar homologação comercial completa
+1. O webhook de Programação Assistida por IA não está publicado/configurado no LVC. O produto Kiwify foi identificado em registro anterior como ID `138a7dc0-ec53-11f1-ac7b-abfe8acf6727` e checkout `xSn8xG2`, mas é necessário configurar e testar o evento de pagamento no ambiente real.
+2. A validade da licença de Programação Assistida por IA deve ser formalizada no contrato/oferta. A política geral do Lima Virtual Cursos foi descrita como 12 meses; confirme a aplicação ao produto antes de ativar expiração automática.
+3. A IA Estendida possui webhook próprio ativo (`iae-kiwify-webhook`, versão 17), mas a configuração do segredo e uma transação real de ponta a ponta não foram verificadas nesta auditoria.
+4. A conta de administrador precisa ser testada em navegador real para confirmar fila, ativação e emissão/revogação.
+5. Os documentos legais continuam pré-comerciais e exigem identificação real do fornecedor, dados de contato, condições comerciais, privacidade, suporte, cancelamento e reembolso.
+6. O conteúdo HTML estático pode ser inspecionado/baixado. O guard controla a experiência e os dados remotos, mas não oferece sigilo de conteúdo. Não anunciar proteção anti-cópia/DRM.
+7. Testes E2E em Android/desktop, recuperação de senha, compra, webhook, matrícula, expiração, reembolso e certificado ainda precisam ser registrados.
 
-Exemplo de pedido de matrícula no frontend: `lvc_request_enrollment('programacao-assistida-ia')`.
+## Regras de comunicação comercial
+- Descrever os certificados como certificados de conclusão emitidos pelo ofertante, após critérios e revisão administrativa.
+- Não anunciar reconhecimento pelo MEC, acreditação externa ou certificação de terceiro.
+- Não prometer conteúdo inviolável, DRM ou bloqueio de download do HTML.
+- Não anunciar matrícula automática para Programação Assistida por IA antes da homologação do webhook.
+- A turma-piloto pode ser organizada com ativação administrativa, desde que o prazo de liberação e o suporte sejam informados claramente e a documentação legal esteja concluída.
 
-## Certificados
-- A solicitação exige matrícula ativa e progresso remoto de 100%.
-- A emissão ainda exige revisão administrativa; a conclusão local não é aceita como prova automática.
-- O registro de autenticidade é criado no banco e pode ser consultado pelo código.
-- A geração/armazenamento de PDF definitivo deve usar o modelo visual aprovado e ser concluída após a confirmação do nome do emissor, assinaturas e processo institucional. O curso continua mostrando a prévia local claramente identificada até emissão oficial.
+## Contato atualmente exibido no portal
+onsite.limavirtual@gmail.com
 
-## Testes e limites
-- Pacote ZIP: integridade CRC validada.
-- JavaScript: verificação de sintaxe automatizada prevista no relatório QA.
-- Não foi possível validar visualmente em navegador Android nesta execução.
-- A configuração de acesso está em transição; HTML estático não é DRM. O backend protege operações e dados, mas para proteção forte do conteúdo é necessário servir aulas/arquivos protegidos por backend ou storage privado com URLs assinadas.
-- Revisar política LGPD, termos, retenção, suporte, checkout e teste de reembolso antes de comercialização ampla.
+Este arquivo descreve verificações e limites conhecidos; não substitui validação jurídica nem teste real de produção.
