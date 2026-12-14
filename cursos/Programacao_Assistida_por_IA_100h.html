@@ -129,23 +129,6 @@ button:active{transform:translateY(1px)}
 @media(max-width:560px){.top{padding:17px 16px}.brand{gap:11px}.logo{width:45px;height:45px;flex-basis:45px;border-radius:14px}.brand p{font-size:8.5px;letter-spacing:.08em}.top-right{width:100%;justify-content:space-between}.layout{padding:0 12px}.hero{border-radius:20px;padding:23px 20px}.hero h2{font-size:34px}.hero>p{font-size:14.5px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:14px}.module-card{padding:18px}.sectionhead{align-items:flex-start;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 
-
-/* Auditoria responsiva Lima Virtual Cursos — prevenção de overflow em telas móveis */
-html,body{max-width:100%;overflow-x:hidden}
-img,video,canvas,svg,iframe{max-width:100%}
-main,header,footer,section,article,aside,.container,.wrap,.card,.panel,.content{min-width:0;max-width:100%}
-h1,h2,h3,p,small,a,label,td,th,span{overflow-wrap:anywhere}
-input,select,textarea,button{max-width:100%;min-width:0}
-pre,code{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
-@media(max-width:780px){
- .container,.wrap{width:100%;max-width:100%;padding-left:14px;padding-right:14px}
- .grid,.layout,.hero-grid{grid-template-columns:minmax(0,1fr)!important}
- .card,.panel{padding:15px}
- .actions,.tabs,.nav,.right{max-width:100%;flex-wrap:wrap}
- .table-wrap,.tablewrap{max-width:100%;overflow-x:auto}
- dialog{width:calc(100% - 20px);max-width:560px;max-height:calc(100dvh - 24px);overflow:auto}
-}
-@media(max-width:380px){.container,.wrap{padding-left:10px;padding-right:10px}.card,.panel{padding:12px}}
 </style>
 </head>
 <body>
@@ -308,7 +291,7 @@ function editStudent(){let n=prompt("Como gostaria de ser identificado neste amb
 function showPage(p){document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));document.getElementById("page-"+p).classList.remove("hidden");document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));if(p==="modules")renderModules();if(p==="lab")renderLab();if(p==="assessment"){renderQuiz();}if(p==="portfolio")loadProject();if(p==="certificate")updateCertificate();}
 document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 function moduleDone(n){return !!state.done[n];}
-function renderModuleCards(target){document.getElementById(target).innerHTML=modules.map(m=>`<article class="module-card"><div class="module-top"><span class="module-num">MÓDULO ${m.n}</span><span class="tag">${m.h}h</span></div><h3>${m.t}</h3><p>${m.e}</p><div class="bottom"><span class="small muted">${moduleDone(m.n)?"✓ Concluído":"Em andamento"}</span><button class="secondary" type="button" data-study-module="${m.n}" onclick="openLesson(${m.n})">${moduleDone(m.n)?"Revisar":"Estudar"}</button></div></article>`).join("");}
+function renderModuleCards(target){document.getElementById(target).innerHTML=modules.map(m=>`<article class="module-card"><div class="module-top"><span class="module-num">MÓDULO ${m.n}</span><span class="tag">${m.h}h</span></div><h3>${m.t}</h3><p>${m.e}</p><div class="bottom"><span class="small muted">${moduleDone(m.n)?"✓ Concluído":"Em andamento"}</span><button class="secondary" type="button" data-study-module="${m.n}">${moduleDone(m.n)?"Revisar":"Estudar"}</button></div></article>`).join("");}
 function renderModules(){renderModuleCards("allModules");}
 let activeLesson=1,activeLessonTab="lesson",flashIndex=0,flashRevealed=false;
 function openLesson(n){
@@ -362,6 +345,8 @@ function flipLearningCard(){flashRevealed=!flashRevealed;renderLearningPanel(act
 function moveLearningCard(delta){const total=lessonFlashcards(modules[activeLesson-1]).length;flashIndex=(flashIndex+delta+total)%total;flashRevealed=false;renderLearningPanel(activeLesson,"flash");}
 function mapBranchText(topic,m,i){return `Relacione “${topic}” ao objetivo do módulo. Registre um exemplo, uma decisão técnica e uma forma de verificar sua compreensão.`;}
 document.addEventListener("click",function(ev){
+ const study=ev.target.closest("[data-study-module]");
+ if(study){ev.preventDefault();ev.stopPropagation();openLesson(study.getAttribute("data-study-module"));return;}
  const tab=ev.target.closest("[data-learning-tab]");
  if(tab){ev.preventDefault();renderLearningPanel(activeLesson,tab.getAttribute("data-learning-tab"));}
 });
@@ -431,7 +416,7 @@ load();document.getElementById("welcome").textContent=state.name?("Olá, "+state
  function status(t,show=true){notice.textContent=t;notice.style.display=show?'block':'none';clearTimeout(timer);if(show)timer=setTimeout(()=>notice.style.display='none',6500);}
  function pct(){try{const tasks=(modules.filter(m=>moduleDone(m.n)).length)+(lab.filter((x,i)=>state.labDone[i]).length);return readiness().ok?100:Math.min(99,Math.round(tasks/17*100));}catch(e){return 0;}}
  const originalPersist=persist;persist=function(){const ok=originalPersist();if(ok){try{localStorage.setItem('lvc-sync-local-ts:'+COURSE,String(Date.now()));clearTimeout(syncTimer);syncTimer=setTimeout(()=>LVCPlatform.saveProgress(COURSE,state,pct()).then(()=>status('Progresso sincronizado com sua conta.')).catch(e=>status('Salvo neste dispositivo; sincronização pendente: '+(e.message||'matrícula ativa necessária'))),1100);}catch(e){status('Progresso salvo localmente.');}}return ok;};
- async function init(){try{await LVCPlatform.showCourseGuard(COURSE);const user=await LVCPlatform.getUser();if(!user){status('Você está estudando sem sessão autenticada. O progresso permanece local até entrar no portal.',true);return;}const enrollment=await LVCPlatform.getEnrollment(COURSE);if(!enrollment||!['active','completed'].includes(enrollment.status)){status('Conta conectada, mas matrícula ainda pendente. O curso continua disponível nesta transição; progresso remoto será ativado após a liberação.',true);return;}const remote=await LVCPlatform.loadProgress(COURSE),localTs=Number(localStorage.getItem('lvc-sync-local-ts:'+COURSE)||0);if(remote&&(!localTs||Date.parse(remote.updated_at)>=localTs)){state={...state,...(remote.state||{})};localStorage.setItem(KEY,JSON.stringify(state));load();renderModuleCards('homeModules');renderModules();renderLab();renderQuiz();loadProject();updateStats();status('Progresso recuperado da sua conta.');}else{await LVCPlatform.saveProgress(COURSE,state,pct());localStorage.setItem('lvc-sync-local-ts:'+COURSE,String(Date.now()));status('Progresso local sincronizado com sua conta.');}}catch(e){status('Modo de continuidade: progresso local preservado. Sincronização: '+(e.message||'indisponível'));}}
+ async function init(){try{const guard=await LVCPlatform.showCourseGuard(COURSE);if(guard?.enforced&&guard.allowed===false){status('Acesso não liberado. Entre no portal, conclua a inscrição e aguarde a confirmação do pagamento ou da matrícula.',true);return;}const user=await LVCPlatform.getUser();if(!user){status('Você está estudando sem sessão autenticada. O progresso permanece local até entrar no portal.',true);return;}const enrollment=await LVCPlatform.getEnrollment(COURSE);if(!enrollment||!['active','completed'].includes(enrollment.status)){status('Conta conectada, mas sua matrícula ainda não está ativa. O acesso ao conteúdo permanece bloqueado até a confirmação.',true);return;}const remote=await LVCPlatform.loadProgress(COURSE),localTs=Number(localStorage.getItem('lvc-sync-local-ts:'+COURSE)||0);if(remote&&(!localTs||Date.parse(remote.updated_at)>=localTs)){state={...state,...(remote.state||{})};localStorage.setItem(KEY,JSON.stringify(state));load();renderModuleCards('homeModules');renderModules();renderLab();renderQuiz();loadProject();updateStats();status('Progresso recuperado da sua conta.');}else{await LVCPlatform.saveProgress(COURSE,state,pct());localStorage.setItem('lvc-sync-local-ts:'+COURSE,String(Date.now()));status('Progresso local sincronizado com sua conta.');}}catch(e){status('Modo de continuidade: progresso local preservado. Sincronização: '+(e.message||'indisponível'));}}
  // The existing preview remains intact. Official issuance is a separate reviewed request.
  const oldRenderCertificate=renderCertificate;renderCertificate=function(){oldRenderCertificate();const box=document.getElementById('certificatePreview');if(!box||box.classList.contains('hidden'))return;let b=document.getElementById('lvcOfficialCertRequest');if(!b){b=document.createElement('button');b.id='lvcOfficialCertRequest';b.className='btn';b.type='button';b.textContent='Solicitar emissão oficial';box.appendChild(b);const m=document.createElement('p');m.id='lvcOfficialCertStatus';m.setAttribute('role','status');m.className='muted small';box.appendChild(m);b.addEventListener('click',async()=>{try{const user=await LVCPlatform.getUser();if(!user)throw Error('Entre no portal e use a mesma conta do curso.');const name=document.getElementById('certName').value.trim()||state.name;if(!name)throw Error('Informe seu nome completo.');m.textContent='Enviando solicitação...';await LVCPlatform.saveProgress(COURSE,state,pct());const r=await LVCPlatform.requestCertificate(COURSE,name);m.textContent='Solicitação registrada para análise pedagógica. Protocolo: '+r.id+'. A emissão depende de validação administrativa.';b.disabled=true;}catch(e){m.textContent='Não foi possível solicitar: '+(e.message||'verifique matrícula e progresso sincronizado.');}});}};
  init();
