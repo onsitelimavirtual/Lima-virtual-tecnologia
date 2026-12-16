@@ -79,7 +79,7 @@ Um teste administrativo adicional confirmou solicitação de matrícula, presen�
 - Scripts compartilhados e referências de caminho: verificados.
 
 ### Navegador — Playwright / GitHub Actions
-O smoke test foi executado no GitHub Actions e concluído com sucesso (execução #12). Uma execução subsequente (#14) foi iniciada para acrescentar compilação sintática automatizada de scripts locais e inline. A execução #12 verificou:
+O smoke test foi executado no GitHub Actions e concluído com sucesso nas execuções #12 e #14. A execução #14 acrescentou compilação sintática automatizada de scripts locais e inline. A execução #14 verificou:
 - portal principal em viewport desktop (1365 px) e celular (390 px);
 - páginas de apresentação das três formações novas;
 - três ambientes de conteúdo protegido;
