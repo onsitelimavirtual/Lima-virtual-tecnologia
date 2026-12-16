@@ -10,6 +10,7 @@
       workloadHours: 80,
       institution: 'Lima Virtual Cursos',
       deployment: 'lvc',
+      validationPath: '../validar-certificado.html',
       status: 'configured'
     }),
     'ia-aplicada-aos-negocios': Object.freeze({
