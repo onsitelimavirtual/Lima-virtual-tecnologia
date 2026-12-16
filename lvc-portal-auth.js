@@ -47,7 +47,8 @@
         <button class="btn blue" id="lvcSignIn" type="button">Entrar</button>
         <button class="btn enroll" id="lvcSignUp" type="button">Criar conta</button>
         <button class="btn lvc-google" id="lvcGoogle" type="button">Entrar com Google</button>
-        <button class="btn blue" id="lvcReset" type="button">Recuperar senha</button>\n        <button class="btn blue" id="lvcUpdatePassword" type="button" hidden>Salvar nova senha</button>
+        <button class="btn blue" id="lvcReset" type="button">Recuperar senha</button>
+        <button class="btn blue" id="lvcUpdatePassword" type="button" hidden>Salvar nova senha</button>
         <button class="btn blue" id="lvcSignOut" type="button" hidden>Sair</button>
         <button class="btn blue" id="lvcClose" type="button">Fechar</button>
       </div>
