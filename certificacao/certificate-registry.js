@@ -11,7 +11,6 @@
       institution: 'Lima Virtual Cursos',
       deployment: 'lvc',
       validationPath: '../validar-certificado.html',
-      validationPath: '../validar-certificado.html',
       status: 'configured'
     }),
     'ia-aplicada-aos-negocios': Object.freeze({
