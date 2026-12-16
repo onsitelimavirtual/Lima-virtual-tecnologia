@@ -2,7 +2,8 @@
 **Data:** 16/12/2026  
 **Repositório:** `onsitelimavirtual/Lima-virtual-tecnologia`  
 **Branch:** `implantacao-conteudos-reais-qa`  
-**Pull Request:** [#7 — Implantação dos conteúdos reais e QA](https://github.com/onsitelimavirtual/Lima-virtual-tecnologia/pull/7)
+**Pull Request:** [#7 — Implantação dos conteúdos reais e QA (mesclada)](https://github.com/onsitelimavirtual/Lima-virtual-tecnologia/pull/7)  
+**Commit de produção:** `a0eb34c22820aaec06b5fe914182adfb07eef38c`
 
 ## 1. Resultado da implantação
 
@@ -95,4 +96,4 @@ Não houve substituição nem fusão dessas duas formações.
 
 A camada de banco e os fluxos automatizados passaram em teste transacional. O frontend foi submetido a QA estático, mas ainda requer teste de campo em navegador e homologação comercial.
 
-A branch está preparada para revisão e publicação. Não anunciar a oferta comercial plena antes de concluir as pendências do item 5. O conteúdo não é DRM: após um aluno autorizado receber o material no navegador, não há garantia contra captura de tela ou cópia pelo próprio aluno.
+A implementação foi mesclada à branch `portfoliolimavirtual` pelo PR #7. O schema e as funções do Supabase foram aplicados ao projeto de produção. A disponibilidade pública das páginas após o processo de publicação do GitHub Pages ainda precisa de confirmação por teste de navegador; o ambiente de execução desta auditoria não conseguiu abrir as URLs públicas. Não anunciar a oferta comercial plena antes de concluir as pendências do item 5. O conteúdo não é DRM: após um aluno autorizado receber o material no navegador, não há garantia contra captura de tela ou cópia pelo próprio aluno.
