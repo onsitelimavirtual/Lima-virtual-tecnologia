@@ -89,6 +89,23 @@ try {
     const response = await page.goto(base + route, { waitUntil: 'domcontentloaded' });
     if (!response?.ok()) failures.push(route + ' retornou HTTP ' + response?.status());
     await page.waitForTimeout(900);
+    const scriptSyntax = await page.evaluate(async () => {
+      const errors = [];
+      for (const [index, script] of [...document.scripts].entries()) {
+        if (!script.src && script.textContent.trim()) {
+          try { new Function(script.textContent); } catch (e) { errors.push('inline #' + index + ': ' + e.message); }
+        }
+        if (script.src && new URL(script.src).origin === location.origin && /lvc-.*\\.js(?:\\?|$)/i.test(script.src)) {
+          try {
+            const response = await fetch(script.src);
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            new Function(await response.text());
+          } catch (e) { errors.push(script.src + ': ' + e.message); }
+        }
+      }
+      return errors;
+    });
+    if (scriptSyntax.length) failures.push('Erro de sintaxe JavaScript em ' + route + ': ' + scriptSyntax.join('; '));
     const data = await page.evaluate(() => ({
       title: document.title,
       width: document.documentElement.scrollWidth,
