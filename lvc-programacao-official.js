@@ -12,7 +12,7 @@
  const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const client=()=>LVCPlatform.getClient();
  let payloads=[],user=null,progress=null;
- function updateProgress(){const p=Math.max(0,Math.min(100,Number(progress?.completion_percent)||0));const el=document.createElement('p');el.className='notice';el.textContent='Conclusão acadêmica validada pelo servidor: '+p+'%. Os módulos aprovados representam até 90%; a avaliação final aprovada completa 100%.';$('lvcOfficialStatus').after(el);}
+ function updateProgress(){const p=Math.max(0,Math.min(100,Number(progress?.completion_percent)||0));let el=$('lvcOfficialProgress');if(!el){el=document.createElement('p');el.id='lvcOfficialProgress';el.className='notice';}$('lvcOfficialStatus').after(el);el.textContent='Conclusão acadêmica validada pelo servidor: '+p+'%. Os módulos aprovados representam até 90%; a avaliação final aprovada completa 100%.';}
  function quizForm(payload,kind,moduleNo){
   const form=document.createElement('form');form.className='lvc-official-form';
   const questions=payload.questions||[];
@@ -47,19 +47,15 @@
     feedback.textContent=call.data.feedback+' Nota: '+call.data.score+'%.';
     if(kind==='final'&&call.data.passed){await refreshProgress();renderCertificate();}
     else if(kind==='module'){await refreshModules();await refreshProgress();if(payloads.every(x=>x.completed))await loadFinal();}
+    else {button.disabled=false;}
    }catch(error){feedback.textContent='Não foi possível registrar a avaliação: '+(error.message||'erro inesperado.');button.disabled=false;}
   });
   return form;
  }
  async function refreshProgress(){progress=await LVCPlatform.loadProgress(COURSE);updateProgress();}
  async function refreshModules(){
-  payloads=[];
-  for(let n=1;n<=10;n++){
-   const {data,error}=await client().rpc('lvc_get_module_assessment',{p_course_slug:COURSE,p_module_no:n});
-   if(error)throw error;
-   if(!data?.content_json)throw new Error('Conteúdo privado do módulo '+n+' indisponível.');
-   payloads.push(data);
-  }
+  const responses=await Promise.all(Array.from({length:10},(_,i)=>client().rpc('lvc_get_module_assessment',{p_course_slug:COURSE,p_module_no:i+1})));
+  payloads=responses.map((response,i)=>{if(response.error)throw response.error;if(!response.data?.content_json)throw new Error('Conteúdo privado do módulo '+(i+1)+' indisponível.');return response.data;});
   modules=payloads.map(x=>x.content_json);
   if(typeof renderModuleCards==='function'){renderModuleCards('homeModules');renderModules();renderLab();renderQuiz();loadProject();updateStats();}
   const list=$('lvcOfficialModules');list.replaceChildren();
