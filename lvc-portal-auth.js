@@ -221,10 +221,43 @@
     msg('Entre ou crie uma conta. Depois disso, a solicitação será registrada.');
   }, { capture: true });
 
+  // Matrículas das formações novas: a solicitação é registrada no servidor e fica pendente de validação.
+  const supportedCourseRequests = new Set([
+    'desenvolvimento-web-com-ia',
+    'ia-aplicada-aos-negocios',
+    'swiri-academy',
+    'programacao-assistida-ia'
+  ]);
+  const requestedCourse = new URLSearchParams(location.search).get('curso');
+  if (requestedCourse && supportedCourseRequests.has(requestedCourse)) {
+    sessionStorage.setItem('lvc.pendingCourse', requestedCourse);
+  }
+  document.addEventListener('click', async event => {
+    const trigger = event.target.closest('[data-lvc-enroll]');
+    if (!trigger) return;
+    const course = trigger.getAttribute('data-lvc-enroll');
+    if (!supportedCourseRequests.has(course)) return;
+    sessionStorage.setItem('lvc.pendingCourse', course);
+    const user = await refresh();
+    if (user) await finishEnrollment();
+    else {
+      if (!dlg.open) dlg.showModal();
+      msg('Entre ou crie sua conta. Depois disso, a solicitação de matrícula será registrada.');
+    }
+  });
+
   // Do not call async Supabase methods from inside onAuthStateChange (avoids auth-lock deadlocks).
   const client = LVCPlatform.getClient();
   client.auth.onAuthStateChange((_event, session) => {
     renderUser(session?.user || null);
   });
-  refresh();
+  refresh().then(async user => {
+    if (sessionStorage.getItem('lvc.pendingCourse')) {
+      if (user) await finishEnrollment();
+      else {
+        if (!dlg.open) dlg.showModal();
+        msg('Entre ou crie sua conta para concluir a solicitação de matrícula.');
+      }
+    }
+  });
 })();
