@@ -11,6 +11,7 @@
       institution: 'Lima Virtual Cursos',
       deployment: 'lvc',
       validationPath: '../validar-certificado.html',
+      validationPath: '../validar-certificado.html',
       status: 'configured'
     }),
     'ia-aplicada-aos-negocios': Object.freeze({
@@ -19,6 +20,7 @@
       workloadHours: 40,
       institution: 'Lima Virtual Cursos',
       deployment: 'lvc',
+      validationPath: '../validar-certificado.html',
       status: 'configured'
     }),
     'desenvolvimento-web-com-ia': Object.freeze({
@@ -27,6 +29,7 @@
       workloadHours: 100,
       institution: 'Lima Virtual Cursos',
       deployment: 'lvc',
+      validationPath: '../validar-certificado.html',
       status: 'configured'
     }),
     'swiri-academy-20h': Object.freeze({
