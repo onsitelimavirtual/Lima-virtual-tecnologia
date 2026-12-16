@@ -52,9 +52,29 @@
     return data;
   }
 
+  let adminAccessCache = { userId: null, value: false, checkedAt: 0 };
+  async function isAdmin() {
+    const user = await getUser();
+    if (!user) { adminAccessCache = { userId: null, value: false, checkedAt: 0 }; return false; }
+    const now = Date.now();
+    if (adminAccessCache.userId === user.id && now - adminAccessCache.checkedAt < 60000) return adminAccessCache.value;
+    try {
+      const { data, error } = await getClient().rpc('lvc_is_admin');
+      if (error) throw error;
+      adminAccessCache = { userId: user.id, value: data === true, checkedAt: now };
+      return adminAccessCache.value;
+    } catch (_) {
+      adminAccessCache = { userId: user.id, value: false, checkedAt: now };
+      return false;
+    }
+  }
+
   async function canAccess(courseSlug) {
     const user = await getUser();
     if (!user) return false;
+    // Access is granted only by the server-side RPC backed by lvc_admins.
+    // Never trust a browser email or user-editable metadata for authorization.
+    if (await isAdmin()) return true;
     if (courseSlug === 'inteligencia-artificial-estendida') {
       const { data, error } = await getClient().rpc('iae_my_access');
       if (error) return false;
@@ -120,6 +140,6 @@
     })();
   }
 
-  window.LVCPlatform = { getClient, getSession, getUser, requestEnrollment, getEnrollment,
+  window.LVCPlatform = { getClient, getSession, getUser, isAdmin, requestEnrollment, getEnrollment,
     canAccess, loadProgress, saveProgress, requestCertificate, verifyCertificate, showCourseGuard, config: cfg };
 })();
