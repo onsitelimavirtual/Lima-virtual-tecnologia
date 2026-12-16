@@ -100,7 +100,15 @@
           : 'Conta autenticada. Nenhuma matrícula solicitada ainda.';
       }
       try { if (await LVCPlatform.canAccess('inteligencia-artificial-estendida')) $('lvcUserCourses').textContent += ' · Inteligência Artificial Estendida — acesso ativo'; } catch (_) {}
-      try { const { data: admin } = await c.rpc('lvc_is_admin'); $('lvcAdminLink').hidden = !admin; } catch (_) {}
+      try {
+        const { data: admin, error: adminError } = await c.rpc('lvc_is_admin');
+        if (adminError) throw adminError;
+        $('lvcAdminLink').hidden = admin !== true;
+        if (admin === true) {
+          $('lvcUserStatus').textContent = 'Administrador Lima Virtual · acesso integral aos conteúdos habilitado.';
+          $('lvcUserCourses').textContent = 'Perfil administrativo verificado pelo servidor. Acesso aos materiais de todos os cursos, sem necessidade de matrícula individual.';
+        }
+      } catch (_) { $('lvcAdminLink').hidden = true; }
       return user;
     } catch (e) {
       renderUser(null);
