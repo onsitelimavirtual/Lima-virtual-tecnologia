@@ -1,0 +1,32 @@
+name: Lima Virtual Cursos — portal smoke tests
+on:
+  push:
+    branches: [portfoliolimavirtual]
+    paths:
+      - 'index.html'
+      - 'lvc-*.js'
+      - 'lvc-*.html'
+      - 'validar-certificado.html'
+      - 'cursos/**'
+      - 'scripts/lvc-portal-smoke.mjs'
+      - '.github/workflows/lvc-portal-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configure Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Wait for GitHub Pages and test portal
+        run: node scripts/lvc-portal-smoke.mjs
