@@ -14,7 +14,14 @@ Foram implantados três ambientes didáticos independentes, com conteúdo comple
 | Desenvolvimento Web com IA | 100h | 10 | 30 |
 | IA Aplicada aos Negócios | 40h | 8 | 24 |
 | SWIRI Academy | 20h | 4 | 12 |
-| **Total** | **160h** | **22** | **66** |
+| **Total das três formações novas** | **160h** | **22** | **66** |
+
+### Integração adicional — Programação Assistida por IA
+
+| Formação | Carga horária | Módulos | Questões de módulo |
+|---|---:|---:|---:|
+| Programação Assistida por IA | 100h | 10 | 30 |
+| **Total com Programação Assistida** | **260h** | **32** | **96** |
 
 Cada módulo possui objetivo, conteúdo didático, estudo de caso, atividade/entregável, critérios de verificação e avaliação formativa.
 
@@ -28,12 +35,12 @@ Cada módulo possui objetivo, conteúdo didático, estudo de caso, atividade/ent
 - O conteúdo retornado é sanitizado no cliente antes de ser inserido no DOM.
 
 ### Avaliação e progresso
-- Cada módulo apresenta três questões de múltipla escolha.
+- Cada módulo das quatro formações integradas apresenta três questões de múltipla escolha.
 - A aprovação de módulo exige pelo menos 67% (2 de 3 respostas).
 - A avaliação final apresenta dez questões selecionadas do banco do curso e exige 70%.
 - O servidor corrige as respostas e registra tentativas; a chave de resposta não é entregue ao cliente.
 - A conclusão dos módulos representa até 90% do progresso; a avaliação final aprovada eleva a conclusão a 100%.
-- Para os três novos cursos, o percentual é calculado com base em aprovações persistidas no banco, não no valor declarado pelo navegador.
+- Para Desenvolvimento Web com IA, IA Aplicada aos Negócios, SWIRI Academy e Programação Assistida por IA, o percentual é calculado com base em aprovações persistidas no banco, não no valor declarado pelo navegador.
 - A solicitação de certificado exige todos os módulos aprovados, avaliação final aprovada e progresso de 100%.
 
 ### Matrícula e administração
@@ -55,7 +62,7 @@ Cada módulo possui objetivo, conteúdo didático, estudo de caso, atividade/ent
 - Verificação de integridade básica dos blocos de script: aprovada.
 
 ### QA transacional do backend
-Foi executado teste ponta a ponta em transação com usuário administrativo de teste já autorizado, incluindo:
+Foi executado teste ponta a ponta em transação com usuário administrativo de teste já autorizado nos quatro cursos integrados, incluindo:
 1. leitura do conteúdo privado de cada módulo;
 2. carregamento das três questões;
 3. submissão de respostas corretas e aprovação de todos os módulos;
@@ -64,7 +71,7 @@ Foi executado teste ponta a ponta em transação com usuário administrativo de 
 6. solicitação de certificado;
 7. emissão administrativa do certificado.
 
-**Resultado:** os três cursos completaram o fluxo de teste, com nota final de 100% e emissão administrativa confirmada dentro da transação de QA. A transação foi revertida intencionalmente após a validação. Consulta posterior confirmou zero matrículas, progresso, pedidos ou certificados residuais desses testes.
+**Resultado:** os quatro cursos completaram o fluxo de teste, com nota final de 100% e emissão administrativa confirmada dentro da transação de QA. Também foi testada uma tentativa de declarar 100% de conclusão apenas pelo navegador; o servidor rejeitou o valor e manteve o progresso oficial em 0% antes das avaliações. A transação foi revertida intencionalmente após a validação. Consulta posterior confirmou zero matrículas, progresso, pedidos ou certificados residuais desses testes.
 
 ### QA de segurança
 - Novas tabelas de conteúdo, questões, progresso de módulo, tentativas e avaliação final permanecem no schema privado.
@@ -76,24 +83,24 @@ Foi executado teste ponta a ponta em transação com usuário administrativo de 
 
 ## 4. Situação das formações preexistentes
 
-- **Inteligência Artificial Estendida:** matriz dinâmica de 8 módulos e 80 horas; ambiente, autenticação, estado e certificado próprios já existentes. Deve receber auditoria pedagógica e teste de regressão separado, sem substituir seu fluxo atual.
-- **Programação Assistida por IA:** matriz de 10 módulos e 100 horas, laboratório, portfólio, rubrica e integração existente com o portal. Seu fluxo de sincronização e certificação precisa de auditoria específica para alinhar os critérios locais ao padrão server-side adotado nas três novas formações.
+- **Programação Assistida por IA:** integrada ao padrão server-side. Os 10 módulos e 30 questões foram transferidos para o schema privado; o conteúdo é carregado após matrícula, há avaliações oficiais por módulo e avaliação final, e a certificação depende de aprovações registradas no servidor. O laboratório, flashcards, mapas mentais, portfólio e rubrica locais foram preservados como recursos complementares; seus checklists locais não liberam certificados.
+- **Inteligência Artificial Estendida:** matriz de 8 módulos e 80 horas; mantém seu ambiente, autenticação, licença e certificado próprios. Requer regressão funcional independente, sem substituir nem fundir o fluxo existente.
 
-Não houve substituição nem fusão dessas duas formações.
+Não houve fusão entre as formações.
 
 ## 5. Pendências para homologação comercial plena
 
 1. Teste de navegação real em navegador desktop e Android, com contas de aluno e administrador.
 2. Teste operacional de cadastro, confirmação de e-mail, Google OAuth, recuperação de senha e sessão.
 3. Teste real de solicitação e ativação de matrícula pelo console administrativo.
-4. Vinculação dos produtos/links de checkout Kiwify e confirmação de webhook para cada nova formação. Não foram inventados IDs ou links comerciais.
+4. Os checkouts Kiwify já existentes permanecem nos três landing pages; a ativação automática por webhook ainda não foi ligada aos novos produtos. Até a validação dos IDs reais dos produtos e da configuração segura do webhook, a equipe deve conferir o pagamento e ativar a matrícula manualmente.
 5. Revisão pedagógica independente das questões e dos critérios de aprovação.
 6. Teste real de emissão, consulta e revogação de certificados.
-7. Auditoria de regressão de IA Estendida e Programação Assistida por IA.
+7. Auditoria de regressão específica da Inteligência Artificial Estendida.
 8. Atualização final dos termos, política de privacidade, suporte e condições comerciais.
 
 ## 6. Condição de publicação
 
 A camada de banco e os fluxos automatizados passaram em teste transacional. O frontend foi submetido a QA estático, mas ainda requer teste de campo em navegador e homologação comercial.
 
-A implementação foi mesclada à branch `portfoliolimavirtual` pelo PR #7. O schema e as funções do Supabase foram aplicados ao projeto de produção. A disponibilidade pública das páginas após o processo de publicação do GitHub Pages ainda precisa de confirmação por teste de navegador; o ambiente de execução desta auditoria não conseguiu abrir as URLs públicas. Não anunciar a oferta comercial plena antes de concluir as pendências do item 5. O conteúdo não é DRM: após um aluno autorizado receber o material no navegador, não há garantia contra captura de tela ou cópia pelo próprio aluno.
+A implementação está na branch `portfoliolimavirtual`. O schema e as funções do Supabase foram aplicados ao projeto. A disponibilidade pública e a experiência real em navegador estão cobertas por smoke tests recém-adicionados ao GitHub Actions, cuja execução precisa terminar com sucesso antes de declarar homologação de campo. Não anunciar a oferta comercial plena antes de concluir as pendências do item 5. O conteúdo não é DRM: após um aluno autorizado receber o material no navegador, não há garantia contra captura de tela ou cópia pelo próprio aluno.
