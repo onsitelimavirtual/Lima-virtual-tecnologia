@@ -66,7 +66,7 @@
   }
   function renderIssued(record, mount) {
     if (!mount) throw new Error('Elemento de destino não informado.');
-    const cfg = configFor(record && record.course_id);
+    const cfg = configFor(record && (record.course_slug || record.course_id));
     const { issued, url, code } = validateIssuedRecord(record, cfg);
     const date = new Intl.DateTimeFormat('pt-BR', {dateStyle:'long', timeZone:'America/Sao_Paulo'}).format(issued);
     const article = document.createElement('article');
