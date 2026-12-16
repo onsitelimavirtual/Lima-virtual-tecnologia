@@ -61,6 +61,19 @@
   const $ = id => document.getElementById(id);
   let currentUser = null, busy = false;
   function msg(t) { $('lvcAuthMsg').textContent = t || ''; }
+  function setAdminNavigation(enabled) {
+    let link = document.getElementById('lvcAdminNavLink');
+    if (enabled && !link) {
+      link = document.createElement('a');
+      link.id = 'lvcAdminNavLink';
+      link.href = 'lvc-admin.html';
+      link.textContent = 'Administração';
+      link.setAttribute('aria-label', 'Abrir painel de administração');
+      nav.appendChild(link);
+    } else if (!enabled && link) {
+      link.remove();
+    }
+  }
   function setBusy(v) {
     busy = v;
     ['lvcSignIn','lvcSignUp','lvcGoogle','lvcReset'].forEach(id => { $(id).disabled = v; });
@@ -76,6 +89,7 @@
   }
   function renderUser(user) {
     currentUser = user || null;
+    if (!currentUser) setAdminNavigation(false);
     $('lvcUserStatus').textContent = currentUser ? 'Conectado: ' + (currentUser.email || 'conta autenticada') : 'Você ainda não entrou.';
     $('lvcSignOut').hidden = !currentUser;
     $('lvcSignIn').hidden = !!currentUser;
@@ -104,11 +118,12 @@
         const { data: admin, error: adminError } = await c.rpc('lvc_is_admin');
         if (adminError) throw adminError;
         $('lvcAdminLink').hidden = admin !== true;
+        setAdminNavigation(admin === true);
         if (admin === true) {
           $('lvcUserStatus').textContent = 'Administrador Lima Virtual · acesso integral aos conteúdos habilitado.';
           $('lvcUserCourses').textContent = 'Perfil administrativo verificado pelo servidor. Acesso aos materiais de todos os cursos, sem necessidade de matrícula individual.';
         }
-      } catch (_) { $('lvcAdminLink').hidden = true; }
+      } catch (_) { $('lvcAdminLink').hidden = true; setAdminNavigation(false); }
       return user;
     } catch (e) {
       renderUser(null);
