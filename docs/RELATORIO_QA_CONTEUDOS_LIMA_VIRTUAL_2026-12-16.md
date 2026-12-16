@@ -40,8 +40,12 @@ A Inteligência Artificial Estendida permanece como formação independente, com
 
 ### Matrícula e administração
 - O portal aceita solicitação de matrícula por curso, inclusive por links com o parâmetro `?curso=`.
+- O fluxo de recuperação de senha inclui solicitação por e-mail e atualização da nova senha após retorno do link de recuperação. A validação de campo do e-mail de recuperação e a presença do controle de nova senha foram verificadas; o ciclo completo de e-mail precisa de teste com uma conta real.
+- O redirecionamento OAuth Google foi observado no navegador, chegando ao domínio `accounts.google.com`; o login completo e o retorno à sessão precisam de confirmação com uma conta real.
 - As solicitações ficam pendentes até validação.
 - O console administrativo apresenta visão geral dos cursos, filas de matrículas e certificados, matrículas ativas, renovação e suspensão de acesso.
+- As filas administrativas foram corrigidas para evitar ambiguidade de colunas de saída e incompatibilidade de tipo de e-mail; os três RPCs de fila foram testados com contexto administrativo.
+- O fluxo de solicitação de matrícula → fila pendente → ativação administrativa foi testado em transação, com validade padrão de 12 meses e rollback dos dados de teste.
 - Administradores autorizados recebem atalho direto para o console no menu principal; o console restaura uma sessão administrativa válida.
 - A ativação administrativa concede validade padrão de 12 meses, salvo data futura definida pelo administrador.
 - A verificação pública de certificados usa RPC própria e não expõe dados privados além dos dados de validação.
@@ -64,6 +68,8 @@ Também foi testada uma tentativa de informar 100% de progresso diretamente pelo
 
 A transação foi revertida intencionalmente. Consulta posterior confirmou zero matrículas, progresso, pedidos de certificado, certificados ou tentativas residuais dos testes.
 
+Um teste administrativo adicional confirmou solicitação de matrícula, presença na fila, ativação com validade padrão de 12 meses, suspensão, reativação e renovação; a transação também foi revertida. Outro teste transacional confirmou emissão, validação pública e revogação de certificado, com estado público alterado para `revoked`; os registros de teste foram revertidos.
+
 ### Frontend — sintaxe e estrutura
 - Sintaxe JavaScript do portal, plataforma, runtime dos três cursos, runtime oficial da Programação Assistida e console administrativo: aprovada.
 - Estrutura das páginas de conteúdo: 10, 8 e 4 módulos nas três formações novas.
@@ -73,7 +79,7 @@ A transação foi revertida intencionalmente. Consulta posterior confirmou zero 
 - Scripts compartilhados e referências de caminho: verificados.
 
 ### Navegador — Playwright / GitHub Actions
-O smoke test foi executado no GitHub Actions e concluído com sucesso. A execução verificou:
+O smoke test foi executado no GitHub Actions e concluído com sucesso (execução #12). Uma execução subsequente (#14) foi iniciada para acrescentar compilação sintática automatizada de scripts locais e inline. A execução #12 verificou:
 - portal principal em viewport desktop (1365 px) e celular (390 px);
 - páginas de apresentação das três formações novas;
 - três ambientes de conteúdo protegido;
@@ -83,7 +89,9 @@ O smoke test foi executado no GitHub Actions e concluído com sucesso. A execuç
 - ausência de overflow horizontal nas rotas testadas;
 - ausência de erros de página capturados;
 - bloqueio do conteúdo protegido sem sessão autenticada;
-- ausência do conteúdo integral da Programação Assistida no HTML público.
+- ausência do conteúdo integral da Programação Assistida no HTML público;
+- presença dos controles de Google OAuth e recuperação de senha, controle de atualização de senha oculto até o evento de recuperação;
+- redirecionamento OAuth para o domínio do Google.
 
 O teste de navegador foi executado sem credenciais de aluno. Portanto, ele valida navegação pública, layout, bloqueio e carregamento básico, mas não substitui o teste de campo autenticado com contas reais.
 
@@ -101,7 +109,7 @@ A Inteligência Artificial Estendida mantém seu ambiente V5.9, autenticação, 
 ## 5. Pendências para homologação comercial plena
 
 1. Teste autenticado de campo em Android e desktop, com conta real de aluno e conta administrativa.
-2. Confirmação operacional de cadastro, e-mail, recuperação de senha, sessão e OAuth Google. O código do fluxo Google existe, mas a configuração de provedor e URLs de retorno deve ser confirmada no Supabase.
+2. Teste autenticado com conta real para cadastro, confirmação de e-mail, recuperação de senha por link, atualização da senha, sessão e retorno completo do OAuth Google. O redirecionamento ao Google já foi observado, mas o ciclo completo de autenticação não foi concluído com credenciais reais.
 3. Teste real de solicitação e ativação de matrícula pelo console administrativo.
 4. Os checkouts Kiwify já existentes permanecem nos três landing pages. A ativação automática por webhook ainda não está ligada aos novos produtos. Até validar os IDs reais dos produtos e configurar o segredo do webhook, a equipe deve conferir o pagamento e ativar a matrícula manualmente.
 5. Revisão pedagógica independente do banco de questões e dos critérios de aprovação.
@@ -113,6 +121,6 @@ A Inteligência Artificial Estendida mantém seu ambiente V5.9, autenticação, 
 
 A camada de banco, as avaliações server-side, o progresso oficial e o fluxo de certificação dos quatro cursos integrados passaram no teste transacional. O smoke test de navegador desktop/mobile passou nas rotas públicas e protegidas sem sessão.
 
-O portal está operacional para catálogo, solicitação de matrícula, ativação administrativa, estudo autenticado, avaliações oficiais, progresso e solicitação/emissão administrativa de certificados nas quatro formações integradas.
+O portal está operacional para catálogo, solicitação de matrícula, ativação administrativa, estudo autenticado, avaliações oficiais, progresso e solicitação/emissão/validação/revogação administrativa de certificados nas quatro formações integradas. O fluxo de recuperação de senha está implementado e o redirecionamento Google foi observado; a confirmação de e-mail e o ciclo de autenticação completo ainda exigem conta real.
 
 **Ainda não declarar homologação comercial integral** até concluir os testes autenticados de campo, confirmar OAuth Google, automatizar ou formalizar o procedimento de conciliação Kiwify e concluir a regressão da Inteligência Artificial Estendida.
