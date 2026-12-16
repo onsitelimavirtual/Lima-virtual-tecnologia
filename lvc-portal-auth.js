@@ -47,7 +47,7 @@
         <button class="btn blue" id="lvcSignIn" type="button">Entrar</button>
         <button class="btn enroll" id="lvcSignUp" type="button">Criar conta</button>
         <button class="btn lvc-google" id="lvcGoogle" type="button">Entrar com Google</button>
-        <button class="btn blue" id="lvcReset" type="button">Recuperar senha</button>
+        <button class="btn blue" id="lvcReset" type="button">Recuperar senha</button>\n        <button class="btn blue" id="lvcUpdatePassword" type="button" hidden>Salvar nova senha</button>
         <button class="btn blue" id="lvcSignOut" type="button" hidden>Sair</button>
         <button class="btn blue" id="lvcClose" type="button">Fechar</button>
       </div>
@@ -76,7 +76,7 @@
   }
   function setBusy(v) {
     busy = v;
-    ['lvcSignIn','lvcSignUp','lvcGoogle','lvcReset'].forEach(id => { $(id).disabled = v; });
+    ['lvcSignIn','lvcSignUp','lvcGoogle','lvcReset','lvcUpdatePassword'].forEach(id => { $(id).disabled = v; });
   }
   function friendly(e) {
     const m = e?.message || String(e || 'Erro desconhecido');
@@ -202,6 +202,23 @@
     } catch (e) { msg('Falha no acesso com Google: ' + friendly(e)); setBusy(false); }
   });
 
+  $('lvcUpdatePassword').addEventListener('click', async () => {
+    if (busy) return;
+    try {
+      const password = $('lvcPassword').value;
+      if (password.length < 10) throw new Error('Use uma nova senha com pelo menos 10 caracteres.');
+      setBusy(true); msg('Atualizando sua senha...');
+      const { error } = await LVCPlatform.getClient().auth.updateUser({ password });
+      if (error) throw error;
+      $('lvcPassword').value = '';
+      $('lvcUpdatePassword').hidden = true;
+      $('lvcPassword').placeholder = 'Mínimo de 10 caracteres';
+      $('lvcPassword').setAttribute('aria-label','Senha');
+      msg('Senha atualizada com sucesso. Você já pode usar a nova senha nos próximos acessos.');
+    } catch (e) { msg('Não foi possível atualizar a senha: ' + friendly(e)); }
+    finally { setBusy(false); }
+  });
+
   $('lvcReset').addEventListener('click', async () => {
     if (busy) return;
     try {
@@ -263,8 +280,17 @@
 
   // Do not call async Supabase methods from inside onAuthStateChange (avoids auth-lock deadlocks).
   const client = LVCPlatform.getClient();
-  client.auth.onAuthStateChange((_event, session) => {
+  client.auth.onAuthStateChange((event, session) => {
     renderUser(session?.user || null);
+    if (event === 'PASSWORD_RECOVERY') {
+      $('lvcPassword').hidden = false;
+      $('lvcPassword').value = '';
+      $('lvcPassword').placeholder = 'Digite sua nova senha (mínimo de 10 caracteres)';
+      $('lvcPassword').setAttribute('aria-label','Nova senha');
+      $('lvcUpdatePassword').hidden = false;
+      msg('Link de recuperação validado. Informe sua nova senha e salve.');
+      if (!dlg.open) dlg.showModal();
+    }
   });
   refresh().then(async user => {
     if (sessionStorage.getItem('lvc.pendingCourse')) {
