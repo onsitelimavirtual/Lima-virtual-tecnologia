@@ -1,0 +1,7 @@
+/* Lima Virtual — certificado premium v6.0
+   Complemento responsivo e de impressão. A emissão continua dependente do registro servidor. */
+.iae-certificate-image{width:100%;max-width:1100px;margin:16px auto;overflow:hidden}
+.iae-certificate-image img{display:block;width:100%;height:auto;object-fit:contain}
+#certificate.cert-doc{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:700px){.iae-certificate-image{margin:10px auto}.iae-certificate-image img{width:100%;height:auto}}
+@media print{@page{size:A4 landscape;margin:0}.iae-certificate-image{max-width:none;width:297mm;margin:0;box-shadow:none}.iae-certificate-image img{width:297mm;height:210mm;object-fit:fill}}
