@@ -44,6 +44,9 @@ Cada módulo possui objetivo, conteúdo didático, estudo de caso, atividade/ent
 - A solicitação de certificado exige todos os módulos aprovados, avaliação final aprovada e progresso de 100%.
 
 ### Matrícula e administração
+- O console administrativo apresenta visão geral das formações, filas de matrículas e certificados, matrículas ativas, renovação por 12 meses e suspensão de acesso.
+- O menu principal mostra atalho direto à administração somente para contas autorizadas; o console restaura uma sessão administrativa válida.
+- A ativação administrativa concede validade padrão de 12 meses, salvo data futura explicitamente definida.
 - Os três cursos foram cadastrados como publicados em `lvc_courses`, com carga horária, quantidade de módulos e caminho do ambiente.
 - O portal passou a aceitar solicitação de matrícula por curso, inclusive por links com o parâmetro `?curso=`.
 - As solicitações entram como pendentes; o console administrativo existente permite ativar a matrícula.
@@ -103,4 +106,4 @@ Não houve fusão entre as formações.
 
 A camada de banco e os fluxos automatizados passaram em teste transacional. O frontend foi submetido a QA estático, mas ainda requer teste de campo em navegador e homologação comercial.
 
-A implementação está na branch `portfoliolimavirtual`. O schema e as funções do Supabase foram aplicados ao projeto. A disponibilidade pública e a experiência real em navegador estão cobertas por smoke tests recém-adicionados ao GitHub Actions, cuja execução precisa terminar com sucesso antes de declarar homologação de campo. Não anunciar a oferta comercial plena antes de concluir as pendências do item 5. O conteúdo não é DRM: após um aluno autorizado receber o material no navegador, não há garantia contra captura de tela ou cópia pelo próprio aluno.
+A implementação está na branch `portfoliolimavirtual`. O schema e as funções do Supabase foram aplicados ao projeto. A disponibilidade pública das rotas e os comportamentos básicos em navegador desktop/mobile passaram no smoke test Playwright do GitHub Actions. Ainda falta teste autenticado de campo com contas reais de aluno e administrador e validação real do OAuth Google. Não anunciar a oferta comercial plena antes de concluir as pendências do item 5. O conteúdo não é DRM: após um aluno autorizado receber o material no navegador, não há garantia contra captura de tela ou cópia pelo próprio aluno.
