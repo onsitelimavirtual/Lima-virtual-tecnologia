@@ -95,7 +95,7 @@ try {
         if (!script.src && script.textContent.trim()) {
           try { new Function(script.textContent); } catch (e) { errors.push('inline #' + index + ': ' + e.message); }
         }
-        if (script.src && new URL(script.src).origin === location.origin && /lvc-.*\\.js(?:\\?|$)/i.test(script.src)) {
+        if (script.src && new URL(script.src).origin === location.origin && /lvc-.*\.js(?:\?|$)/i.test(script.src)) {
           try {
             const response = await fetch(script.src);
             if (!response.ok) throw new Error('HTTP ' + response.status);
