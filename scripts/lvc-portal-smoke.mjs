@@ -50,7 +50,21 @@ try {
     if (home.width > home.viewport + 2) failures.push('Overflow horizontal no portal (' + width + 'px).');
     if (!home.courseLinks) failures.push('CTA de matrícula ausente no portal.');
     if (!home.accountButton) failures.push('Botão de conta ausente no portal.');
-    results.push({ route: '/', width, ...home });
+    await page.click('#lvcAccountBtn');
+    await page.waitForSelector('#lvcAuthDialog[open]');
+    const authControls = await page.evaluate(() => ({
+      google: !!document.querySelector('#lvcGoogle'),
+      reset: !!document.querySelector('#lvcReset'),
+      updatePasswordHidden: document.querySelector('#lvcUpdatePassword')?.hidden === true,
+      adminNavHidden: !document.querySelector('#lvcAdminNavLink')
+    }));
+    if (!authControls.google || !authControls.reset || !authControls.updatePasswordHidden || !authControls.adminNavHidden) {
+      failures.push('Controles de autenticação/recuperação ou visibilidade administrativa incorretos.');
+    }
+    await page.click('#lvcReset');
+    const resetMessage = await page.locator('#lvcAuthMsg').innerText();
+    if (!resetMessage.includes('Informe seu e-mail')) failures.push('Validação de e-mail da recuperação de senha ausente.');
+    results.push({ route: '/', width, ...home, authControls, resetMessage });
     await page.close();
   }
 
