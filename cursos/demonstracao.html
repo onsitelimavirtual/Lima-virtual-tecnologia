@@ -103,7 +103,7 @@ swiri:{center:"Segurança\noperacional",branches:[["Governar","Papéis · autori
 ]}
 };
 function buildMindMap(data){
- const colors=["#287f9b","#268b80","#b88732","#6d78a8"],cx=350,cy=132,positions=[[350,27],[625,132],[350,237],[75,132]];
+ const colors=["#287f9b","#268b80","#b88732","#6d78a8"],cx=350,cy=132,positions=[[350,45],[580,132],[350,219],[120,132]];
  let out='<svg viewBox="0 0 700 264" role="img" aria-label="Mapa mental visual com conceito central e quatro ramificações"><defs><filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#153b55" flood-opacity=".12"/></filter></defs>';
  positions.forEach((p,i)=>{out+='<path d="M'+cx+' '+cy+' Q'+((cx+p[0])/2)+' '+((cy+p[1])/2-((i%2)?-14:14))+' '+p[0]+' '+p[1]+'" fill="none" stroke="'+colors[i]+'" stroke-width="4" stroke-linecap="round"/>';});
  positions.forEach((p,i)=>{const lines=data.branches[i],x=p[0],y=p[1],w=170,h=66;out+='<g filter="url(#softShadow)"><rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="13" fill="#fff" stroke="'+colors[i]+'" stroke-width="2"/><text x="'+x+'" y="'+(y-5)+'" text-anchor="middle" font-size="16" font-weight="800" fill="#18364b">'+lines[0]+'</text><text x="'+x+'" y="'+(y+17)+'" text-anchor="middle" font-size="11" fill="#536b7a">'+lines[1]+'</text></g>';});
