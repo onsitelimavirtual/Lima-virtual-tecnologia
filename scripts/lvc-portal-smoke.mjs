@@ -64,7 +64,22 @@ try {
     await page.click('#lvcReset');
     const resetMessage = await page.locator('#lvcAuthMsg').innerText();
     if (!resetMessage.includes('Informe seu e-mail')) failures.push('Validação de e-mail da recuperação de senha ausente.');
-    results.push({ route: '/', width, ...home, authControls, resetMessage });
+    let googleOAuth = 'not tested';
+    if (width === 1365) {
+      try {
+        await page.click('#lvcGoogle');
+        await page.waitForURL(url => url.hostname === 'accounts.google.com', { timeout: 15000 });
+        const oauthText = await page.locator('body').innerText().catch(() => '');
+        if (/redirect_uri_mismatch|OAuth client was not found|Error 400/i.test(oauthText)) {
+          failures.push('Google OAuth redirecionou para uma página de erro de configuração.');
+        }
+        googleOAuth = 'redirected to Google';
+      } catch (error) {
+        googleOAuth = 'failed: ' + error.message;
+        failures.push('Google OAuth não iniciou redirecionamento para accounts.google.com.');
+      }
+    }
+    results.push({ route: '/', width, ...home, authControls, resetMessage, googleOAuth });
     await page.close();
   }
 
