@@ -1,0 +1,27 @@
+name: Package Lima Virtual Cursos source ZIP
+on:
+  push:
+    branches: [portfoliolimavirtual]
+    paths:
+      - '.github/workflows/package-lvc-zip.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: portfoliolimavirtual
+      - name: Create complete ZIP
+        run: |
+          zip -qr Lima_Virtual_Cursos_Completo.zip . \
+            -x '.git/*' 'node_modules/*' 'dist/*' '.DS_Store' '*/.DS_Store' '*/node_modules/*'
+      - name: Upload ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lima-Virtual-Cursos-Completo
+          path: Lima_Virtual_Cursos_Completo.zip
+          if-no-files-found: error
+          retention-days: 7
