@@ -16,12 +16,13 @@ jobs:
           ref: portfoliolimavirtual
       - name: Create complete ZIP
         run: |
-          zip -qr Lima_Virtual_Cursos_Completo.zip . \
-            -x '.git/*' 'node_modules/*' 'dist/*' '.DS_Store' '*/.DS_Store' '*/node_modules/*'
+          zip -qr /tmp/Lima_Virtual_Cursos_Completo.zip . \
+            -x '.git/*' 'node_modules/*' 'dist/*' '.DS_Store' '*/.DS_Store' '*/node_modules/*' \
+               'Lima_Virtual_Cursos_Completo.zip'
       - name: Upload ZIP
         uses: actions/upload-artifact@v4
         with:
           name: Lima-Virtual-Cursos-Completo
-          path: Lima_Virtual_Cursos_Completo.zip
+          path: /tmp/Lima_Virtual_Cursos_Completo.zip
           if-no-files-found: error
           retention-days: 7
