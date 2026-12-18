@@ -23,3 +23,6 @@ P21,Programação Assistida,Conteúdo por módulo,10 módulos com aula exemplo m
 P22,Projeto final,Proporcionalidade,Uma jornada até três funções três testes e apresentação breve,Laboratório reorganizado em quatro entregas totalizando 20h e checklist QA reduzido a seis itens,Implementado — validação no navegador pendente
 P23,Prontidão técnica,Progresso e certificação,Registro server-side e certificado institucional verificável,Programação Assistida ainda usa armazenamento local e gera apenas prévia,Review — migração backend necessária
 P24,SWIRI Academy,Matrícula existente,Preservar acesso do cursista antes da migração,Uma matrícula ativa vinculada ao curso draft e sem módulos publicados,Review — reconciliação obrigatória
+P25,Backend Programação,E2E transacional,10 avaliações de módulo + final + pedido de certificado + leitura de evidência,Teste administrativo executado em transação com rollback; zero linhas residuais,Implementado — aluno real/cross-device pendente
+P26,Liberação,Separação de gates,Estrutura PASS separado de liberação REVIEW,Relatório RPC retorna structural_gate e release_gate,Implementado — revisão humana/piloto pendentes
+P27,Checkout,Proteção comercial,Não vender curso sem homologação server-side e E2E,Checkout Programação suspenso e teste Playwright de regressão incluído,Implementado — CI final pendente
