@@ -12,6 +12,7 @@ const routes = [
   'cursos/recursos/flashcards-ia-estendida-80h.html',
   'cursos/recursos/swiri-academy-20h-preview.html',
   'cursos/Programacao_Assistida_por_IA_100h.html',
+  'cursos/Inteligencia_Artificial_Estendida_V5.9.html',
   'lvc-admin.html',
   'validar-certificado.html'
 ];
@@ -34,7 +35,7 @@ const browser = await chromium.launch({ headless: true });
 const failures = [];
 const results = [];
 try {
-  for (const width of [1365, 390]) {
+  for (const width of [1365, 768, 390]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     page.on('pageerror', error => failures.push(width + 'px ' + page.url() + ': ' + error.message));
     const response = await page.goto(base, { waitUntil: 'domcontentloaded' });
@@ -125,7 +126,9 @@ try {
       flashcards: document.querySelectorAll('details.card').length,
       bodyText: document.body.innerText.toLowerCase(),
       checkoutLinks: document.querySelectorAll('a[href*="kiwify.app"], a[href*="pay.kiwify.com.br"]').length,
-      swiriPreviewLink: !!document.querySelector('a[href*="swiri-academy-20h-preview.html"]')
+      swiriPreviewLink: !!document.querySelector('a[href*="swiri-academy-20h-preview.html"]'),
+      flashcardsNavLink: !!document.querySelector('a[href*="flashcards-ia-estendida-80h.html"]'),
+      hasLiveRegion: !!document.querySelector('[aria-live="polite"], [role="status"]')
     }));
     if (data.width > data.viewport + 2) failures.push('Overflow horizontal: ' + route);
     if (route.startsWith('cursos/conteudos/') && !data.guard) failures.push('A página protegida não exibiu bloqueio sem sessão: ' + route);
@@ -134,6 +137,7 @@ try {
     if (route === 'validar-certificado.html' && !data.verifyForm) failures.push('Formulário de validação de certificado ausente.');
     if (route.endsWith('flashcards-ia-estendida-80h.html') && (data.flashcards !== 0 || !data.bodyText.includes('entre na inteligência artificial estendida'))) failures.push('Flashcards IA Estendida: conteúdo deve exigir sessão/licença ativa.');
     if (route.endsWith('Inteligencia_Artificial_Estendida_V5.9.html') && data.flashcardsNavLink) failures.push('Link de flashcards não deve aparecer no modo demonstração.');
+    if (route.endsWith('flashcards-ia-estendida-80h.html') && !data.hasLiveRegion) failures.push('Flashcards: mensagens de estado precisam de região acessível.');
     if (route.endsWith('swiri-academy-20h-preview.html') && (data.moduleSections !== 5 || data.flashcards !== 8 || !data.bodyText.includes('prévia didática'))) failures.push('Prévia SWIRI: estrutura, cartões ou aviso de prévia inválidos.');
     if (route.endsWith('cursos/swiri-academy-20h.html') && (data.checkoutLinks !== 0 || !data.bodyText.includes('inscrições suspensas') || !data.swiriPreviewLink)) failures.push('SWIRI: checkout deve permanecer suspenso até o ambiente independente ser homologado.');
     results.push({ route, ...data });
