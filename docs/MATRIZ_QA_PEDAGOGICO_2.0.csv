@@ -1,0 +1,19 @@
+ID,Área,Verificação,Critério de aceite,Evidência,Status
+P01,Conteúdo,Objetivo por módulo,Objetivo observável e alinhado à matriz,18 módulos atualizados e matrizes de curso existentes,Parcial — revisão especialista pendente
+P02,Conteúdo,Explicação didática,Conceitos explicados com exemplo e limites,Conteúdo HTML/JSON existente no LMS,Parcial — revisão especialista pendente
+P03,Mapa mental,Correção conceitual,Mapa por módulo e relações corretas,18 mapas estruturados no backend; mapas IA Estendida existentes,Implementado — revisão especialista pendente
+P04,Flashcards,Precisão e clareza,No mínimo 2 por módulo com resposta verificável,36 flashcards backend + 24 IA Estendida + Programação Assistida,Implementado — revisão pedagógica pendente
+P05,Prática,Progressão,Exercício evolui de compreensão para aplicação,Atividades e entregas existentes nos módulos,Parcial — execução em turma pendente
+P06,Avaliação,Feedback,Questões contextualizadas e feedback explicativo,54 questões revisadas com explicação no banco,Implementado — teste de RPC pendente
+P07,Projeto,Proporcionalidade,Escopo cabe na carga e competência,Rubricas proporcionais nos materiais,Parcial — validação institucional pendente
+P08,Projeto,Evidência,Entrega reproduzível e verificável,Entregas e artefatos definidos por módulo,Parcial — execução de aluno pendente
+P09,Acessibilidade,Teclado e semântica,Operável por teclado e estrutura semântica,Revisão estática parcial,Parcial — teste assistivo pendente
+P10,Responsividade,Mobile e desktop,Sem corte ou sobreposição em 360/768/1280px,CSS responsivo existente,Parcial — teste real pendente
+P11,Integridade,Links e navegação,Todos os destinos existem e funcionam,Arquivos de conteúdo e recursos criados,Parcial — teste em navegador pendente
+P12,Plataforma,Autenticação,Login/logout/recuperação testados,Runtime Supabase existente,Parcial — E2E pendente
+P13,Plataforma,Matrícula e autorização,Servidor bloqueia conta sem matrícula,RPC exige autenticação e matrícula,Parcial — testes negativos reais pendentes
+P14,Plataforma,Progresso,Persistência entre sessões/dispositivos,Modelo lvc_progress e RPC existentes,Parcial — teste cross-device pendente
+P15,Certificado,Validação server-side,Curso/titular/carga/status/revogação conferidos,Funções e tabelas existentes; SWIRI retirado do LMS geral,Parcial — homologação e testes pendentes
+P16,Comercial,Checkout e webhook,Compra/duplicidade/reembolso/chargeback testados,Não verificado nesta etapa,Pendente
+P17,Piloto,Aprendizagem,Conclusão/dúvidas/resultados/satisfação medidos,Não executado nesta etapa,Pendente
+P18,Governança,Privacidade e segurança,Dados/acesso/retenção/segredos revisados,5 SECURITY DEFINER anon; 42 authenticated; 2 search_path mutáveis; proteção de senha comprometida desativada; funções LVC inspecionadas,Parcial — revisão global e configuração Auth pendentes
