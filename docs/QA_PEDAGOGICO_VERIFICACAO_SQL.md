@@ -1,0 +1,64 @@
+# Verificação SQL — Baseline Pedagógica 2.0
+
+Execute no projeto Supabase Painel-Lima-Virtual com perfil de leitura. As consultas são somente leitura.
+
+## 1. Cobertura de mapas e flashcards
+
+```sql
+select
+  course_slug,
+  count(*) as modules,
+  count(*) filter (
+    where jsonb_typeof(content_json->'mindMap') = 'array'
+      and jsonb_array_length(content_json->'mindMap') >= 4
+  ) as modules_with_mind_map,
+  count(*) filter (
+    where jsonb_typeof(content_json->'flashcards') = 'array'
+      and jsonb_array_length(content_json->'flashcards') >= 2
+  ) as modules_with_flashcards
+from lvc_private.course_modules
+where course_slug in ('ia-aplicada-aos-negocios','desenvolvimento-web-com-ia')
+group by course_slug
+order by course_slug;
+```
+
+## 2. Qualidade estrutural do banco de questões
+
+```sql
+select
+  cm.course_slug,
+  count(q.id) as questions,
+  count(q.id) filter (
+    where jsonb_typeof(q.options) = 'array'
+      and jsonb_array_length(q.options) = 4
+      and q.correct_index between 0 and 3
+      and length(coalesce(q.explanation,'')) > 40
+  ) as structurally_valid_questions,
+  count(distinct q.prompt) as unique_prompts
+from lvc_private.course_modules cm
+join lvc_private.module_questions q on q.module_id = cm.id
+where cm.course_slug in ('ia-aplicada-aos-negocios','desenvolvimento-web-com-ia')
+group by cm.course_slug
+order by cm.course_slug;
+```
+
+## 3. Separação da SWIRI Academy
+
+```sql
+select
+  c.slug,
+  c.status,
+  c.workload_hours,
+  count(cm.id) as total_modules,
+  count(cm.id) filter (where cm.published) as published_modules
+from public.lvc_courses c
+left join lvc_private.course_modules cm on cm.course_slug = c.slug
+where c.slug = 'swiri-academy'
+group by c.slug,c.status,c.workload_hours;
+```
+
+## 4. Critérios de interpretação
+- IA Aplicada aos Negócios: 8 módulos, 8 mapas, 8 módulos com flashcards, 24 questões.
+- Desenvolvimento Web com IA: 10 módulos, 10 mapas, 10 módulos com flashcards, 30 questões.
+- SWIRI Academy: status draft no LMS compartilhado e zero módulos publicados; dados preservados para migração ao ambiente independente.
+- Resultado estrutural positivo não substitui teste de autenticação real, execução de avaliações, revisão por especialista, acessibilidade, piloto ou homologação de carga horária.
