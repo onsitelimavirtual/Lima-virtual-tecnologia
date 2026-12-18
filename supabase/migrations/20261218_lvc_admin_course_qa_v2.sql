@@ -1,12 +1,9 @@
--- QA de liberação v2: não aprova Programação Assistida enquanto persistência/certificação não forem centralizadas.
--- Matrículas ativas em cursos draft são sinalizadas para reconciliação, nunca removidas automaticamente.
+-- Gate de liberação v2.
+-- Programação Assistida permanece REVIEW até migrar progresso e certificação ao servidor.
+-- Matrículas ativas em curso draft são sinalizadas; nunca são removidas automaticamente.
 
 create or replace function public.lvc_admin_course_qa()
-returns jsonb
-language plpgsql
-stable
-security definer
-set search_path = ''
+returns jsonb language plpgsql stable security definer set search_path = ''
 as $function$
 declare v_result jsonb;
 begin
@@ -42,8 +39,7 @@ begin
       (slug='swiri-academy' and status='draft' and published_modules=0 and active_enrollments>0) as requires_enrollment_review
     from metrics
   )
-  select jsonb_build_object(
-    'generated_at',now(),'scope','structural_and_release_gates',
+  select jsonb_build_object('generated_at',now(),'scope','structural_and_release_gates',
     'courses',coalesce(jsonb_agg(jsonb_build_object(
       'slug',slug,'title',title,'status',status,'workload_hours',workload_hours,
       'expected_modules',expected_modules,'actual_modules',actual_modules,
@@ -51,8 +47,7 @@ begin
       'modules_with_content',modules_with_content,'modules_with_mind_map',modules_with_mind_map,
       'modules_with_flashcards',modules_with_flashcards,'questions',questions,
       'structurally_valid_questions',structurally_valid_questions,
-      'structural_gate',case when structural_gate_pass then 'PASS'
-        when slug='programacao-assistida-ia' or requires_enrollment_review then 'REVIEW' else 'BLOCK' end,
+      'structural_gate',case when structural_gate_pass then 'PASS' when slug='programacao-assistida-ia' or requires_enrollment_review then 'REVIEW' else 'BLOCK' end,
       'gate_reason',case
         when slug='programacao-assistida-ia' then 'O ambiente atual informa que autenticação, persistência centralizada, frequência e certificação oficial ainda precisam ser implantadas; o progresso é local ao navegador.'
         when requires_enrollment_review then 'Existe matrícula ativa em curso draft sem módulos publicados; reconciliar e preservar a experiência do cursista antes de migrar ou encerrar.'
