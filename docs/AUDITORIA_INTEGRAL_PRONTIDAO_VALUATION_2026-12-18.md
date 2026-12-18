@@ -1,0 +1,237 @@
+# Auditoria integral de prontidão e avaliação de ativos — Lima Virtual Tecnologia
+
+**Data de referência:** 18/12/2026  
+**Escopo:** portfólio ativo da Lima Virtual Tecnologia e ativos relacionados expressamente separados.  
+**Repositório institucional:** https://github.com/onsitelimavirtual/Lima-virtual-tecnologia  
+**Branch:** `portfoliolimavirtual`
+
+## 1. Parecer executivo
+
+A Lima Virtual possui um conjunto relevante de ativos de software, educação digital, automação e documentação. A estrutura já supera a condição de simples protótipos isolados: há aplicações independentes, LMS com backend privado e avaliação server-side em parte das formações, módulos com QA automatizado e integração interna de sessão no Alcance Studio.
+
+Entretanto, **a estrutura ainda não está integralmente pronta para ser apresentada como uma plataforma empresarial única, com autenticação, dados, operação e faturamento unificados**. A integração hoje é heterogênea: algumas partes compartilham componentes e sessão; outras são produtos independentes, com backend e controles próprios; outras aparecem somente como links ou páginas no portal.
+
+**Conclusão de prontidão:** portfólio tecnológico avançado, com prontidão comercial condicionada por produto. Não declarar homologação global nem operação SaaS integrada antes de resolver os bloqueios deste relatório.
+
+## 2. Perímetro correto do portfólio
+
+A avaliação considera o portfólio ativo pretendido, respeitando as decisões de escopo:
+- Lima Virtual Tecnologia e seu portal institucional.
+- Lima Virtual Cursos/LMS e as formações publicadas ou em implantação.
+- Write and Back como recurso didático integrado às formações, não como produto independente.
+- Alcance Studio Intelligence.
+- SecPulse Studio.
+- SWIRI Academy, exclusivamente como formação de 20 horas; a plataforma SWIRI não integra a oferta principal.
+- NAVI é projeto independente e relacionado ao ecossistema, mas não é consolidado como ativo operacional da Lima Virtual Tecnologia nesta avaliação.
+
+**Fora da oferta e fora da avaliação comercial consolidada desta etapa:** Dataservice, San Financer, TwoSix English, AVI + EDI e plataforma SWIRI. Seus repositórios/arquivos podem permanecer preservados, mas não são apresentados como produtos ativos nem somados ao valuation. Não se atribui valor independente ao Write and Back, para evitar dupla contagem.
+
+## 3. Inventário técnico e evidências
+
+### 3.1 Portal institucional e LMS
+
+**Repositório:** https://github.com/onsitelimavirtual/Lima-virtual-tecnologia  
+**Branch:** `portfoliolimavirtual`
+
+Evidências:
+- PR #3 integrou a apresentação institucional do SecPulse, mantendo o produto tecnicamente independente.
+- PR #7 integrou conteúdos privados, RPCs autenticadas, avaliações, progresso e fluxo administrativo de certificados para as formações descritas no relatório de implantação.
+- PR #9 incorporou baseline pedagógica 2.0, mapas mentais e flashcards; SWIRI Academy foi marcada como draft e seus módulos foram despublicados do LMS compartilhado.
+- CI #59 foi registrado na matriz como aprovado em 13 rotas e três larguras; o presente trabalho não repetiu essa execução.
+
+**Situação:** estrutura institucional e educacional substancialmente implementada. A liberação comercial ainda depende de testes reais de autenticação, piloto, revisão pedagógica, certificação e integração comercial.
+
+### 3.2 Duplicidade de portal de cursos — achado de prioridade alta
+
+Foi localizado outro repositório:
+https://github.com/onsitelimavirtual/lima-virtual-cursos
+
+Esse repositório possui CNAME configurado para `portal.limavirtual.com.br`, enquanto o repositório institucional atual também contém páginas e runtimes de cursos dentro de `cursos/`.
+
+O portal separado contém catálogo e código de cursos com histórico funcional anterior; seu catálogo ainda apresenta Write and Back Lab como card separado. Já o repositório institucional atual contém a edição educacional Write and Back 5.2.0 dentro da área de cursos.
+
+**Risco:** divergência de versões, conteúdo, autenticação, termos, certificados e links entre dois portais que podem ser percebidos como o mesmo serviço.
+
+**Ação de prontidão:** definir um único portal canônico, documentar a origem oficial de cada runtime e alinhar DNS/CNAME, links, autenticação e certificados. Não alterar DNS nem retirar o portal antigo antes de validar o destino e preservar os caminhos existentes.
+
+### 3.3 Write and Back — integração didática
+
+No repositório institucional, o arquivo `cursos/write-and-back-educacional.html` identifica a versão 5.2.0 e descreve a edição educacional vinculada ao curso Programação Assistida por IA.
+
+O repositório separado `onsitelimavirtual/Write-and-Back` contém README da versão 5.0.3. A existência desse repositório não o transforma em produto comercial autônomo.
+
+**Situação:** a edição 5.2.0 está incorporada ao ambiente de formação. É necessário manter uma única fonte de verdade e impedir que uma versão antiga seja oferecida como produto separado.
+
+### 3.4 Alcance Studio Intelligence 5.4.3
+
+**Repositório:** https://github.com/Lima-Virtual-Pro/Alcance-Studio-Inteligence
+
+A documentação descreve:
+- aplicação principal e módulo de inteligência/campanhas;
+- API Python/FastAPI no Render para análise de URL/ZIP, tracking, métricas e webhooks;
+- autenticação Supabase;
+- integração de sessão entre aplicativo principal e módulo Intelligence.
+
+**Evidência recente:** commit `f4b31972f38287aa36f84d77497b4cd022b4313a` adicionou testes de regressão para compartilhamento de sessão e preservação da conta autenticada quando workspace ou integrações falham. No GitHub Actions, o workflow **QA Alcance Studio 5.4.3 #103** concluiu com sucesso e o workflow de empacotamento **#63** também concluiu com sucesso. Os jobs executaram testes estáticos Node e geração/upload do ZIP.
+
+**Limites documentados no README:**
+- a API não usa modelo generativo externo; resultados precisam de revisão humana;
+- o tracking usa SQLite no disco do serviço; em plano sem disco persistente, eventos podem se perder em reinicializações;
+- configuração do Blueprint, variáveis de ambiente, segredo de webhook e persistência do Render precisam ser confirmados no painel;
+- documentos legais são minutas sujeitas a revisão.
+
+**Situação:** melhor evidência recente de QA entre os produtos examinados; ainda não é prova de teste comercial ponta a ponta, persistência durável, OAuth em contas reais ou operação de webhook em produção.
+
+### 3.5 SecPulse Studio 4.5.2
+
+**Repositório:** https://github.com/Lima-Virtual-Pro/sec-pulse
+
+O portal institucional exibe a versão 4.5.2. O README do produto descreve uma aplicação local-first de apoio à análise estática HTML, inventário, priorização de riscos, correções e evidências.
+
+**Limites explicitamente documentados:**
+- scanner estático e parcial;
+- score heurístico;
+- workspaces e papéis locais não equivalem a autorização de servidor;
+- sincronização Supabase é opcional/manual;
+- Correction Lab automatiza somente a proteção de links `target="_blank"` reconhecidos pelo padrão documentado;
+- hash SHA-256 não equivale a assinatura digital.
+
+Há commits recentes de recuperação da sessão Google/Supabase e migração de configuração, mas não foi encontrada execução de workflow associada ao commit mais recente examinado.
+
+**Situação:** produto com funcionalidades úteis e base de código própria, mas ainda local-first e com limites relevantes para uso empresarial multiusuário. Não apresentar como plataforma de segurança com controle centralizado de workspaces, resposta automática ou conformidade certificada.
+
+### 3.6 SWIRI Academy — 20 horas
+
+A decisão vigente é manter a formação SWIRI Academy de 20 horas e não recolocar a plataforma SWIRI na oferta principal.
+
+O registro técnico do LMS indica curso draft, sem módulos publicados no LMS compartilhado, e prévia didática independente. Os registros de matrícula anteriormente ativos foram confirmados como testes suspensos e não constituem pendência de aluno real.
+
+**Situação:** ativo curricular e didático em desenvolvimento; ainda precisa de ambiente próprio, backend, avaliações, progresso, certificado e homologação. Não somar a plataforma SWIRI como produto comercial ativo.
+
+### 3.7 NAVI — ativo independente relacionado
+
+**Repositório:** https://github.com/onsitelimavirtual/navi-educacional  
+**Branch padrão:** `oportunidades`  
+**Último marco examinado:** NAVI v4.0, commit `ffa2b8e4b79eb1068b0c0fdd7f782a629cc604f4`.
+
+O commit descreve integração de módulos, persistência remota, políticas de segurança e automação de QA. A página principal, porém, ainda declara que o construtor Web gera briefings, não executa código, não se conecta diretamente a modelos de IA, não publica projetos e mantém rascunhos localmente. Apps e Studio possuem fluxos de autenticação/sincronização mais avançados.
+
+Não foi localizada execução de workflow associada ao commit v4.0 consultado. A página indica “NAVI v4.0 · Homologação”, mas isso não comprova, isoladamente, homologação de todos os laboratórios.
+
+**Situação:** ativo independente, não consolidado ao LMS nem à autenticação da Lima Virtual Tecnologia. Não somado ao valuation da empresa nesta etapa; pode ser apresentado separadamente como ativo relacionado, sujeito à comprovação de titularidade e escopo de transferência.
+
+## 4. Integração real versus integração de portfólio
+
+| Relação | Evidência | Classificação |
+|---|---|---|
+| Portal institucional → LMS | Catálogo e páginas de cursos no repositório institucional | Integração de navegação/portal |
+| LMS → Write and Back | Edição 5.2.0 incorporada à área de cursos | Integração funcional didática |
+| Alcance principal ↔ Intelligence | Compartilhamento de sessão Supabase e testes de regressão | Integração interna do produto |
+| Portal institucional → SecPulse | Página e link para aplicação independente | Integração institucional, não SSO |
+| NAVI ↔ Lima Virtual Tecnologia | Links de retorno e identidade relacionada | Integração de navegação; produto independente |
+| SWIRI Academy → LMS | Curso draft e prévia; sem backend próprio homologado | Integração incompleta |
+| Identidade única entre todos os produtos | Não demonstrada | Não implementada/comprovada |
+| Faturamento e licenças centralizados | Não demonstrados para todo o portfólio | Não implementados/comprovados |
+| Dados, telemetria e auditoria centralizados | Cada sistema possui escopo e armazenamento próprios | Não implementados/comprovados |
+
+**Parecer:** a expressão correta hoje é “ecossistema de produtos com integração institucional e algumas integrações funcionais internas”. Ainda não é tecnicamente correto declarar “plataforma única totalmente integrada”.
+
+## 5. Matriz de prontidão
+
+| Ativo | Prontidão técnica observada | Prontidão comercial |
+|---|---|---|
+| Portal institucional | Parcialmente validado | Condicionada |
+| LMS/cursos integrados | Backend e QA documentados; E2E real pendente | Condicionada |
+| Write and Back educacional | Integrado ao curso; requer fonte única | Condicionada |
+| Alcance Studio 5.4.3 | CI estático e empacotamento aprovados | Condicionada à persistência e E2E |
+| SecPulse 4.5.2 | Local-first; autorização de servidor limitada | Não liberar como SaaS multiusuário pleno |
+| SWIRI Academy 20h | Prévia/currículo; backend independente pendente | Não liberar matrícula/certificado ainda |
+| NAVI v4.0 | Módulos evoluídos; diferenças entre escopo anunciado e implementado | Avaliar separadamente |
+
+## 6. Bloqueios prioritários para prontidão global
+
+### P0 — antes de declarar ecossistema integrado
+1. Definir portal canônico e eliminar divergência entre `portal.limavirtual.com.br` e o portal institucional atual, sem quebrar DNS, rotas ou histórico.
+2. Consolidar inventário de domínios, repositórios, projetos Supabase, serviços Render, chaves públicas, segredos, webhooks e responsáveis.
+3. Formalizar titularidade/cessão dos códigos e conteúdos, especialmente nos repositórios hospedados em contas GitHub distintas.
+4. Concluir E2E real do LMS, autenticação, Google OAuth, recuperação de senha, logout, progresso cross-device e certificado.
+5. Tornar persistente o tracking do Alcance e validar webhook, idempotência, segredo, reembolso e falha de entrega.
+6. Definir modelo de autorização server-side para SecPulse antes de ofertar uso empresarial multiusuário.
+
+### P1 — antes de expansão comercial
+1. Homologar SWIRI Academy em ambiente próprio e independente.
+2. Validar os fluxos reais do NAVI Web, Apps, Cyber e Studio; alinhar a página principal à persistência e capacidades efetivamente disponíveis.
+3. Revisar termos, privacidade, LGPD, retenção, backup/restauração, suporte e SLA por produto.
+4. Executar acessibilidade assistiva, mobile real, testes de carga proporcionais e pentest nos serviços expostos.
+5. Implantar indicadores comerciais reconciliados: receita líquida, vendas, reembolso, margem, renovação, churn, CAC e LTV.
+
+## 7. Avaliação indicativa de mercado
+
+### 7.1 Método e ressalvas
+
+Não há nesta auditoria demonstrações financeiras reconciliadas, receita líquida auditada, ARR, EBITDA/SDE normalizado, carteira de clientes pagantes, churn, retenção ou CAC/LTV suficientes para calcular um valuation financeiro de empresa em operação.
+
+Por isso, a estimativa abaixo é uma **faixa indicativa de valor dos ativos tecnológicos e didáticos**, com desconto por integração incompleta, ausência de métricas comerciais, dependência do fundador e titularidade ainda não formalizada. Não é laudo independente, preço garantido de venda nem valor contábil.
+
+Não foram aplicados múltiplos altos de SaaS/ARR. Referências de mercado para PMEs com receita de milhões não são comparáveis diretamente ao estágio atual. Múltiplos só fazem sentido quando o denominador (receita recorrente, receita reconhecida ou EBITDA) e a qualidade dos resultados estão comprovados.
+
+### 7.2 Faixa por núcleo de ativos
+
+| Núcleo | Faixa indicativa atual |
+|---|---:|
+| Lima Virtual Cursos, LMS, conteúdos e Write and Back integrado | R$ 120 mil – R$ 220 mil |
+| Alcance Studio Intelligence 5.4.3 | R$ 50 mil – R$ 110 mil |
+| SecPulse Studio 4.5.2 | R$ 20 mil – R$ 55 mil |
+| SWIRI Academy 20h — conteúdo e prévia, sem plataforma homologada | R$ 8 mil – R$ 20 mil |
+| Portal institucional, documentação e ativos de governança não duplicados | R$ 10 mil – R$ 25 mil |
+| Ajuste por sobreposição, integração e risco de titularidade | (R$ 10 mil – R$ 30 mil) |
+
+**Faixa indicativa consolidada da Lima Virtual Tecnologia: R$ 180 mil – R$ 400 mil.**
+
+A faixa considera o portfólio ativo definido neste documento e evita contar Write and Back duas vezes. A parcela do SecPulse e do Alcance depende de comprovação de cessão/licença dos direitos de propriedade intelectual para a entidade que venha a deter o negócio.
+
+### 7.3 NAVI em avaliação separada
+
+Como o NAVI foi definido como projeto independente, não foi somado à faixa principal. Como referência preliminar de ativo relacionado, seu estágio atual pode ser analisado separadamente em **R$ 25 mil – R$ 60 mil**, sujeito a auditoria funcional, comprovação de titularidade e validação das integrações anunciadas.
+
+Se os direitos de todos os ativos forem comprovadamente detidos pela mesma estrutura e houver decisão formal de negociação conjunta, a faixa indicativa do ecossistema ampliado (Lima Virtual Tecnologia + NAVI) seria **R$ 205 mil – R$ 460 mil**. Essa soma não representa valor de uma única pessoa jurídica nem elimina os riscos de integração.
+
+### 7.4 Cenário após prontidão
+
+Com portal canônico, integração de identidade definida, QA E2E real, persistência, segurança, documentação legal, direitos de software organizados e validação comercial, a faixa de planejamento da Lima Virtual Tecnologia poderia evoluir para **R$ 280 mil – R$ 520 mil**, ainda sem prêmio por receita recorrente não comprovada.
+
+Para sustentar valor superior, especialmente uma avaliação próxima ou acima de R$ 1 milhão, será necessário demonstrar vendas recorrentes, margem, retenção, contratos, baixa concentração de clientes, operação menos dependente do fundador e direitos transferíveis sobre todo o código e conteúdo.
+
+## 8. Referências metodológicas
+
+- Arizen, “How to Value Your SMB: Business Valuation Guide for Brazil” (10/03/2026): explica DCF, EBITDA e transações comparáveis; suas faixas de múltiplos referem-se a empresas com receita significativamente superior à operação aqui documentada e não foram aplicadas diretamente.
+- Valuation Advisor, “SaaS Business Valuation”: diferencia ARR, receita reconhecida, EBITDA, valor da firma e valor do capital próprio, destacando que não há múltiplo universal.
+- BizBuySell, “How to Buy an Online or Technology Business”: destaca a necessidade de verificar a transferência de código, domínio, contas, banco, marca, contratos e licenças na diligência de aquisição.
+
+## 9. Limitações desta auditoria
+
+- A análise de GitHub confirma código, documentação, commits e execuções de CI consultadas, mas não substitui testes autenticados em produção.
+- Não houve acesso administrativo direto a todos os projetos Supabase, Render, Cloudflare, DNS ou Kiwify nesta execução.
+- Não foram executados testes reais de compra, webhook, login Google, recuperação de senha, backup, restauração, carga ou pentest.
+- Acesso de escrita a um repositório GitHub não é, isoladamente, prova jurídica de propriedade intelectual.
+- Os valores apresentados são faixas de planejamento, não avaliação independente.
+
+## 10. Plano de entrega da prontidão
+
+1. Resolver a duplicidade dos portais e declarar a fonte de verdade.
+2. Consolidar o inventário técnico e jurídico de ativos, domínios, bancos e segredos.
+3. Homologar o LMS e a integração educacional do Write and Back.
+4. Homologar o Alcance com persistência durável e testes de integração reais.
+5. Evoluir o SecPulse de local-first para autorização e persistência server-side antes da oferta multiusuário.
+6. Implantar e validar o backend próprio da SWIRI Academy.
+7. Manter NAVI separado, com release gate próprio.
+8. Fechar documentação legal, contratos de IP, suporte e SLA.
+9. Recalcular o valuation com receita, margem e retenção comprovadas.
+
+## 11. Conclusão final
+
+A Lima Virtual Tecnologia já possui ativos tecnológicos e educacionais relevantes, com destaque para o LMS, Alcance Studio e a integração didática do Write and Back. O CI recente do Alcance é uma evidência positiva; a estrutura educacional possui histórico de QA e testes transacionais; SecPulse e NAVI possuem bases próprias, mas com limites funcionais e de homologação que precisam ser comunicados com precisão.
+
+**Prontidão global: CONDICIONADA.** A estrutura é valorizável como portfólio de ativos, mas ainda não deve ser apresentada como uma suíte SaaS unificada e plenamente homologada. A prioridade é eliminar duplicidades, formalizar direitos, consolidar identidade e dados e fechar a homologação por produto antes de ampliar a oferta.
+
+Este documento é o registro de referência para a próxima etapa de implantação e avaliação empresarial.
