@@ -39,7 +39,7 @@ Evidências:
 - PR #9 incorporou baseline pedagógica 2.0, mapas mentais e flashcards; SWIRI Academy foi marcada como draft e seus módulos foram despublicados do LMS compartilhado.
 - CI #59 foi registrado na matriz como aprovado em 13 rotas e três larguras; o presente trabalho não repetiu essa execução.
 
-**Situação:** estrutura institucional e educacional substancialmente implementada. A liberação comercial ainda depende de testes reais de autenticação, piloto, revisão pedagógica, certificação e integração comercial.
+**Achado de integração:** o `index.html` institucional exibe o SecPulse e o catálogo educacional, mas não apresenta o Alcance Studio como item do portfólio. O Alcance permanece em repositório e URL próprios; portanto, sua ligação com o portal principal ainda não está concluída nem há SSO central demonstrado.\n\n**Situação:** estrutura institucional e educacional substancialmente implementada. A liberação comercial ainda depende de testes reais de autenticação, piloto, revisão pedagógica, certificação e integração comercial.
 
 ### 3.2 Duplicidade de portal de cursos — achado de prioridade alta
 
@@ -204,9 +204,9 @@ Para sustentar valor superior, especialmente uma avaliação próxima ou acima d
 
 ## 8. Referências metodológicas
 
-- Arizen, “How to Value Your SMB: Business Valuation Guide for Brazil” (10/03/2026): explica DCF, EBITDA e transações comparáveis; suas faixas de múltiplos referem-se a empresas com receita significativamente superior à operação aqui documentada e não foram aplicadas diretamente.
-- Valuation Advisor, “SaaS Business Valuation”: diferencia ARR, receita reconhecida, EBITDA, valor da firma e valor do capital próprio, destacando que não há múltiplo universal.
-- BizBuySell, “How to Buy an Online or Technology Business”: destaca a necessidade de verificar a transferência de código, domínio, contas, banco, marca, contratos e licenças na diligência de aquisição.
+- Arizen, [“How to Value Your SMB: Business Valuation Guide for Brazil”](https://arizen.com.br/blog/business-valuation-smb-guide-brazil/) (10/03/2026): explica DCF, EBITDA e transações comparáveis; suas faixas de múltiplos referem-se a empresas com receita significativamente superior à operação aqui documentada e não foram aplicadas diretamente.
+- Valuation Advisor, [“SaaS Business Valuation”](https://www.valuationadvisor.com/pages/saas-business-valuation): diferencia ARR, receita reconhecida, EBITDA, valor da firma e valor do capital próprio, destacando que não há múltiplo universal.
+- BizBuySell, [“How to Buy an Online or Technology Business”](https://www.bizbuysell.com/learning-center/guide/buy-online-technology-business/): destaca a necessidade de verificar a transferência de código, domínio, contas, banco, marca, contratos e licenças na diligência de aquisição.
 
 ## 9. Limitações desta auditoria
 
