@@ -1,33 +1,50 @@
 # Relatório de implementação pedagógica 2.0
 
-## Escopo da branch
-- Criação de páginas de conteúdo instrucional para IA Aplicada aos Negócios, Desenvolvimento Web com IA e SWIRI Academy.
-- Inclusão de mapas mentais hierárquicos acessíveis e flashcards interativos com resposta revelada pelo estudante.
-- Conteúdo organizado em explicação, prática guiada, entrega verificável e autoavaliação por módulo.
-- Projeto final proporcional e rubrica explícita.
-- Baseline pedagógica e matriz QA rastreável.
+**Repositório:** onsitelimavirtual/Lima-virtual-tecnologia  
+**Branch:** feature/baseline-pedagogica-2-2026  
+**Backend examinado:** Supabase Painel-Lima-Virtual (piagfpnjiwpngbikkkfp)  
+**Estado:** implementação parcial; não homologado para lançamento irrestrito.
 
-## Auditoria estática
-- As três páginas públicas dos cursos apontavam para caminhos de conteúdo ausentes no branch-base. Esta branch adiciona esses destinos.
-- IA Aplicada aos Negócios tem 8 módulos; Desenvolvimento Web com IA, 10; SWIRI Academy, 4.
-- SWIRI Academy permanece didática, sintética e defensiva.
-- IA Aplicada aos Negócios permanece com carga de 40h como proposta, sem declarar carga definitiva.
-- A emissão de certificados permanece bloqueada pelos requisitos de backend registrados no PR #2.
+## Implementações realizadas
 
-## QA desta etapa
-- Revisão estrutural do conteúdo gerado: títulos, seções, listas, mapa, flashcards e projeto.
-- Correspondência entre quantidade de módulos e matrizes publicadas.
-- Verificação de que as páginas não declaram conclusão oficial, emissão automática ou homologação de carga horária.
-- Revisão do escopo SWIRI para excluir ações ofensivas ou contra sistemas de terceiros.
+### Backend — IA Aplicada aos Negócios e Desenvolvimento Web com IA
+- Atualizados 18 módulos: 8 de IA Aplicada aos Negócios e 10 de Desenvolvimento Web com IA.
+- Cada módulo recebeu um mapa mental estruturado, dois flashcards de recuperação ativa e marcação de versão pedagógica 2.0.
+- Atualizadas 54 questões (3 por módulo), com enunciados contextualizados, quatro alternativas, gabarito e explicação.
+- Consultas de verificação confirmaram 18/18 módulos com quatro itens de mapa e dois flashcards; 54/54 questões com quatro alternativas, explicação e enunciados distintos.
+
+### Programação Assistida por IA
+- Auditoria estática confirmou 10 módulos, com abas de aula guiada, método de aprendizagem, flashcards, mapa mental e prática/QA no HTML do curso.
+- O conteúdo estruturado no banco contém lições, tópicos, exemplos, atividades e critérios de verificação.
+- Não foram alterados os fluxos legados desta formação.
+
+### Inteligência Artificial Estendida
+- Auditoria estática confirmou mapa mental ilustrado nos módulos.
+- Criada página complementar com 24 flashcards (3 por módulo) e link no catálogo nesta branch.
+- A página de flashcards ainda depende de merge/publicação da branch.
+
+### SWIRI Academy
+- Criada prévia didática com 4 módulos, mapas mentais, flashcards e projeto proporcional.
+- Corrigida a comunicação do catálogo para informar que o ambiente independente está em implantação.
+- O curso foi retirado do LMS compartilhado: registro passou a draft e 4 módulos foram despublicados, preservando os dados. Isso respeita a separação operacional previamente definida.
+- O backend próprio, autenticação, matrícula, progresso e certificação independentes ainda não foram implantados.
+
+## QA executado
+- Verificação de estrutura e contagem de módulos, cargas e questões no banco.
+- Verificação de 18 mapas estruturados e 36 flashcards no backend para os dois cursos alterados.
+- Verificação de 54 questões com quatro alternativas e explicações.
+- Verificação de status do curso SWIRI como draft e módulos não publicados no LMS compartilhado.
+- Revisão estática de links e recursos criados na branch.
 
 ## QA pendente
-- Renderização em navegador, Android/iOS/desktop e leitores de tela.
-- Teste automatizado de acessibilidade e contraste.
-- Revisão independente por especialistas de domínio e pedagogia.
-- Execução das práticas e validação dos gabaritos.
-- Teste de LMS, matrícula, persistência, avaliação server-side, webhook e certificado.
-- Piloto com estudantes e medição de aprendizagem.
-- Atualização dos manifestos SHA-256 do pacote completo.
+- Teste de ponta a ponta com usuários autenticados e matrículas reais.
+- Execução dos RPCs de avaliação e progresso em sessão real; teste cross-device.
+- Renderização e acessibilidade em navegadores, Android/iOS, teclado e leitores de tela.
+- Revisão pedagógica independente, validação dos gabaritos e execução integral das práticas.
+- Piloto para validar a carga de 40h de IA Aplicada aos Negócios e as demais cargas.
+- Homologação de certificado, QR/código, revogação e conciliação de pagamentos.
+- Backend separado para SWIRI Academy.
+- Triagem de avisos de segurança do Supabase, inclusive funções privilegiadas expostas e proteção contra senhas comprometidas; não foram alteradas políticas globais compartilhadas nesta etapa.
 
 ## Decisão
-**Não homologado para lançamento irrestrito.** A branch entrega primeira camada didática e QA documental. A aprovação final depende dos gates pendentes.
+**Não homologado para lançamento irrestrito.** As melhorias didáticas e a atualização do banco foram implementadas nos escopos indicados e passaram por verificações estruturais. Os gates de segurança, acessibilidade, autenticação real, piloto e certificação continuam obrigatórios.
