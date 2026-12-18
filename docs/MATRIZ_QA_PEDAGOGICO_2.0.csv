@@ -16,4 +16,4 @@ P14,Plataforma,Progresso,Persistência entre sessões/dispositivos,Modelo lvc_pr
 P15,Certificado,Validação server-side,Curso/titular/carga/status/revogação conferidos,Funções e tabelas existentes; SWIRI retirado do LMS geral,Parcial — homologação e testes pendentes
 P16,Comercial,Checkout e webhook,Compra/duplicidade/reembolso/chargeback testados,Não verificado nesta etapa,Pendente
 P17,Piloto,Aprendizagem,Conclusão/dúvidas/resultados/satisfação medidos,Não executado nesta etapa,Pendente
-P18,Governança,Privacidade e segurança,Dados/acesso/retenção/segredos revisados,Advisories Supabase identificados; triagem não concluída,Pendente
+P18,Governança,Privacidade e segurança,Dados/acesso/retenção/segredos revisados,5 SECURITY DEFINER anon; 42 authenticated; 2 search_path mutáveis; proteção de senha comprometida desativada; funções LVC inspecionadas,Parcial — revisão global e configuração Auth pendentes
