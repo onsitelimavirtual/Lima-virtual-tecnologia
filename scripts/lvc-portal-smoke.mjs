@@ -132,7 +132,9 @@ try {
       checkoutLinks: document.querySelectorAll('a[href*="kiwify.app"], a[href*="pay.kiwify.com.br"]').length,
       swiriPreviewLink: !!document.querySelector('a[href*="swiri-academy-20h-preview.html"]'),
       flashcardsNavLink: !!document.querySelector('a[href*="flashcards-ia-estendida-80h.html"]'),
-      hasLiveRegion: !!document.querySelector('[aria-live="polite"], [role="status"]')
+      hasLiveRegion: !!document.querySelector('[aria-live="polite"], [role="status"]'),
+      officialAssessment: !!document.querySelector('#lvcOfficialAssessment'),
+      courseAccessGuard: !!document.querySelector('#lvc-access-block')
     }));
     if (data.width > data.viewport + 2) failures.push('Overflow horizontal: ' + route);
     if (route.startsWith('cursos/conteudos/') && !data.guard) failures.push('A página protegida não exibiu bloqueio sem sessão: ' + route);
@@ -145,6 +147,9 @@ try {
     if (route.endsWith('flashcards-ia-estendida-80h.html') && !data.hasLiveRegion) failures.push('Flashcards: mensagens de estado precisam de região acessível.');
     if (route.endsWith('swiri-academy-20h-preview.html') && (data.moduleSections !== 5 || data.flashcards !== 8 || !data.bodyText.includes('prévia didática'))) failures.push('Prévia SWIRI: estrutura, cartões ou aviso de prévia inválidos.');
     if (route.endsWith('Programacao_Assistida_por_IA_100h.html')) {
+      if (!data.officialAssessment) failures.push('Programação Assistida: avaliações oficiais server-side não foram carregadas.');
+      if (!data.courseAccessGuard) failures.push('Programação Assistida: proteção por matrícula não foi exibida para visitante.');
+      if (data.courseAccessGuard) await page.locator('#lvc-access-block').evaluate(el => el.remove()); // bypass only in the test browser after confirming the guard
       const moduleCards = await page.locator('#allModules article.module-card').count();
       if (moduleCards !== 10) failures.push('Programação Assistida: esperados 10 módulos visíveis, encontrados ' + moduleCards + '.');
       await page.locator('.navbtn[data-page="lab"]').click();
