@@ -248,8 +248,8 @@ button:active{transform:translateY(1px)}
 <section id="page-help" class="page hidden">
   <div class="panel"><h2>Guia de uso</h2>
   <h3>Como estudar</h3><ol><li>Cadastre seu nome no perfil.</li><li>Abra a trilha e estude os conteúdos de cada módulo.</li><li>Realize a atividade de cada módulo e marque a conclusão.</li><li>Use o laboratório para desenvolver seu aplicativo autoral.</li><li>Registre os artefatos do projeto e faça a avaliação formativa.</li><li>Confira seu percurso na área de conclusão.</li></ol>
-  <h3>Como funciona o salvamento</h3><p>Esta versão inicial salva os dados neste navegador e neste dispositivo. Ela não possui autenticação, banco de dados remoto ou sincronização entre dispositivos. Evite usar computadores compartilhados ou limpar os dados do navegador antes de exportar seu percurso.</p>
-  <h3>Requisitos institucionais</h3><p>O ambiente é uma versão inicial funcional para validação pedagógica. A instituição deverá definir autenticação, armazenamento centralizado, frequência, critérios de aprovação, emissão oficial de certificados, política de privacidade e suporte.</p>
+  <h3>Como funciona o salvamento</h3><p>Com sessão autenticada e matrícula ativa, o progresso é sincronizado com a conta Lima Virtual por meio do backend. Sem sessão ou matrícula, o ambiente permite apenas uma prévia local neste navegador; esse registro demonstrativo não comprova frequência nem conclusão oficial. Em caso de falha de rede, os dados locais são preservados e a sincronização é sinalizada como pendente.</p>
+  <h3>Homologação institucional</h3><p>Autenticação, matrícula e sincronização de progresso com o backend estão integradas. Permanecem obrigatórios os testes ponta a ponta com aluno matriculado, persistência entre dispositivos, avaliação final server-side, revisão pedagógica, acessibilidade e homologação da emissão oficial de certificados. A prévia local não substitui esses controles.</p>
   <button class="danger" onclick="resetData()">Apagar dados locais deste curso</button></div>
 </section>
 </main>
