@@ -31,7 +31,7 @@ A instituição escolhe o nível conforme carga e objetivos. A avaliação deve 
 
 ## 4. Cargas e separação dos produtos
 - Inteligência Artificial Estendida: 80h; 8 módulos no ambiente próprio. Mapa mental ilustrado já existe; material complementar com 24 flashcards foi criado nesta entrega.
-- Programação Assistida por IA: 100h; 10 módulos independentes, com abas de aula, método, flashcards, mapa mental e prática/QA no HTML do curso.
+- Programação Assistida por IA: 100h; 10 módulos independentes, com aulas didáticas, exemplos, prática, flashcards, mapas mentais e autoverificação. O progresso atual ainda é local ao navegador; autenticação, sincronização server-side e certificação oficial permanecem em gate REVIEW.
 - IA Aplicada aos Negócios: 40h; 8 módulos no LMS. A carga permanece proposta e deve ser confirmada em piloto antes de certificação comercial irrestrita.
 - Desenvolvimento Web com IA: 100h; 10 módulos no LMS.
 - SWIRI Academy: 20h; operação e ambiente independentes do LMS geral. A entrada no LMS compartilhado foi suspensa; o curso permanece em prévia didática até existir backend próprio.
@@ -51,7 +51,7 @@ A aprovação deve ser calculada no servidor, com matrícula ativa, tentativas r
 - **P7 Piloto:** desempenho de aprendizagem, conclusão, dúvidas e satisfação.
 - **P8 Comercial/governança:** checkout, webhook, reembolso, LGPD, termos e suporte.
 
-Falha em gate crítico bloqueia lançamento irrestrito. O QA estrutural automatizado está disponível na área administrativa via RPC `lvc_admin_course_qa`; ele não substitui revisão humana nem piloto.
+Falha em gate crítico bloqueia lançamento irrestrito. O painel administrativo executa a RPC `lvc_admin_course_qa()` para emitir relatório estrutural; o status `PASS` não elimina revisão humana, acessibilidade, testes E2E ou piloto. O QA estrutural automatizado está disponível na área administrativa via RPC `lvc_admin_course_qa`; ele não substitui revisão humana nem piloto.
 
 ## 7. Estado de implementação
 - IA Aplicada aos Negócios e Desenvolvimento Web com IA: 18 módulos receberam mapa mental, dois flashcards e estrutura de revisão; 54 questões foram contextualizadas e receberam explicações. A integridade dos registros foi conferida por consultas SQL.
