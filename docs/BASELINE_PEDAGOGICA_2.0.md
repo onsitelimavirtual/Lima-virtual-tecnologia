@@ -39,7 +39,7 @@ A instituição escolhe o nível conforme carga e objetivos. A avaliação deve 
 - Não reintegrar Dataservice, San Financer, TwoSix English, AVI+EDI ou plataforma SWIRI ao portal de cursos.
 
 ## 5. Avaliação e certificação
-A aprovação deve ser calculada no servidor, com matrícula ativa, tentativas registradas, nota mínima definida e trilha auditável. Progresso calculado somente no navegador ou armazenamento local não é prova. Certificados devem ter código verificável, titular, curso, carga, emissor, data e estado de revogação. Não emitir certificado de curso/carga ainda não homologados.
+A aprovação deve ser calculada no servidor, com matrícula ativa, tentativas registradas, critérios publicados e trilha auditável. Progresso calculado somente no navegador ou armazenamento local não é prova. Projetos finais usam rubrica proporcional, feedback acionável e reenvio após correção; falha técnica da plataforma não penaliza o cursista. Certificados devem ter código verificável, titular, curso, carga, emissor, data e estado de revogação. Não emitir certificado de curso/carga ainda não homologados. Ver `docs/CRITERIOS_AVALIACAO_FORMATIVA_2.0.md`.
 
 ## 6. QA e gates de homologação
 - **P1 Conteúdo:** objetivo, explicação, exemplo, referência e revisão técnica.
@@ -51,14 +51,17 @@ A aprovação deve ser calculada no servidor, com matrícula ativa, tentativas r
 - **P7 Piloto:** desempenho de aprendizagem, conclusão, dúvidas e satisfação.
 - **P8 Comercial/governança:** checkout, webhook, reembolso, LGPD, termos e suporte.
 
-Falha em gate crítico bloqueia lançamento irrestrito.
+Falha em gate crítico bloqueia lançamento irrestrito. O QA estrutural automatizado está disponível na área administrativa via RPC `lvc_admin_course_qa`; ele não substitui revisão humana nem piloto.
 
 ## 7. Estado de implementação
 - IA Aplicada aos Negócios e Desenvolvimento Web com IA: 18 módulos receberam mapa mental, dois flashcards e estrutura de revisão; 54 questões foram contextualizadas e receberam explicações. A integridade dos registros foi conferida por consultas SQL.
 - Programação Assistida por IA: 10 módulos e recursos de mapa/flashcards já presentes no HTML e no conteúdo estruturado; precisa de teste funcional em navegador e revisão especializada.
-- IA Estendida: 8 módulos e mapas ilustrados já presentes; foi criada página complementar de 24 flashcards e link no catálogo nesta branch.
+- IA Estendida: 8 módulos e mapas ilustrados já presentes; foram preparados 24 flashcards complementares, entregues por RPC autenticado após validação de licença ativa; o link aparece apenas no ambiente licenciado.
 - SWIRI Academy: página de prévia com 4 módulos, mapas e flashcards demonstrativos; matrícula, progresso e certificação aguardam backend independente.
 - A matriz QA rastreável identifica verificações concluídas, parciais e pendentes.
 
 ## 8. Limitações e transparência
 Consultas ao banco confirmam estrutura, quantidade e persistência dos registros, mas não substituem teste com aluno autenticado. Ainda faltam renderização real em navegador, Android/iOS, leitor de tela, teste de RPC com matrículas reais, revisão independente de especialista, execução de práticas, piloto e homologação formal das cargas. Os conteúdos e rubricas precisam de revisão acadêmica e técnica antes de serem apresentados como certificação profissional plenamente homologada.
+
+## 9. Avaliação justa e proporcional
+A avaliação orienta a evolução, não cria barreiras artificiais. Aceitar evidências equivalentes, permitir reenvio após feedback e bloquear apenas ausência de evidência ou falha crítica não corrigida. A rubrica de referência é 20% entendimento do problema, 35% aplicação, 25% verificação/qualidade e 20% comunicação/reflexão; o curso pode ajustar pesos e critérios antes do início da turma.
