@@ -17,3 +17,5 @@ P15,Certificado,Validação server-side,Curso/titular/carga/status/revogação c
 P16,Comercial,Checkout e webhook,Compra/duplicidade/reembolso/chargeback testados,Não verificado nesta etapa,Pendente
 P17,Piloto,Aprendizagem,Conclusão/dúvidas/resultados/satisfação medidos,Não executado nesta etapa,Pendente
 P18,Governança,Privacidade e segurança,Dados/acesso/retenção/segredos revisados,5 SECURITY DEFINER anon; 42 authenticated; 2 search_path mutáveis; proteção de senha comprometida desativada; funções LVC inspecionadas,Parcial — revisão global e configuração Auth pendentes
+P19,QA automático,Relatório administrativo,Executar RPC com administrador e obter relatório JSON,RPC lvc_admin_course_qa executada; três cursos PASS e SWIRI REVIEW por matrícula ativa,Implementado — E2E do painel pendente
+P20,Avaliação formativa,Feedback e reenvio,Orientação clara e nova tentativa sem penalização artificial,Rubrica 2.0 publicada,Implementado — validar no piloto
