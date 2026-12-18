@@ -8,5 +8,5 @@ window.LVC_PLATFORM_CONFIG = Object.freeze({
   // Deploy only after testing active enrollment and admin activation.
   // Static HTML can still be downloaded; this is not DRM or server-side protection.
   requireEnrollment: true,
-  portalUrl: 'https://onsitelimavirtual.github.io/Lima-virtual-tecnologia/'
+  portalUrl: 'https://tecnologia.limavirtual.com.br/'
 });
