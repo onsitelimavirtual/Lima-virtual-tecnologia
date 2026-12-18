@@ -9,6 +9,9 @@ on:
       - 'validar-certificado.html'
       - 'cursos/**'
       - 'scripts/lvc-portal-smoke.mjs'
+      - 'supabase/migrations/**'
+      - 'docs/BASELINE_PEDAGOGICA_2.0.md'
+      - 'docs/CRITERIOS_AVALIACAO_FORMATIVA_2.0.md'
       - '.github/workflows/lvc-portal-smoke.yml'
   workflow_dispatch:
 permissions:
@@ -31,8 +34,20 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
+      - name: Prepare QA evidence
+        run: mkdir -p dist
       - name: Wait for GitHub Pages and test portal
-        run: node scripts/lvc-portal-smoke.mjs
+        run: |
+          node scripts/lvc-portal-smoke.mjs > dist/qa-report.json 2>&1 || { cat dist/qa-report.json; exit 1; }
+          cat dist/qa-report.json
+      - name: Upload QA evidence
+        if: always() && hashFiles('dist/qa-report.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lima-Virtual-Cursos-QA-Report
+          path: dist/qa-report.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Package complete source
         if: success()
         run: |
