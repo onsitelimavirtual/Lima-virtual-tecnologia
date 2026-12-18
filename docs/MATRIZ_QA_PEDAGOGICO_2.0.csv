@@ -1,0 +1,19 @@
+ID,Área,Verificação,Critério de aceite,Evidência,Status inicial
+P01,Conteúdo,Objetivo por módulo,Objetivo observável e alinhado à matriz,Mapa de rastreabilidade,Pendente
+P02,Conteúdo,Explicação didática,Conceitos explicados com exemplo e limites,Revisão por especialista,Pendente
+P03,Mapa mental,Correção conceitual,Relações e hierarquia sem contradição,Mapa revisado,Pendente
+P04,Flashcards,Precisão e clareza,Pergunta inequívoca e resposta verificável,Deck revisado,Pendente
+P05,Prática,Progressão,Exercício evolui de compreensão para aplicação,Enunciado e gabarito,Pendente
+P06,Avaliação,Feedback,Explica acerto/erro e recomenda revisão,Registro de teste,Pendente
+P07,Projeto,Proporcionalidade,Escopo cabe na carga e competência,Brief e rubrica,Pendente
+P08,Projeto,Evidência,Entrega reproduzível e verificável,Artefatos do estudante,Pendente
+P09,Acessibilidade,Teclado e semântica,Operável por teclado e estrutura semântica,Teste manual e automatizado,Pendente
+P10,Responsividade,Mobile e desktop,Sem corte ou sobreposição em 360/768/1280px,Capturas e teste,Pendente
+P11,Integridade,Links e navegação,Todos os destinos existem e funcionam,Verificador de links,Pendente
+P12,Plataforma,Autenticação,Fluxos de login/logout/recuperação testados,Relatório de ambiente,Pendente
+P13,Plataforma,Matrícula e autorização,Servidor bloqueia conta sem matrícula,Testes positivos e negativos,Pendente
+P14,Plataforma,Progresso,Progresso persiste entre sessões/dispositivos,Teste cross-device,Pendente
+P15,Certificado,Validação server-side,Curso/titular/carga/status/revogação conferidos,Teste RPC e QR,Pendente
+P16,Comercial,Checkout e webhook,Compra/duplicidade/reembolso/chargeback testados,Logs e conciliação,Pendente
+P17,Piloto,Desempenho de aprendizagem,Conclusão/dúvidas/resultado/satisfação medidos,Relatório de turma,Pendente
+P18,Governança,Privacidade e segurança,Dados, acesso, retenção e segredos revisados,Laudo técnico,Pendente
