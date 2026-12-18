@@ -151,7 +151,7 @@ Não foi localizada execução de workflow associada ao commit v4.0 consultado. 
 ## 6. Bloqueios prioritários para prontidão global
 
 ### P0 — antes de declarar ecossistema integrado
-1. **Portal canônico definido:** `tecnologia.limavirtual.com.br` consta no arquivo `CNAME` do repositório principal. Resta validar em produção HTTPS/TLS, rotas internas, autenticação e eventual redirecionamento dos endereços antigos; não alterar DNS ou desligar o portal anterior sem essa verificação.
+1. **Portal canônico definido:** `tecnologia.limavirtual.com.br` consta no arquivo `CNAME` do repositório principal. O usuário confirmou que `portal.limavirtual.com.br` será desativado. Validar HTTPS/TLS, rotas internas e autenticação no domínio oficial; a retirada do domínio antigo é uma decisão de descontinuação, não uma exigência de redirecionamento.
 2. Consolidar inventário de domínios, repositórios, projetos Supabase, serviços Render, chaves públicas, segredos, webhooks e responsáveis.
 3. Formalizar titularidade/cessão dos códigos e conteúdos, especialmente nos repositórios hospedados em contas GitHub distintas.
 4. Concluir E2E real do LMS, autenticação, Google OAuth, recuperação de senha, logout, progresso cross-device e certificado.
@@ -264,3 +264,11 @@ A próxima aprovação deve ser emitida por produto, após anexação de evidên
 O usuário informou que o portal institucional está acessível em `https://tecnologia.limavirtual.com.br`. A configuração do repositório foi conferida: o arquivo `CNAME` contém `tecnologia.limavirtual.com.br`. O smoke test foi ajustado no commit `630c953cabadca5414ce9462b085211821405473` para usar esse domínio como URL padrão, em vez do endereço `github.io`.
 
 **Status:** domínio canônico configurado no repositório; a validação de HTTPS/TLS, rotas, login e funcionamento ponta a ponta nesse host permanece sujeita à execução do smoke test e testes reais. A duplicidade histórica de `portal.limavirtual.com.br` só poderá ser considerada encerrada após verificar seu redirecionamento ou decisão formal de descontinuação.
+
+
+### Atualização de QA e domínio — 18/12/2026 (continuação)
+- O workflow GitHub Pages referente ao commit `db551e2585d7c605dffd1d69062e8a24526741b4` concluiu com sucesso (execução `50394936056`).
+- O smoke test `50394920946`, associado ao commit `630c953cabadca5414ce9462b085211821405473`, falhou na etapa preliminar de disponibilidade: o runner não conseguiu estabelecer conexão com `https://tecnologia.limavirtual.com.br/` após 120 segundos (`fetch failed`). O teste não chegou às verificações de navegação, responsividade, autenticação ou conteúdo. Portanto, não classificar como falha funcional do portal nem como aprovação de QA.
+- Para separar a validação funcional do problema de resolução/conectividade do domínio personalizado, o smoke test passa a usar como origem técnica de teste o endereço GitHub Pages do mesmo repositório. O domínio oficial continua sendo `tecnologia.limavirtual.com.br`; esta alteração não muda o CNAME nem o endereço público definido.
+- Decisão do usuário: `portal.limavirtual.com.br` será desativado. Não exigir redirecionamento desse domínio; remover dependências e referências internas remanescentes e confirmar que OAuth/Supabase usam apenas o domínio oficial.
+- **Status após esta atualização:** publicação do Pages aprovada; QA de navegador pendente de nova execução; HTTPS/TLS e resolução pública do domínio oficial ainda precisam de confirmação independente. Não há liberação comercial global neste registro.
