@@ -145,6 +145,14 @@ try {
     if (route.endsWith('Programacao_Assistida_por_IA_100h.html')) {
       const moduleCards = await page.locator('#allModules article.module-card').count();
       if (moduleCards !== 10) failures.push('Programação Assistida: esperados 10 módulos visíveis, encontrados ' + moduleCards + '.');
+      await page.locator('.navbtn[data-page="lab"]').click();
+      const labSteps = await page.locator('#labSteps .lesson').count();
+      const labHours = await page.locator('#labSteps .tag').allInnerTexts();
+      if (labSteps !== 4 || labHours.map(x => Number(x.replace(/[^0-9]/g,''))).reduce((a,b)=>a+b,0) !== 20) failures.push('Programação Assistida: projeto final deve ter quatro entregas proporcionais e totalizar 20h.');
+      await page.locator('.navbtn[data-page="portfolio"]').click();
+      const projectFields = await page.locator('#projectName, #projectProblem, #projectFeatures, #projectTech, #projectTests').count();
+      if (projectFields !== 5) failures.push('Programação Assistida: campos essenciais do portfólio final ausentes.');
+      await page.locator('.navbtn[data-page="modules"]').click();
       for (let n = 1; n <= 10 && moduleCards === 10; n++) {
         await page.locator('[data-study-module="' + n + '"]').first().click();
         const lessonLength = await page.locator('#lessonPanel .learning-copy').innerText().then(t => t.length).catch(() => 0);
