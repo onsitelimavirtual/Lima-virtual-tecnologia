@@ -50,6 +50,7 @@ try {
         .every(slug => document.querySelector('a[href*="?curso=' + slug + '"]')),
       accountButton: !!document.querySelector('#lvcAccountBtn'),
       flashcardsPublicLink: !!document.querySelector('a[href*="flashcards-ia-estendida-80h.html"]'),
+      programacaoCheckout: !!document.querySelector('a[href="https://pay.kiwify.com.br/xSn8xG2"]'),
       swiriPreviewLink: !!document.querySelector('a[href*="swiri-academy-20h-preview.html"]'),
       flashcardsNavLink: !!document.querySelector('a[href*="flashcards-ia-estendida-80h.html"]')
     }));
@@ -58,6 +59,7 @@ try {
     if (!home.courseLinks) failures.push('CTA de matrícula ausente no portal.');
     if (!home.accountButton) failures.push('Botão de conta ausente no portal.');
     if (home.flashcardsPublicLink) failures.push('Flashcards licenciados não podem estar expostos no catálogo público.');
+    if (home.programacaoCheckout) failures.push('Programação Assistida não deve vender antes da homologação de autenticação e persistência server-side.');
     if (!home.swiriPreviewLink) failures.push('Link da prévia independente SWIRI ausente no catálogo.');
     await page.click('#lvcAccountBtn');
     await page.waitForSelector('#lvcAuthDialog[open]');
