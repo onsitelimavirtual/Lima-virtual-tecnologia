@@ -93,3 +93,12 @@ A RPC é somente leitura e não suspende, apaga ou altera matrícula. Os estados
 - `BLOCK`: uma ou mais condições estruturais críticas não foram atendidas.
 
 O relatório sempre mantém `human_review_required=true`. A aprovação automática nunca substitui a revisão acadêmica, teste real de aluno ou gate de certificação.
+
+
+## 7. Interpretação dos gates separados
+
+O relatório retorna dois estados:
+- `structural_gate`: verifica integridade de módulos, conteúdo, mapas/flashcards e questões.
+- `release_gate`: permanece `REVIEW` até autenticação real, acessibilidade, revisão pedagógica, piloto, certificação e conciliação comercial.
+
+Um `PASS` estrutural nunca é, sozinho, autorização para vender, certificar ou declarar prontidão profissional. A matrícula ativa em curso draft é sempre sinalizada para revisão e preservação do direito do cursista.
