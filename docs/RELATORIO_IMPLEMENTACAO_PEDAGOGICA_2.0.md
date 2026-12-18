@@ -28,7 +28,7 @@
 - Criada prévia didática com 4 módulos, mapas mentais, flashcards e projeto proporcional.
 - Corrigida a comunicação do catálogo para informar que o ambiente independente está em implantação.
 - O curso foi retirado do LMS compartilhado: registro passou a draft e 4 módulos foram despublicados, preservando os dados. Isso respeita a separação operacional previamente definida.
-- O backend próprio, autenticação, matrícula, progresso e certificação independentes ainda não foram implantados.
+- O backend próprio, autenticação, matrícula, progresso e certificação independentes ainda não foram implantados. A consulta encontrou uma matrícula ativa associada ao curso em rascunho; ela deve ser preservada e reconciliada com o aluno antes de qualquer migração ou encerramento.
 
 ## QA executado
 - Verificação de estrutura e contagem de módulos, cargas e questões no banco.
@@ -40,6 +40,12 @@
 - Verificação de status do curso SWIRI como draft e módulos não publicados no LMS compartilhado.
 - Verificação dos privilégios do recurso IA Estendida: anon/authenticated sem SELECT direto na tabela, anon sem EXECUTE da RPC e authenticated com EXECUTE; chamada administrativa de teste retornou 24 cartões em 8 módulos.
 - Revisão estática de links e recursos criados na branch.
+
+## QA estrutural automatizado
+- Criada a RPC administrativa `lvc_admin_course_qa()` com autenticação e checagem de administrador; a função gera relatório JSON com módulos, publicação, conteúdo, mapas, flashcards, questões e matrículas ativas.
+- A RPC foi executada com sessão administrativa: Desenvolvimento Web com IA, IA Aplicada aos Negócios e Programação Assistida por IA passaram no gate estrutural; SWIRI ficou em `REVIEW`, pois permanece em rascunho sem módulos publicados, mas existe uma matrícula ativa a reconciliar antes de encerrar/migrar a experiência.
+- O painel `lvc-admin.html` ganhou botão para executar e exibir o relatório sem expor dados pessoais dos alunos.
+- O workflow Playwright foi ampliado para 1365/768/390 px, rota IA Estendida, bloqueio de checkout SWIRI e proteção dos flashcards; o relatório JSON é armazenado como artefato de CI.
 
 ## QA pendente
 - O repositório possui workflow Playwright de smoke test. A execução #16 passou para as rotas existentes; execuções posteriores identificaram que o catálogo ainda não apontava para a prévia SWIRI. O catálogo foi corrigido e a suíte ampliada para verificar os novos recursos, a ausência de flashcards no catálogo público e o bloqueio de checkout SWIRI. A execução final após essas correções está pendente.
@@ -58,3 +64,6 @@ O linter do projeto apontou 5 funções SECURITY DEFINER executáveis por anon, 
 
 ## Decisão
 **Não homologado para lançamento irrestrito.** As melhorias didáticas e a atualização do banco foram implementadas nos escopos indicados e passaram por verificações estruturais. Os gates de segurança, acessibilidade, autenticação real, piloto e certificação continuam obrigatórios.
+
+## Avaliação responsável do cursista
+A rubrica e as regras de feedback/reenvio estão em `docs/CRITERIOS_AVALIACAO_FORMATIVA_2.0.md`. A automação mede integridade estrutural, não atribui nota automática a projetos abertos nem reprova por falha da plataforma.
