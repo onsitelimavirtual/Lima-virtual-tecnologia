@@ -131,9 +131,26 @@
         d.id = 'lvc-access-block';
         d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
         d.style.cssText = 'position:fixed;inset:0;z-index:999999;background:#071a2ef2;color:#fff;display:grid;place-items:center;padding:22px;font:16px/1.6 system-ui';
-        d.innerHTML = '<div style="max-width:520px;background:#102b45;border:1px solid #3e718d;border-radius:22px;padding:28px;text-align:center"><h2>Acesso ao curso</h2><p>Entre com sua conta Lima Virtual Cursos e confirme sua matrícula para acessar o ambiente completo.</p><a href="' +
-          (cfg.portalUrl || '../index.html') + '" style="display:inline-block;background:#e7c16f;color:#10243a;border-radius:12px;padding:12px 18px;font-weight:800;text-decoration:none">Ir ao portal</a>' +
-          (errorMessage ? '<p style="font-size:11px;color:#f4c7a1">Verificação temporariamente indisponível. O acesso permanece bloqueado por segurança.</p>' : '') + '</div>';
+        const panel = document.createElement('div');
+        panel.style.cssText = 'max-width:520px;background:#102b45;border:1px solid #3e718d;border-radius:22px;padding:28px;text-align:center';
+        const heading = document.createElement('h2');
+        heading.textContent = 'Acesso ao curso';
+        const description = document.createElement('p');
+        description.textContent = 'Entre com sua conta Lima Virtual Cursos e confirme sua matrícula para acessar o ambiente completo.';
+        const portalLink = document.createElement('a');
+        const portalTarget = new URL(cfg.portalUrl || '../index.html', location.href);
+        portalTarget.searchParams.set('curso', courseSlug);
+        portalLink.href = portalTarget.href;
+        portalLink.textContent = 'Ir ao portal e solicitar matrícula';
+        portalLink.style.cssText = 'display:inline-block;background:#e7c16f;color:#10243a;border-radius:12px;padding:12px 18px;font-weight:800;text-decoration:none';
+        panel.append(heading, description, portalLink);
+        if (errorMessage) {
+          const warning = document.createElement('p');
+          warning.style.cssText = 'font-size:11px;color:#f4c7a1';
+          warning.textContent = 'Verificação temporariamente indisponível. O acesso permanece bloqueado por segurança.';
+          panel.appendChild(warning);
+        }
+        d.appendChild(panel);
         document.body.appendChild(d);
       }
       return { enforced: true, allowed: false, error: errorMessage || undefined };
