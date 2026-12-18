@@ -47,14 +47,15 @@ try {
       courseLinks: ['desenvolvimento-web-com-ia','ia-aplicada-aos-negocios','swiri-academy']
         .every(slug => document.querySelector('a[href*="?curso=' + slug + '"]')),
       accountButton: !!document.querySelector('#lvcAccountBtn'),
-      flashcardsLink: !!document.querySelector('a[href*="flashcards-ia-estendida-80h.html"]'),
-      swiriPreviewLink: !!document.querySelector('a[href*="swiri-academy-20h-preview.html"]')
+      flashcardsPublicLink: !!document.querySelector('a[href*="flashcards-ia-estendida-80h.html"]'),
+      swiriPreviewLink: !!document.querySelector('a[href*="swiri-academy-20h-preview.html"]'),
+      flashcardsNavLink: !!document.querySelector('a[href*="flashcards-ia-estendida-80h.html"]')
     }));
     if (!home.title.includes('Lima Virtual')) failures.push('Título do portal incorreto.');
     if (home.width > home.viewport + 2) failures.push('Overflow horizontal no portal (' + width + 'px).');
     if (!home.courseLinks) failures.push('CTA de matrícula ausente no portal.');
     if (!home.accountButton) failures.push('Botão de conta ausente no portal.');
-    if (!home.flashcardsLink) failures.push('Link dos flashcards da IA Estendida ausente no catálogo.');
+    if (home.flashcardsPublicLink) failures.push('Flashcards licenciados não podem estar expostos no catálogo público.');
     if (!home.swiriPreviewLink) failures.push('Link da prévia independente SWIRI ausente no catálogo.');
     await page.click('#lvcAccountBtn');
     await page.waitForSelector('#lvcAuthDialog[open]');
@@ -131,7 +132,8 @@ try {
     if (route.includes('Programacao_Assistida') && data.programContentLeak) failures.push('Conteúdo integral da Programação está exposto no HTML público.');
     if (route === 'lvc-admin.html' && !data.signIn) failures.push('Login administrativo não encontrado.');
     if (route === 'validar-certificado.html' && !data.verifyForm) failures.push('Formulário de validação de certificado ausente.');
-    if (route.endsWith('flashcards-ia-estendida-80h.html') && (data.moduleSections !== 8 || data.flashcards !== 24)) failures.push('Flashcards IA Estendida: esperados 8 módulos e 24 cartões.');
+    if (route.endsWith('flashcards-ia-estendida-80h.html') && (data.flashcards !== 0 || !data.bodyText.includes('entre na inteligência artificial estendida'))) failures.push('Flashcards IA Estendida: conteúdo deve exigir sessão/licença ativa.');
+    if (route.endsWith('Inteligencia_Artificial_Estendida_V5.9.html') && data.flashcardsNavLink) failures.push('Link de flashcards não deve aparecer no modo demonstração.');
     if (route.endsWith('swiri-academy-20h-preview.html') && (data.moduleSections !== 5 || data.flashcards !== 8 || !data.bodyText.includes('prévia didática'))) failures.push('Prévia SWIRI: estrutura, cartões ou aviso de prévia inválidos.');
     if (route.endsWith('cursos/swiri-academy-20h.html') && (data.checkoutLinks !== 0 || !data.bodyText.includes('inscrições suspensas') || !data.swiriPreviewLink)) failures.push('SWIRI: checkout deve permanecer suspenso até o ambiente independente ser homologado.');
     results.push({ route, ...data });
