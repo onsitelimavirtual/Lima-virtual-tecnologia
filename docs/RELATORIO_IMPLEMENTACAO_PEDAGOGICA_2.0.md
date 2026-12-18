@@ -45,7 +45,7 @@
 - Criada a RPC administrativa `lvc_admin_course_qa()` com autenticação e checagem de administrador; a função gera relatório JSON com módulos, publicação, conteúdo, mapas, flashcards, questões e matrículas ativas.
 - A RPC foi executada com sessão administrativa: Desenvolvimento Web com IA, IA Aplicada aos Negócios e Programação Assistida por IA passaram no gate estrutural; SWIRI ficou em `REVIEW`, pois permanece em rascunho sem módulos publicados, mas existe uma matrícula ativa a reconciliar antes de encerrar/migrar a experiência.
 - O painel `lvc-admin.html` ganhou botão para executar e exibir o relatório sem expor dados pessoais dos alunos.
-- O workflow Playwright foi ampliado para 1365/768/390 px, rota IA Estendida, bloqueio de checkout SWIRI, proteção dos flashcards e validação das cinco abas em todos os 10 módulos da Programação Assistida; o relatório JSON é armazenado como artefato de CI.
+- O workflow Playwright foi ampliado para 1365/768/390 px, rota IA Estendida, bloqueio de checkout SWIRI, proteção dos flashcards e validação das cinco abas em todos os 10 módulos da Programação Assistida; o relatório JSON é armazenado como artefato de CI. A execução #36 passou com o painel administrativo atualizado; a execução #40 está validando os dez módulos e o novo projeto proporcional.
 
 ## QA pendente
 - O repositório possui workflow Playwright de smoke test. A execução #16 passou para as rotas existentes; execuções posteriores identificaram que o catálogo ainda não apontava para a prévia SWIRI. O catálogo foi corrigido e a suíte ampliada para verificar os novos recursos, a ausência de flashcards no catálogo público e o bloqueio de checkout SWIRI. A execução final após essas correções está pendente.
