@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 // Smoke QA: portal, learning routes, licensed resources and admin release-gate entry point.
 
-const base = (process.env.LVC_PORTAL_URL || 'https://tecnologia.limavirtual.com.br/').replace(/\/$/, '') + '/';
+const base = (process.env.LVC_PORTAL_URL || 'https://onsitelimavirtual.github.io/Lima-virtual-tecnologia/').replace(/\/$/, '') + '/';
 const routes = [
   '',
   'cursos/desenvolvimento-web-com-ia-100h.html',
