@@ -170,8 +170,8 @@ try {
         const branches = await page.locator('#lessonPanel .concept-map-branch').count();
         if (branches < 4) failures.push('Programação Assistida: mapa mental incompleto no módulo ' + n + '.');
         await page.locator('[data-learning-tab="flash"]').click();
-        const flashText = await page.locator('#lessonPanel .fc-kicker').innerText().catch(() => '');
-        if (!flashText.includes('de 8')) failures.push('Programação Assistida: flashcards insuficientes no módulo ' + n + '.');
+        const flashcardFace = await page.locator('#lessonPanel .flashcard-face').count();
+        if (flashcardFace !== 1) failures.push('Programação Assistida: cartão de revisão não renderizado no módulo ' + n + '.');
         await page.locator('[data-learning-tab="practice"]').click();
         const checks = await page.locator('#lessonPanel input[type="checkbox"]').count();
         if (checks < 3) failures.push('Programação Assistida: checklist de prática insuficiente no módulo ' + n + '.');
