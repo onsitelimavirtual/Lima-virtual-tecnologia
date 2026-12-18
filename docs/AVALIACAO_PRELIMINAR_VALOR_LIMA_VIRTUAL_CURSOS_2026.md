@@ -8,7 +8,7 @@
 - Desenvolvimento Web com IA: 10/10 módulos publicados, mapas e flashcards, 30 questões com explicações; gate estrutural PASS.
 - Programação Assistida por IA: 10/10 módulos com conteúdo estruturado, mapas e flashcards dinâmicos, 30 questões; avaliações oficiais por módulo/final, progresso server-side e pedido de certificado integrados. Estrutura PASS e liberação REVIEW até teste E2E com aluno matriculado, persistência entre dispositivos e piloto.
 - Inteligência Artificial Estendida: 24 flashcards complementares protegidos por RPC autenticado e licença ativa; teste ponta a ponta com aluno licenciado ainda necessário.
-- SWIRI Academy: currículo e prévia didática independentes; curso draft e sem módulos publicados no LMS compartilhado. Há uma matrícula ativa a reconciliar e preservar antes de migração.
+- SWIRI Academy: currículo e prévia didática independentes; curso draft e sem módulos publicados no LMS compartilhado. O registro anteriormente ativo foi suspenso e confirmado como teste; não representa aluno pagante nem pendência de migração.
 - QA: relatório administrativo por RPC, smoke tests Playwright e evidência de CI. A execução #59 passou em 13 rotas e três larguras; permanecem os gates humanos e o E2E com aluno real.
 
 ## 2. Faixa indicativa
