@@ -81,3 +81,15 @@ select
 ```
 
 Resultado esperado: 24 cartões em 8 módulos; sem SELECT direto para anon/authenticated; RPC não executável por anon e executável por authenticated, com validação interna de licença ativa.
+
+
+## 6. Executar o relatório no painel administrativo
+
+Após autenticar em `lvc-admin.html` com uma conta autorizada, use **Executar QA estrutural**. A tela chama a RPC `lvc_admin_course_qa()` e apresenta o status de cada formação, quantidade de módulos, questões, recursos didáticos e matrículas ativas.
+
+A RPC é somente leitura e não suspende, apaga ou altera matrícula. Os estados significam:
+- `PASS`: estrutura atende aos critérios automáticos daquele curso.
+- `REVIEW`: há dependência que exige análise humana ou infraestrutura ainda não homologada.
+- `BLOCK`: uma ou mais condições estruturais críticas não foram atendidas.
+
+O relatório sempre mantém `human_review_required=true`. A aprovação automática nunca substitui a revisão acadêmica, teste real de aluno ou gate de certificação.
