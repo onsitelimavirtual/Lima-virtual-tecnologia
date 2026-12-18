@@ -143,7 +143,7 @@ try {
     if (route.endsWith('flashcards-ia-estendida-80h.html') && !data.hasLiveRegion) failures.push('Flashcards: mensagens de estado precisam de região acessível.');
     if (route.endsWith('swiri-academy-20h-preview.html') && (data.moduleSections !== 5 || data.flashcards !== 8 || !data.bodyText.includes('prévia didática'))) failures.push('Prévia SWIRI: estrutura, cartões ou aviso de prévia inválidos.');
     if (route.endsWith('Programacao_Assistida_por_IA_100h.html')) {
-      const moduleCards = await page.locator('article.module-card').count();
+      const moduleCards = await page.locator('#allModules article.module-card').count();
       if (moduleCards !== 10) failures.push('Programação Assistida: esperados 10 módulos visíveis, encontrados ' + moduleCards + '.');
       for (let n = 1; n <= 10 && moduleCards === 10; n++) {
         await page.locator('[data-study-module="' + n + '"]').first().click();
