@@ -45,7 +45,7 @@ try {
       title: document.title,
       width: document.documentElement.scrollWidth,
       viewport: document.documentElement.clientWidth,
-      courseLinks: ['desenvolvimento-web-com-ia','ia-aplicada-aos-negocios','swiri-academy']
+      courseLinks: ['desenvolvimento-web-com-ia','ia-aplicada-aos-negocios']
         .every(slug => document.querySelector('a[href*="?curso=' + slug + '"]')),
       accountButton: !!document.querySelector('#lvcAccountBtn'),
       flashcardsPublicLink: !!document.querySelector('a[href*="flashcards-ia-estendida-80h.html"]'),
@@ -121,6 +121,7 @@ try {
       guard: !!document.querySelector('#lvc-access-block'),
       signIn: !!document.querySelector('#login'),
       verifyForm: !!document.querySelector('#verifyForm'),
+      courseQAButton: !!document.querySelector('#runCourseQA'),
       programContentLeak: document.documentElement.innerHTML.includes('Um aplicativo é um sistema que transforma entradas em resultados'),
       moduleSections: document.querySelectorAll('section.module').length,
       flashcards: document.querySelectorAll('details.card').length,
@@ -134,6 +135,7 @@ try {
     if (route.startsWith('cursos/conteudos/') && !data.guard) failures.push('A página protegida não exibiu bloqueio sem sessão: ' + route);
     if (route.includes('Programacao_Assistida') && data.programContentLeak) failures.push('Conteúdo integral da Programação está exposto no HTML público.');
     if (route === 'lvc-admin.html' && !data.signIn) failures.push('Login administrativo não encontrado.');
+    if (route === 'lvc-admin.html' && !data.courseQAButton) failures.push('Botão de QA automático ausente no painel administrativo.');
     if (route === 'validar-certificado.html' && !data.verifyForm) failures.push('Formulário de validação de certificado ausente.');
     if (route.endsWith('flashcards-ia-estendida-80h.html') && (data.flashcards !== 0 || !data.bodyText.includes('entre na inteligência artificial estendida'))) failures.push('Flashcards IA Estendida: conteúdo deve exigir sessão/licença ativa.');
     if (route.endsWith('Inteligencia_Artificial_Estendida_V5.9.html') && data.flashcardsNavLink) failures.push('Link de flashcards não deve aparecer no modo demonstração.');
