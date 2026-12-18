@@ -148,8 +148,10 @@ try {
     if (route.endsWith('swiri-academy-20h-preview.html') && (data.moduleSections !== 5 || data.flashcards !== 8 || !data.bodyText.includes('prévia didática'))) failures.push('Prévia SWIRI: estrutura, cartões ou aviso de prévia inválidos.');
     if (route.endsWith('Programacao_Assistida_por_IA_100h.html')) {
       if (!data.officialAssessment) failures.push('Programação Assistida: avaliações oficiais server-side não foram carregadas.');
-      if (!data.courseAccessGuard) failures.push('Programação Assistida: proteção por matrícula não foi exibida para visitante.');
-      if (data.courseAccessGuard) await page.locator('#lvc-access-block').evaluate(el => el.remove()); // bypass only in the test browser after confirming the guard
+      await page.locator('#lvc-access-block').waitFor({state:'visible',timeout:8000}).catch(()=>{});
+      const guardCount = await page.locator('#lvc-access-block').count();
+      if (!guardCount) failures.push('Programação Assistida: proteção por matrícula não foi exibida para visitante.');
+      else await page.locator('#lvc-access-block').evaluate(el => el.remove()); // remove only in the isolated test browser after confirming the guard
       const moduleCards = await page.locator('#allModules article.module-card').count();
       if (moduleCards !== 10) failures.push('Programação Assistida: esperados 10 módulos visíveis, encontrados ' + moduleCards + '.');
       await page.locator('.navbtn[data-page="lab"]').click();
