@@ -9,6 +9,8 @@ const routes = [
   'cursos/conteudos/desenvolvimento-web-com-ia-100h.html',
   'cursos/conteudos/ia-aplicada-aos-negocios-40h.html',
   'cursos/conteudos/swiri-academy-20h.html',
+  'cursos/recursos/flashcards-ia-estendida-80h.html',
+  'cursos/recursos/swiri-academy-20h-preview.html',
   'cursos/Programacao_Assistida_por_IA_100h.html',
   'lvc-admin.html',
   'validar-certificado.html'
@@ -44,12 +46,16 @@ try {
       viewport: document.documentElement.clientWidth,
       courseLinks: ['desenvolvimento-web-com-ia','ia-aplicada-aos-negocios','swiri-academy']
         .every(slug => document.querySelector('a[href*="?curso=' + slug + '"]')),
-      accountButton: !!document.querySelector('#lvcAccountBtn')
+      accountButton: !!document.querySelector('#lvcAccountBtn'),
+      flashcardsLink: !!document.querySelector('a[href*="flashcards-ia-estendida-80h.html"]'),
+      swiriPreviewLink: !!document.querySelector('a[href*="swiri-academy-20h-preview.html"]')
     }));
     if (!home.title.includes('Lima Virtual')) failures.push('Título do portal incorreto.');
     if (home.width > home.viewport + 2) failures.push('Overflow horizontal no portal (' + width + 'px).');
     if (!home.courseLinks) failures.push('CTA de matrícula ausente no portal.');
     if (!home.accountButton) failures.push('Botão de conta ausente no portal.');
+    if (!home.flashcardsLink) failures.push('Link dos flashcards da IA Estendida ausente no catálogo.');
+    if (!home.swiriPreviewLink) failures.push('Link da prévia independente SWIRI ausente no catálogo.');
     await page.click('#lvcAccountBtn');
     await page.waitForSelector('#lvcAuthDialog[open]');
     const authControls = await page.evaluate(() => ({
@@ -113,13 +119,18 @@ try {
       guard: !!document.querySelector('#lvc-access-block'),
       signIn: !!document.querySelector('#login'),
       verifyForm: !!document.querySelector('#verifyForm'),
-      programContentLeak: document.documentElement.innerHTML.includes('Um aplicativo é um sistema que transforma entradas em resultados')
+      programContentLeak: document.documentElement.innerHTML.includes('Um aplicativo é um sistema que transforma entradas em resultados'),
+      moduleSections: document.querySelectorAll('section.module').length,
+      flashcards: document.querySelectorAll('details.card').length,
+      bodyText: document.body.innerText.toLowerCase()
     }));
     if (data.width > data.viewport + 2) failures.push('Overflow horizontal: ' + route);
     if (route.startsWith('cursos/conteudos/') && !data.guard) failures.push('A página protegida não exibiu bloqueio sem sessão: ' + route);
     if (route.includes('Programacao_Assistida') && data.programContentLeak) failures.push('Conteúdo integral da Programação está exposto no HTML público.');
     if (route === 'lvc-admin.html' && !data.signIn) failures.push('Login administrativo não encontrado.');
     if (route === 'validar-certificado.html' && !data.verifyForm) failures.push('Formulário de validação de certificado ausente.');
+    if (route.endsWith('flashcards-ia-estendida-80h.html') && (data.moduleSections !== 8 || data.flashcards !== 24)) failures.push('Flashcards IA Estendida: esperados 8 módulos e 24 cartões.');
+    if (route.endsWith('swiri-academy-20h-preview.html') && (data.moduleSections !== 5 || data.flashcards !== 8 || !data.bodyText.includes('prévia didática'))) failures.push('Prévia SWIRI: estrutura, cartões ou aviso de prévia inválidos.');
     results.push({ route, ...data });
     await page.close();
   }
