@@ -43,7 +43,7 @@
 
 ## QA estrutural automatizado
 - Criada a RPC administrativa `lvc_admin_course_qa()` com autenticação e checagem de administrador; a função gera relatório JSON com módulos, publicação, conteúdo, mapas, flashcards, questões e matrículas ativas.
-- A RPC foi executada com sessão administrativa: Desenvolvimento Web com IA, IA Aplicada aos Negócios, Programação Assistida por IA e SWIRI passaram no gate estrutural. O gate de liberação permanece `REVIEW` até os testes humanos/E2E e o piloto; SWIRI tem uma matrícula ativa a reconciliar antes da migração.
+- A RPC foi executada com sessão administrativa: Desenvolvimento Web com IA, IA Aplicada aos Negócios, Programação Assistida por IA e SWIRI passaram no gate estrutural. O gate de liberação permanece `REVIEW` até os testes humanos/E2E e o piloto; A matrícula anteriormente identificada no SWIRI foi suspensa pelo responsável e era apenas de teste; não constitui pendência de cursista, não exige reconciliação comercial e não deve bloquear a migração.
 - O painel `lvc-admin.html` ganhou botão para executar e exibir o relatório sem expor dados pessoais dos alunos, além de acesso administrativo às evidências do projeto em pedidos de certificado da Programação Assistida.
 - O workflow Playwright foi ampliado para 1365/768/390 px, rota IA Estendida, bloqueio de checkout SWIRI, proteção dos flashcards e validação das cinco abas em todos os 10 módulos da Programação Assistida; o relatório JSON é armazenado como artefato de CI. A execução #36 passou com o painel administrativo atualizado; a execução #40 está validando os dez módulos e o novo projeto proporcional.
 
