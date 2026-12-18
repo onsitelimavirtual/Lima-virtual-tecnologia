@@ -235,3 +235,26 @@ A Lima Virtual Tecnologia já possui ativos tecnológicos e educacionais relevan
 **Prontidão global: CONDICIONADA.** A estrutura é valorizável como portfólio de ativos, mas ainda não deve ser apresentada como uma suíte SaaS unificada e plenamente homologada. A prioridade é eliminar duplicidades, formalizar direitos, consolidar identidade e dados e fechar a homologação por produto antes de ampliar a oferta.
 
 Este documento é o registro de referência para a próxima etapa de implantação e avaliação empresarial.
+
+
+## 12. Registro de fechamento — 18/12/2026
+
+### Correção de comunicação comercial aplicada
+No commit `5f080296106e4a6288487cabf6e80f080b8a7628`, o portal institucional foi ajustado para:
+- retirar a afirmação genérica de que todas as formações listadas já possuem avaliação oficial e progresso server-side homologados;
+- explicitar que Programação Assistida por IA segue em homologação;
+- explicitar que SWIRI Academy permanece em implantação de ambiente independente e com inscrições suspensas;
+- orientar a confirmação de disponibilidade e condições por formação antes da compra;
+- trocar o CTA inicial que direcionava diretamente para a formação em homologação por navegação neutra para o catálogo.
+
+Essa alteração é uma correção de integridade da oferta e não equivale à homologação técnica dos produtos.
+
+### Execução automatizada após a alteração
+- Workflow de smoke test do portal: execução `50391967622`, evento push, commit `5f080296106e4a6288487cabf6e80f080b8a7628`.
+- Workflow de publicação GitHub Pages: execução `50391965604`, mesmo commit.
+- No momento do registro, ambos estavam em fila; portanto, nenhum resultado de aprovação é atribuído nesta atualização.
+
+### Decisão de release
+**Release comercial global: NÃO APROVADO nesta etapa.** A correção do portal foi aplicada, mas não há evidência suficiente para liberar o portfólio como suíte comercial plenamente validada. Permanecem bloqueios P0/P1 descritos nas seções 6 e 10, especialmente portal canônico, direitos de IP, E2E do LMS, persistência do tracking do Alcance, autorização server-side do SecPulse e backend independente da SWIRI Academy.
+
+A próxima aprovação deve ser emitida por produto, após anexação de evidências de testes reais e confirmação de configuração dos serviços externos. Não se deve converter workflow pendente, documentação ou navegação de portal em prova de funcionamento transacional.
