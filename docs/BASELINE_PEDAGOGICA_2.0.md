@@ -31,7 +31,7 @@ A instituição escolhe o nível conforme carga e objetivos. A avaliação deve 
 
 ## 4. Cargas e separação dos produtos
 - Inteligência Artificial Estendida: 80h; 8 módulos no ambiente próprio. Mapa mental ilustrado já existe; material complementar com 24 flashcards foi criado nesta entrega.
-- Programação Assistida por IA: 100h; 10 módulos independentes, com aulas didáticas, exemplos, prática, flashcards, mapas mentais e autoverificação. O progresso atual ainda é local ao navegador; autenticação, sincronização server-side e certificação oficial permanecem em gate REVIEW.
+- Programação Assistida por IA: 100h; 10 módulos independentes, com aulas didáticas, exemplos, prática, flashcards, mapas mentais e autoverificação. O ambiente possui autenticação, sincronização server-side, avaliações oficiais por módulo e final e solicitação de certificado com revisão administrativa. O gate permanece REVIEW até teste ponta a ponta com aluno matriculado, persistência entre dispositivos e validação da evidência do projeto.
 - IA Aplicada aos Negócios: 40h; 8 módulos no LMS. A carga permanece proposta e deve ser confirmada em piloto antes de certificação comercial irrestrita.
 - Desenvolvimento Web com IA: 100h; 10 módulos no LMS.
 - SWIRI Academy: 20h; operação e ambiente independentes do LMS geral. A entrada no LMS compartilhado foi suspensa; o curso permanece em prévia didática até existir backend próprio.
