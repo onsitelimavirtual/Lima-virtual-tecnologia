@@ -14,9 +14,9 @@
 - Consultas de verificação confirmaram 18/18 módulos com quatro itens de mapa e dois flashcards; 54/54 questões com quatro alternativas, explicação e enunciados distintos.
 
 ### Programação Assistida por IA
-- Auditoria estática confirmou 10 módulos, com abas de aula guiada, método de aprendizagem, flashcards, mapa mental e prática/QA no HTML do curso.
-- O conteúdo estruturado no banco contém lições, tópicos, exemplos, atividades e critérios de verificação.
-- Não foram alterados os fluxos legados desta formação.
+- Os 10 módulos receberam conteúdo didático explícito: explicações, quatro conceitos por módulo, exemplos, prática, entregas, três critérios de autoverificação e orientação metacognitiva.
+- A interface mantém abas de aula, método, flashcards, mapa mental e prática/QA; o smoke test agora abre as cinco abas em cada módulo.
+- Limite crítico mantido visível: o próprio ambiente informa que progresso é salvo somente no navegador, sem autenticação ou sincronização centralizada. Por isso, o gate de lançamento permanece `REVIEW` e a certificação oficial/frequência não deve ser prometida até a migração server-side.
 
 ### Inteligência Artificial Estendida
 - Auditoria estática confirmou mapa mental ilustrado nos módulos.
@@ -45,7 +45,7 @@
 - Criada a RPC administrativa `lvc_admin_course_qa()` com autenticação e checagem de administrador; a função gera relatório JSON com módulos, publicação, conteúdo, mapas, flashcards, questões e matrículas ativas.
 - A RPC foi executada com sessão administrativa: Desenvolvimento Web com IA, IA Aplicada aos Negócios e Programação Assistida por IA passaram no gate estrutural; SWIRI ficou em `REVIEW`, pois permanece em rascunho sem módulos publicados, mas existe uma matrícula ativa a reconciliar antes de encerrar/migrar a experiência.
 - O painel `lvc-admin.html` ganhou botão para executar e exibir o relatório sem expor dados pessoais dos alunos.
-- O workflow Playwright foi ampliado para 1365/768/390 px, rota IA Estendida, bloqueio de checkout SWIRI e proteção dos flashcards; o relatório JSON é armazenado como artefato de CI.
+- O workflow Playwright foi ampliado para 1365/768/390 px, rota IA Estendida, bloqueio de checkout SWIRI, proteção dos flashcards e validação das cinco abas em todos os 10 módulos da Programação Assistida; o relatório JSON é armazenado como artefato de CI.
 
 ## QA pendente
 - O repositório possui workflow Playwright de smoke test. A execução #16 passou para as rotas existentes; execuções posteriores identificaram que o catálogo ainda não apontava para a prévia SWIRI. O catálogo foi corrigido e a suíte ampliada para verificar os novos recursos, a ausência de flashcards no catálogo público e o bloqueio de checkout SWIRI. A execução final após essas correções está pendente.
