@@ -272,3 +272,64 @@ O usuário informou que o portal institucional está acessível em `https://tecn
 - Para separar a validação funcional do problema de resolução/conectividade do domínio personalizado, o smoke test passa a usar como origem técnica de teste o endereço GitHub Pages do mesmo repositório. O domínio oficial continua sendo `tecnologia.limavirtual.com.br`; esta alteração não muda o CNAME nem o endereço público definido.
 - Decisão do usuário: `portal.limavirtual.com.br` será desativado. Não exigir redirecionamento desse domínio; remover dependências e referências internas remanescentes e confirmar que OAuth/Supabase usam apenas o domínio oficial.
 - **Status após esta atualização:** publicação do Pages aprovada; QA de navegador pendente de nova execução; HTTPS/TLS e resolução pública do domínio oficial ainda precisam de confirmação independente. Não há liberação comercial global neste registro.
+
+
+## 13. Revisão pedagógica assistida por IA — 18/12/2026
+
+### Método e limites
+Foi realizada uma primeira revisão assistida por IA sobre a baseline pedagógica 2.0, critérios de avaliação formativa, matriz QA, relatório de implementação, metadados de cursos no Supabase e materiais HTML/prévias disponíveis no repositório. A revisão considerou alinhamento entre objetivos, conteúdo, exemplos, prática, evidências, feedback, avaliação, carga horária, acessibilidade pedagógica e integridade das alegações comerciais.
+
+Esta é uma triagem técnico-pedagógica assistida por IA, não parecer de especialista humano, acreditação, validação de carga horária ou comprovação de aprendizagem em turma. O conteúdo integral de Desenvolvimento Web com IA e IA Aplicada aos Negócios é entregue pelo ambiente autenticado após matrícula; os arquivos públicos consultados exibem apenas a estrutura de módulos e mensagens de conteúdo protegido. Portanto, a IA não deve declarar esses dois cursos integralmente revisados em profundidade até que os corpos das aulas sejam disponibilizados em ambiente de revisão autorizado.
+
+### Achados por formação
+
+**Programação Assistida por IA — 100h**
+- Ponto forte: a trilha apresenta progressão coerente de descoberta e requisitos para lógica, colaboração com IA, HTML, CSS/UX, JavaScript, dados/APIs, QA/segurança e entrega.
+- O código-fonte contém 10 unidades que totalizam 100h: nove módulos curriculares somam 80h e a décima unidade corresponde ao laboratório autoral de 20h. A comunicação “9 módulos curriculares + laboratório de 20h” é compatível com essa organização; a interface também apresenta 10 unidades contando o laboratório. Recomenda-se manter essa distinção explícita para evitar confusão na contagem.
+- Os módulos examinados incluem explicação, tópicos, exemplo, atividade, entrega, checklist e orientação metacognitiva. Há bom alinhamento entre objetivo e evidência.
+- A avaliação formativa está corretamente separada da avaliação oficial; o material informa que a prévia de certificado não equivale à emissão institucional.
+- Melhorias recomendadas: anexar referências técnicas versionadas por módulo; incluir exemplos de solução e critérios de aceite para as entregas; reforçar testes de acessibilidade e segurança como evidências observáveis; revisar consistência entre “conclusão local”, progresso sincronizado e estado real de matrícula antes de qualquer promessa de certificação.
+- **Parecer IA:** estrutura didática consistente; conteúdo precisa de validação técnica humana e teste real com cursista. Não liberar certificação comercial irrestrita com base apenas nesta revisão.
+
+**Inteligência Artificial Estendida — 80h**
+- Ponto forte: ambiente com oito módulos, 24 aulas declaradas, percurso de aprendizagem e recursos complementares de mapas e flashcards protegidos por autenticação/licença.
+- A comunicação institucional informa que as 80h são “curriculares propostas”, o que é mais prudente do que afirmar carga horária já validada.
+- O próprio material informa que a tutoria local é baseada em regras, não em modelo generativo. Essa distinção deve ser preservada em catálogo, demonstrações e publicidade; não apresentar a tutoria atual como tutor generativo com IA.
+- Os termos exibidos dentro do curso são identificados como modelo preliminar e mencionam a necessidade de publicar identificação do operador, canal de contato, bases legais, direitos dos titulares, retenção, incidentes e suboperadores. Isso é pendência de governança e também afeta a experiência de confiança do estudante.
+- Melhorias recomendadas: revisão de consistência entre objetivos, 24 aulas, mapas e avaliação; referências e datas de revisão por aula; revisão final dos termos exibidos no ambiente; validar a experiência de flashcards com licença de estudante ativa.
+- **Parecer IA:** trilha estruturada e recursos de aprendizagem ativa presentes; carga horária e experiência de tutoria precisam de validação operacional/piloto.
+
+**Desenvolvimento Web com IA — 100h**
+- A matriz pública apresenta sequência coerente: requisitos, UX/acessibilidade, HTML/CSS, JavaScript, componentes/estado, backend/APIs, identidade/privacidade, integrações/IA, QA/segurança/publicação e projeto integrador.
+- O LMS declara 10 módulos e 100h; o registro de implementação informa mapas, flashcards e questões contextualizadas.
+- O conteúdo integral está protegido e não foi exposto no arquivo público examinado. A revisão IA de profundidade das aulas, correção de exemplos, qualidade dos mapas, precisão dos flashcards e validade dos gabaritos permanece **não concluída**.
+- Melhorias recomendadas: fornecer exportação administrativa sanitizada dos 10 módulos e banco de questões para revisão; confirmar referências atualizadas de HTML, CSS, JavaScript, APIs, WCAG, segurança e privacidade; verificar se a prática de publicação não exige contas pagas ou serviços externos não previstos na formação.
+- **Parecer IA:** matriz e progressão promissoras; conteúdo integral pendente de inspeção autorizada e revisão especializada.
+
+**IA Aplicada aos Negócios — 40h**
+- A matriz apresenta oito módulos de cinco horas, cobrindo diagnóstico, fundamentos e uso responsável, produtividade, marketing, dados, automação, governança/LGPD e projeto com ROI.
+- A progressão é coerente com uma formação aplicada, terminando em caso de negócio mensurável e plano de adoção.
+- O conteúdo integral também é protegido e não foi disponibilizado para esta leitura. A alegação de 40h deve continuar sujeita à validação em piloto, conforme baseline.
+- Melhorias recomendadas: revisar se os exercícios exigem dados empresariais reais (substituir por dados sintéticos quando possível); incluir cálculo de ROI com premissas explícitas, custo total, riscos, baseline e métricas; incluir critérios para distinguir ganho estimado de ganho comprovado; validar referências de LGPD, governança e fornecedores.
+- **Parecer IA:** desenho curricular bem orientado a resultado; profundidade do conteúdo e carga horária ainda não confirmadas por inspeção integral e piloto.
+
+**SWIRI Academy — 20h**
+- A prévia didática disponível apresenta quatro módulos, mapas, flashcards, entregas demonstrativas e projeto final proporcional.
+- Há cuidado explícito com cenários sintéticos, escopo autorizado, separação entre fatos e hipóteses, preservação de evidências e comunicação de limites.
+- A prévia não registra matrícula, progresso, avaliação oficial ou certificado; o ambiente independente continua em implantação e o curso permanece em rascunho. Essa comunicação é correta e deve ser mantida.
+- Melhorias recomendadas: inserir referências versionadas por módulo; acrescentar rubrica para tabletop com critérios de evidência, tomada de decisão, comunicação e retrospectiva; revisar a carga de 20h em piloto; validar que todo exercício seja defensivo e executável apenas em laboratório autorizado.
+- **Parecer IA:** prévia didática coerente e responsável; não equivale ao curso operacional homologado.
+
+### Prioridades pedagógicas para implementação
+1. Criar um pacote de revisão autorizado e sanitizado com conteúdo integral, mapas, flashcards, questões, gabaritos e rubricas de cada curso; não incluir dados pessoais de estudantes.
+2. Aplicar revisão IA aula a aula com saída rastreável: afirmação/conceito, fonte, risco de imprecisão, sugestão de melhoria e nível de confiança. Conteúdo factual ou de segurança deve receber validação humana.
+3. Padronizar em cada aula: objetivo observável, pré-requisito, explicação em blocos, exemplo resolvido, prática guiada, prática independente, evidência, feedback, referências e data de revisão.
+4. Auditar mapas pela correção das relações entre conceitos; auditar flashcards por clareza, resposta única, precisão e utilidade para recuperação ativa; eliminar cartões triviais ou ambíguos.
+5. Revisar avaliações para cobrir aplicação e análise, evitar pistas no enunciado, verificar gabaritos e explicar por que as alternativas incorretas estão erradas.
+6. Confirmar proporcionalidade da carga horária por plano de atividades, esforço estimado e piloto; não inferir horas efetivas apenas da quantidade de módulos.
+7. Conduzir validação humana por área de domínio, teste de acessibilidade e piloto com estudantes antes da homologação final.
+
+### Decisão desta revisão
+**Resultado: APROVADO COM RESSALVAS para continuidade da melhoria pedagógica; NÃO APROVADO como homologação pedagógica integral de todo o portfólio.** A Programação Assistida e a prévia SWIRI apresentam estruturas didáticas visíveis que permitem avaliação inicial; IA Estendida tem trilha e recursos identificados, com pendências de tutoria, termos e piloto; Desenvolvimento Web e IA Aplicada exigem acesso autorizado ao conteúdo integral para uma revisão IA real, não apenas leitura da matriz.
+
+Nenhuma nota numérica global foi atribuída: não há evidência suficiente para pontuar com justiça a totalidade das aulas protegidas, a aprendizagem de estudantes ou a validação especializada. A revisão assistida por IA deve produzir recomendações e evidências, nunca reprovação automática de cursistas nem aprovação automática de conteúdo.
