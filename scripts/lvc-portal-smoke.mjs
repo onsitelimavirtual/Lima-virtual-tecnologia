@@ -134,6 +134,7 @@ try {
       flashcardsNavLink: !!document.querySelector('a[href*="flashcards-ia-estendida-80h.html"]'),
       hasLiveRegion: !!document.querySelector('[aria-live="polite"], [role="status"]'),
       officialAssessment: !!document.querySelector('#lvcOfficialAssessment'),
+      courseSignOut: !!document.querySelector('#courseSignOut'),
       courseAccessGuard: !!document.querySelector('#lvc-access-block')
     }));
     if (data.width > data.viewport + 2) failures.push('Overflow horizontal: ' + route);
@@ -147,6 +148,7 @@ try {
     if (route.endsWith('flashcards-ia-estendida-80h.html') && !data.hasLiveRegion) failures.push('Flashcards: mensagens de estado precisam de região acessível.');
     if (route.endsWith('swiri-academy-20h-preview.html') && (data.moduleSections !== 5 || data.flashcards !== 8 || !data.bodyText.includes('prévia didática'))) failures.push('Prévia SWIRI: estrutura, cartões ou aviso de prévia inválidos.');
     if (route.endsWith('Programacao_Assistida_por_IA_100h.html')) {
+      if (!data.courseSignOut) failures.push('Programação Assistida: botão Sair da conta ausente no cabeçalho do estudante.');
       if (!data.officialAssessment) failures.push('Programação Assistida: avaliações oficiais server-side não foram carregadas.');
       await page.locator('#lvc-access-block').waitFor({state:'visible',timeout:8000}).catch(()=>{});
       const guardCount = await page.locator('#lvc-access-block').count();
