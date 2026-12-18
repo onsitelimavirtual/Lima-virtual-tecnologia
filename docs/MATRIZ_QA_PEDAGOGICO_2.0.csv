@@ -26,3 +26,4 @@ P24,SWIRI Academy,Matrícula existente,Preservar acesso do cursista antes da mig
 P25,Backend Programação,E2E transacional,10 avaliações de módulo + final + pedido de certificado + leitura de evidência,Teste administrativo executado em transação com rollback; zero linhas residuais,Implementado — aluno real/cross-device pendente
 P26,Liberação,Separação de gates,Estrutura PASS separado de liberação REVIEW,Relatório RPC retorna structural_gate e release_gate,Implementado — revisão humana/piloto pendentes
 P27,Checkout,Proteção comercial,Não vender curso sem homologação server-side e E2E,Checkout Programação suspenso e teste Playwright de regressão incluído,Implementado — CI #59 passou
+P28,SWIRI Academy,Matrícula de teste,Desconsiderar registros de teste suspensos na análise de alunos ativos,Único registro identificado consta como suspended; responsável confirmou que era teste,Sem pendência de cursista real — não bloqueia a migração
