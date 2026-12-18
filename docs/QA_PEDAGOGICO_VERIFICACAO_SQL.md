@@ -62,3 +62,22 @@ group by c.slug,c.status,c.workload_hours;
 - Desenvolvimento Web com IA: 10 módulos, 10 mapas, 10 módulos com flashcards, 30 questões.
 - SWIRI Academy: status draft no LMS compartilhado e zero módulos publicados; dados preservados para migração ao ambiente independente.
 - Resultado estrutural positivo não substitui teste de autenticação real, execução de avaliações, revisão por especialista, acessibilidade, piloto ou homologação de carga horária.
+
+
+## 5. Proteção dos flashcards da IA Estendida
+
+```sql
+select
+  count(*) as cards,
+  count(distinct module_no) as modules
+from public.iae_course_flashcards
+where is_active = true;
+
+select
+  has_table_privilege('anon','public.iae_course_flashcards','select') as anon_can_read_table,
+  has_table_privilege('authenticated','public.iae_course_flashcards','select') as authenticated_can_read_table,
+  has_function_privilege('anon','public.iae_get_flashcards()','execute') as anon_can_call_rpc,
+  has_function_privilege('authenticated','public.iae_get_flashcards()','execute') as authenticated_can_call_rpc;
+```
+
+Resultado esperado: 24 cartões em 8 módulos; sem SELECT direto para anon/authenticated; RPC não executável por anon e executável por authenticated, com validação interna de licença ativa.
