@@ -163,7 +163,7 @@ try {
       if (projectFields !== 5) failures.push('Programação Assistida: campos essenciais do portfólio final ausentes.');
       await page.locator('.navbtn[data-page="modules"]').click();
       for (let n = 1; n <= 10 && moduleCards === 10; n++) {
-        await page.locator('[data-study-module="' + n + '"]').first().click();
+        await page.locator('#allModules [data-study-module="' + n + '"]').click();
         const lessonLength = await page.locator('#lessonPanel .learning-copy').innerText().then(t => t.length).catch(() => 0);
         if (lessonLength < 300) failures.push('Programação Assistida: conteúdo didático insuficiente no módulo ' + n + '.');
         await page.locator('[data-learning-tab="map"]').click();
