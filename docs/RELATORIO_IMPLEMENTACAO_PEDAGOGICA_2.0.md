@@ -67,3 +67,12 @@ O linter do projeto apontou 5 funções SECURITY DEFINER executáveis por anon, 
 
 ## Avaliação responsável do cursista
 A rubrica e as regras de feedback/reenvio estão em `docs/CRITERIOS_AVALIACAO_FORMATIVA_2.0.md`. A automação mede integridade estrutural, não atribui nota automática a projetos abertos nem reprova por falha da plataforma.
+
+
+## Artefatos da execução CI #59
+- Relatório QA JSON: https://github.com/onsitelimavirtual/Lima-virtual-tecnologia/actions/runs/50216221969/artifacts/17191176530
+- Pacote completo do repositório: https://github.com/onsitelimavirtual/Lima-virtual-tecnologia/actions/runs/50216221969/artifacts/17191536257
+- Resultado Playwright: `failures: []`.
+
+## QA backend transacional
+O fluxo da Programação Assistida foi exercitado com sessão administrativa em transação revertida: 10 avaliações de módulo, avaliação final aprovada, persistência do progresso, solicitação de certificado e leitura administrativa da evidência do projeto. Após rollback, as consultas confirmaram zero registros residuais do teste. Isso valida as funções e a sequência de backend, mas não substitui o teste real de um cursista matriculado.
