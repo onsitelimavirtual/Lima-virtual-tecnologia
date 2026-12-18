@@ -151,7 +151,7 @@ Não foi localizada execução de workflow associada ao commit v4.0 consultado. 
 ## 6. Bloqueios prioritários para prontidão global
 
 ### P0 — antes de declarar ecossistema integrado
-1. Definir portal canônico e eliminar divergência entre `portal.limavirtual.com.br` e o portal institucional atual, sem quebrar DNS, rotas ou histórico.
+1. **Portal canônico definido:** `tecnologia.limavirtual.com.br` consta no arquivo `CNAME` do repositório principal. Resta validar em produção HTTPS/TLS, rotas internas, autenticação e eventual redirecionamento dos endereços antigos; não alterar DNS ou desligar o portal anterior sem essa verificação.
 2. Consolidar inventário de domínios, repositórios, projetos Supabase, serviços Render, chaves públicas, segredos, webhooks e responsáveis.
 3. Formalizar titularidade/cessão dos códigos e conteúdos, especialmente nos repositórios hospedados em contas GitHub distintas.
 4. Concluir E2E real do LMS, autenticação, Google OAuth, recuperação de senha, logout, progresso cross-device e certificado.
@@ -258,3 +258,9 @@ Essa alteração é uma correção de integridade da oferta e não equivale à h
 **Release comercial global: NÃO APROVADO nesta etapa.** A correção do portal foi aplicada, mas não há evidência suficiente para liberar o portfólio como suíte comercial plenamente validada. Permanecem bloqueios P0/P1 descritos nas seções 6 e 10, especialmente portal canônico, direitos de IP, E2E do LMS, persistência do tracking do Alcance, autorização server-side do SecPulse e backend independente da SWIRI Academy.
 
 A próxima aprovação deve ser emitida por produto, após anexação de evidências de testes reais e confirmação de configuração dos serviços externos. Não se deve converter workflow pendente, documentação ou navegação de portal em prova de funcionamento transacional.
+
+
+### Atualização de domínio canônico — 18/12/2026
+O usuário informou que o portal institucional está acessível em `https://tecnologia.limavirtual.com.br`. A configuração do repositório foi conferida: o arquivo `CNAME` contém `tecnologia.limavirtual.com.br`. O smoke test foi ajustado no commit `630c953cabadca5414ce9462b085211821405473` para usar esse domínio como URL padrão, em vez do endereço `github.io`.
+
+**Status:** domínio canônico configurado no repositório; a validação de HTTPS/TLS, rotas, login e funcionamento ponta a ponta nesse host permanece sujeita à execução do smoke test e testes reais. A duplicidade histórica de `portal.limavirtual.com.br` só poderá ser considerada encerrada após verificar seu redirecionamento ou decisão formal de descontinuação.
