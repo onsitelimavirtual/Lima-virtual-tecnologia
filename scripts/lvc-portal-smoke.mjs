@@ -122,7 +122,9 @@ try {
       programContentLeak: document.documentElement.innerHTML.includes('Um aplicativo é um sistema que transforma entradas em resultados'),
       moduleSections: document.querySelectorAll('section.module').length,
       flashcards: document.querySelectorAll('details.card').length,
-      bodyText: document.body.innerText.toLowerCase()
+      bodyText: document.body.innerText.toLowerCase(),
+      checkoutLinks: document.querySelectorAll('a[href*="kiwify.app"], a[href*="pay.kiwify.com.br"]').length,
+      swiriPreviewLink: !!document.querySelector('a[href*="swiri-academy-20h-preview.html"]')
     }));
     if (data.width > data.viewport + 2) failures.push('Overflow horizontal: ' + route);
     if (route.startsWith('cursos/conteudos/') && !data.guard) failures.push('A página protegida não exibiu bloqueio sem sessão: ' + route);
@@ -131,6 +133,7 @@ try {
     if (route === 'validar-certificado.html' && !data.verifyForm) failures.push('Formulário de validação de certificado ausente.');
     if (route.endsWith('flashcards-ia-estendida-80h.html') && (data.moduleSections !== 8 || data.flashcards !== 24)) failures.push('Flashcards IA Estendida: esperados 8 módulos e 24 cartões.');
     if (route.endsWith('swiri-academy-20h-preview.html') && (data.moduleSections !== 5 || data.flashcards !== 8 || !data.bodyText.includes('prévia didática'))) failures.push('Prévia SWIRI: estrutura, cartões ou aviso de prévia inválidos.');
+    if (route.endsWith('cursos/swiri-academy-20h.html') && (data.checkoutLinks !== 0 || !data.bodyText.includes('inscrições suspensas') || !data.swiriPreviewLink)) failures.push('SWIRI: checkout deve permanecer suspenso até o ambiente independente ser homologado.');
     results.push({ route, ...data });
     await page.close();
   }
