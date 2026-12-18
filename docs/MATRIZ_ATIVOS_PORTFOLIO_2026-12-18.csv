@@ -1,0 +1,13 @@
+Ativo,Enquadramento,Repositorio,Versao ou marco,Integração real,Prontidão atual,Incluido no valuation principal,Observação
+Lima Virtual Tecnologia,Portal institucional,onsitelimavirtual/Lima-virtual-tecnologia,portfoliolimavirtual,Portal e navegação,Condicionada,Sim,Precisa resolver portal canônico e consolidar catálogo
+Lima Virtual Cursos,Plataforma educacional/LMS,onsitelimavirtual/lima-virtual-cursos + cursos no repo institucional,Portal custom domain portal.limavirtual.com.br,Duplicidade de portal,Condicionada,Sim,Definir fonte única de verdade e rotas
+Write and Back,Recurso didático integrado,onsitelimavirtual/Lima-virtual-tecnologia/cursos/write-and-back-educacional.html,5.2.0,Integrado à formação,Condicionada,Sim como componente,Não valorar separadamente
+Alcance Studio Intelligence,Software independente,Lima-Virtual-Pro/Alcance-Studio-Inteligence,5.4.3,Compartilhamento interno de sessão Supabase,Condicionada; CI #103 e ZIP #63 aprovados,Sim,Tracking SQLite requer persistência durável e E2E
+SecPulse Studio,Software independente,Lima-Virtual-Pro/sec-pulse,4.5.2,Link institucional; Supabase opcional/manual,Condicionada; local-first,Sim com desconto,Scanner parcial; papéis/workspaces locais não são autorização server-side
+SWIRI Academy,Formação especializada,onsitelimavirtual/Lima-virtual-tecnologia,20h,Prévia e currículo; backend próprio pendente,Não liberada comercialmente,Sim como conteúdo em desenvolvimento,Registros de matrícula suspensos eram testes
+NAVI,Plataforma educacional independente,onsitelimavirtual/navi-educacional,4.0,Separada do portal/LMS principal,Gate próprio pendente,Não no valuation principal,Ativo relacionado; avaliar separadamente
+Dataservice,Produto retirado da oferta,Lima-Virtual-Pro/dataservice,Último commit consultado 10/12/2026,Não demonstrada,Excluído,Não,Preservar repositório/arquivos sem ofertar
+San Financer,Produto retirado da oferta,Repositório próprio não auditado nesta etapa,Não avaliado,Não demonstrada,Excluído,Não,Preservar ativos sem ofertar
+TwoSix English,Produto retirado da oferta,onsitelimavirtual/TwoSix-English,Últimos commits consultados em novembro/2026,Não demonstrada,Excluído,Não,Preservar ativos sem ofertar
+AVI + EDI,Produto retirado da oferta,onsitelimavirtual/AVIA-ProfessorZao,Último commit consultado 09/12/2026,Não demonstrada,Excluído,Não,Preservar ativos sem ofertar
+Plataforma SWIRI,Produto retirado da oferta principal,onsitelimavirtual/swiri e Lima-Virtual-Pro/swiri,SWIRI 3.11 / outro branch 3.8.4,Independente da Academy,Excluído da oferta principal,Não,Manter apenas SWIRI Academy 20h no portfólio comercial ativo
