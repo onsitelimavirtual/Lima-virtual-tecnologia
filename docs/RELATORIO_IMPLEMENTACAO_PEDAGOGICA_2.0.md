@@ -20,8 +20,9 @@
 
 ### Inteligência Artificial Estendida
 - Auditoria estática confirmou mapa mental ilustrado nos módulos.
-- Criada página complementar com 24 flashcards (3 por módulo) e link no catálogo nesta branch.
-- A página de flashcards ainda depende de merge/publicação da branch.
+- Criada página complementar com 24 flashcards (3 por módulo), sem dados embutidos no HTML.
+- Os cartões foram armazenados em tabela com RLS e sem leitura direta para anon/authenticated; a RPC iae_get_flashcards valida sessão e iae_my_access antes de entregar o conteúdo.
+- O link aparece somente no menu da IA Estendida quando a licença está ativa; o catálogo público não expõe o recurso.
 
 ### SWIRI Academy
 - Criada prévia didática com 4 módulos, mapas mentais, flashcards e projeto proporcional.
@@ -37,18 +38,20 @@
 - Verificação de 18 mapas estruturados e 36 flashcards no backend para os dois cursos alterados.
 - Verificação de 54 questões com quatro alternativas e explicações.
 - Verificação de status do curso SWIRI como draft e módulos não publicados no LMS compartilhado.
+- Verificação dos privilégios do recurso IA Estendida: anon/authenticated sem SELECT direto na tabela, anon sem EXECUTE da RPC e authenticated com EXECUTE; chamada administrativa de teste retornou 24 cartões em 8 módulos.
 - Revisão estática de links e recursos criados na branch.
 
 ## QA pendente
-- Não foram encontrados workflows nem status checks de CI associados ao commit desta branch; a validação automatizada do repositório precisa ser adicionada ou executada em ambiente de homologação.
+- O repositório possui workflow Playwright de smoke test. A execução #16 passou para as rotas existentes; execuções posteriores identificaram que o catálogo ainda não apontava para a prévia SWIRI. O catálogo foi corrigido e a suíte ampliada para verificar os novos recursos, a ausência de flashcards no catálogo público e o bloqueio de checkout SWIRI. A execução final após essas correções está pendente.
 - Teste de ponta a ponta com usuários autenticados e matrículas reais.
 - Execução dos RPCs de avaliação e progresso em sessão real; teste cross-device.
-- Renderização e acessibilidade em navegadores, Android/iOS, teclado e leitores de tela.
+- Leitor de tela, teclado e acessibilidade assistiva ainda não foram homologados. O Playwright cobre Chromium em desktop/mobile (390px/1365px), overflow, erros de console, rotas e controles visuais.
 - Revisão pedagógica independente, validação dos gabaritos e execução integral das práticas.
 - Piloto para validar a carga de 40h de IA Aplicada aos Negócios e as demais cargas.
 - Homologação de certificado, QR/código, revogação e conciliação de pagamentos.
 - Backend separado para SWIRI Academy.
 - Triagem de avisos de segurança do Supabase, inclusive funções privilegiadas expostas e proteção contra senhas comprometidas; não foram alteradas políticas globais compartilhadas nesta etapa.
+- A licença ativa de estudante não está disponível para teste ponta a ponta da tela de flashcards; o teste de entrega foi executado com conta administrativa, e o bloqueio de acesso direto foi confirmado por privilégios SQL.
 
 ## Observações de segurança do Supabase
 O linter do projeto apontou 5 funções SECURITY DEFINER executáveis por anon, 42 executáveis por authenticated, 2 funções com search_path mutável e proteção contra senhas comprometidas desativada. As funções LVC inspecionadas para leitura de módulo, submissão de avaliação e ações administrativas validam identidade, matrícula ou associação à tabela de administradores. A função pública de verificação de certificado expõe nome, curso, carga horária, emissor, data e estado por código; esse comportamento é funcional para validação pública, mas requer revisão de privacidade e política de divulgação. Os avisos abrangem também outros produtos que compartilham o mesmo projeto Supabase; alterações globais foram evitadas.
