@@ -288,3 +288,83 @@ Isso comprova a presença de mecanismos no código, não que políticas RLS, RPC
 10. Somente então emitir decisão de prontidão por produto e consolidada.
 
 **Conclusão complementar:** o código atual sustenta a existência de um portal institucional e de mecanismos integrados de LMS. A prontidão de apresentação é positiva em nível de código; a prontidão operacional e comercial permanece condicionada a testes reais de produção/homologação e à correção documental. Nenhum projeto de referência externo foi usado como bloqueador.
+
+
+## 13. Fechamento de prontidão e implantação — registro de 19/12/2026
+
+### 13.1 Evidências operacionais relatadas pelo responsável
+
+Em teste assistido no ambiente acessado por navegador móvel, o responsável informou:
+- acesso administrativo: OK;
+- abertura dos conteúdos: OK;
+- continuidade da experiência de estudos: comprovada;
+- acesso à área e navegação de estudos: confirmado pelo relato do teste.
+
+Esses resultados são registrados como **evidência funcional relatada pelo responsável**, não como execução independente automatizada. Não foram fornecidos nesta rodada IDs de usuário, matrícula ou transação, e não são necessários para registrar a confirmação funcional. Não se deve expor dados pessoais em evidências públicas.
+
+### 13.2 Evidência visual do portal
+
+As capturas móveis apresentadas em 19/12/2026 mostram:
+- cabeçalho e identidade Lima Virtual;
+- navegação para conta, softwares, academia, empresas, sobre e contato;
+- chamada institucional e catálogo;
+- SWIRI Academy identificada como ambiente independente em implantação;
+- inscrições suspensas até conclusão do ambiente;
+- prévia didática disponível.
+
+**Resultado:** apresentação móvel aprovada visualmente pelo responsável. A inspeção de capturas não comprova acessibilidade WCAG, HTTPS/TLS, desempenho ou disponibilidade contínua.
+
+### 13.3 Estado de implantação por componente
+
+| Componente | Estado de liberação indicado | Condição para mudar o estado |
+|---|---|---|
+| Portal institucional | Apresentação visual aprovada; código versionado | Verificar domínio, HTTPS, rotas, versão servida e navegação em navegador |
+| Login e administração do LMS | Teste administrativo relatado como OK | Registrar testes de conta comum, logout, refresh e recuperação |
+| Programação Assistida por IA | Em homologação conforme catálogo | Fechar fluxo completo de acesso e teste da correção de navegação no build candidato |
+| Inteligência Artificial Estendida | Link de checkout presente | E2E controlado de pagamento, webhook, matrícula, expiração e reembolso |
+| Desenvolvimento Web com IA | Estrutura pedagógica aprovada; campo operacional pendente | Teste de matrícula, conteúdo, progresso e certificado |
+| IA Aplicada aos Negócios | Oferta apresentada com solicitação de matrícula | Confirmar provisionamento e regras de acesso |
+| SWIRI Academy | Ambiente independente em implantação; inscrições suspensas | Finalizar ambiente próprio, autenticação, trilha, avaliação, suporte, privacidade, backup e homologação; só então abrir inscrições |
+| SecPulse Studio | Página e link externo apresentados | Confirmar domínio, build/versão, autenticação e limites operacionais |
+
+### 13.4 Solução final de implantação — sequência segura
+
+**Gate A — Congelamento de release**
+1. Selecionar um único commit candidato do portal e registrar seu SHA.
+2. Confirmar que todos os links internos e externos do catálogo apontam para destinos existentes.
+3. Não incluir no catálogo como “disponível” qualquer curso com inscrição suspensa ou homologação aberta.
+4. Manter SWIRI Academy em status de implantação, com prévia didática sem chamada de matrícula ou pagamento.
+
+**Gate B — Homologação de produção**
+5. Testar domínio e certificado HTTPS em navegador real, tanto desktop quanto Android; registrar redirecionamentos, rotas e erros.
+6. Testar conta administrativa e conta comum, incluindo login, logout, refresh, recuperação e bloqueio de áreas não autorizadas.
+7. Testar em cada curso: matrícula ativa, pendente, expirada e revogada; progresso; avaliação; certificado e verificação.
+8. Executar transação controlada somente no checkout de oferta já liberada; validar webhook duplicado, falha, cancelamento e reembolso.
+9. Confirmar que o domínio do SecPulse e a versão publicada correspondem ao build homologado.
+
+**Gate C — Governança e continuidade**
+10. Substituir os termos e a política de privacidade atualmente específicos da IA Estendida por documentos institucionais adequados ao portal e complementos por oferta.
+11. Confirmar a identificação legal do fornecedor/controlador, endereço/canal de contato, escopo de tratamento, operadores, retenção e condições comerciais. Não preencher esses dados por suposição.
+12. Executar backup e restauração em ambiente controlado; definir RPO/RTO, responsável e canal de suporte.
+13. Publicar changelog, versão, status dos serviços e canal de atendimento.
+
+**Gate D — Publicação**
+14. Aprovar e integrar o commit candidato após os Gates A–C.
+15. Aguardar deploy automático do provedor e verificar o SHA/versão servida no domínio.
+16. Repetir smoke tests pós-deploy: página inicial, navegação, login, rota de curso, links externos e visualização mobile.
+17. Emitir termo interno de aceite com evidências, data, commit e escopo aprovado.
+
+### 13.5 Pendências que impedem declarar implantação comercial irrestrita
+
+- A consulta automatizada ao domínio institucional não conseguiu obter conteúdo nesta rodada; isso não prova indisponibilidade, mas impede afirmar que HTTPS, DNS e build servido foram validados por essa via.
+- Os documentos legais institucionais ainda não foram substituídos; a identificação legal do fornecedor/controlador precisa ser confirmada pelo responsável.
+- Não há evidência registrada de transação E2E completa para todas as ofertas.
+- Não há evidência independente de backup/restauração e de SLA operacional.
+- SWIRI Academy permanece deliberadamente sem inscrições, até que o ambiente independente seja concluído.
+- A correção de navegação do botão “Estudar” foi preparada em PR separado no repositório do curso; o teste informado pelo responsável confirma o acesso ao conteúdo, mas não identifica se o build testado contém aquele commit. A integração do PR deve aguardar a confirmação de que o teste corresponde ao build candidato ou reteste da branch.
+
+### 13.6 Decisão de release
+
+**Aprovado para apresentação institucional e demonstração controlada**, conforme evidência visual e funcional relatada.
+
+**Não aprovado ainda para declaração de operação comercial irrestrita.** O caminho de implantação está definido acima; os bloqueadores restantes são objetivos e verificáveis. Nenhuma matrícula, cobrança, permissão, configuração de produção ou dado foi alterado por esta atualização documental.
