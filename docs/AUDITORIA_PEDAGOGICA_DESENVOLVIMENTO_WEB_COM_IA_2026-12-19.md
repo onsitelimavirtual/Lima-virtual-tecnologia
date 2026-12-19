@@ -49,6 +49,21 @@
 | 9 | QA e publicação | Matriz de testes, defeitos, release e rollback |
 | 10 | Projeto integrador | Aplicação demonstrável, documentação e defesa |
 
+## Resultado da aplicação e QA de dados
+
+A migração `20261219_desenv_web_ia_pedagogia_v3` foi aplicada com sucesso ao projeto Supabase `piagfpnjiwpngbikkkfp`. A consulta posterior confirmou:
+
+- 10/10 módulos publicados, 10h cada, 100h no total.
+- Conteúdo HTML por módulo entre 4.111 e 4.866 caracteres; texto didático estruturado entre 1.233 e 1.719 caracteres.
+- Cada módulo contém 5 tópicos, 6 nós de mapa mental, 5 flashcards e 6 blocos de distribuição de tempo.
+- 30/30 questões, 30 enunciados únicos, quatro alternativas por questão e quatro posições diferentes para a resposta correta.
+- As 30 justificativas superam 40 caracteres, atendendo ao critério estrutural usado pelo QA do banco.
+- A versão do curso foi atualizada para `3.0`; o estado `published` e a carga de 100h foram preservados.
+- A conta institucional consta em `public.lvc_admins` e a verificação de associação retornou `true`.
+- Nenhuma matrícula, tentativa, progresso ou certificado foi atualizado pela migração. Os IDs das questões foram preservados.
+
+A página pública também foi alinhada à regra efetivamente implementada: três questões por módulo (mínimo de 67%), avaliação final de dez questões (mínimo de 70%) e projeto integrador como portfólio formativo, sem afirmar que o projeto é uma nota automática ou um bloqueio já implementado no fluxo de certificado.
+
 ## QA técnico e limites de validação
 
 A atualização preserva IDs das questões, portanto mantém a referência de tentativas anteriores. Não altera matrículas, progresso, solicitações ou certificados. O acesso administrativo é validado pelo RPC `lvc_is_admin` e pela tabela `lvc_admins`, não por comparação de e-mail no navegador.
