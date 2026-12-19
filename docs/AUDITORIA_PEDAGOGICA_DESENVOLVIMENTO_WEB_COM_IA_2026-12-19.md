@@ -59,7 +59,7 @@ A migração `20261219_desenv_web_ia_pedagogia_v3` foi aplicada com sucesso ao p
 - 30/30 questões, 30 enunciados únicos, quatro alternativas por questão e quatro posições diferentes para a resposta correta.
 - As 30 justificativas superam 40 caracteres, atendendo ao critério estrutural usado pelo QA do banco.
 - A versão do curso foi atualizada para `3.0`; o estado `published` e a carga de 100h foram preservados.
-- A conta institucional consta em `public.lvc_admins` e a verificação de associação retornou `true`.\n- A função `lvc_get_final_assessment` foi atualizada para amostrar uma questão por módulo quando existem dez ou mais módulos; para cursos menores, mantém seleção aleatória de dez questões.
+- A conta institucional consta em `public.lvc_admins` e `public.iae_course_admins`; as duas associações retornaram `true` no projeto Supabase consultado.\n- A função `lvc_get_final_assessment` foi atualizada para amostrar uma questão por módulo quando existem dez ou mais módulos; para cursos menores, mantém seleção aleatória de dez questões.
 - Nenhuma matrícula, tentativa, progresso ou certificado foi atualizado pela migração. Os IDs das questões foram preservados.
 
 A página pública também foi alinhada à regra efetivamente implementada: três questões por módulo (mínimo de 67%), avaliação final de dez questões (mínimo de 70%) e projeto integrador como portfólio formativo, sem afirmar que o projeto é uma nota automática ou um bloqueio já implementado no fluxo de certificado.
