@@ -204,3 +204,87 @@ O documento é um parecer de prontidão baseado em código e evidências acessí
 - Registros e documentação do LMS efetivamente utilizados no portal.
 
 **Parecer final revisado:** a avaliação do Lima Virtual Tecnologia deve refletir o portal, os cursos, o LMS e as soluções efetivamente incorporadas. Projetos apresentados para estudo de mecanismos não constituem, por si só, produtos do portal nem pendências de sua prontidão. O status global permanece **condicionado**, principalmente por validação em produção, E2E do LMS e governança legal; essa conclusão é mais restrita e fiel ao objeto auditado do que a classificação anterior.
+
+
+## 12. Revalidação complementar do catálogo e da prontidão de publicação
+
+**Base desta revalidação:** leitura direta dos arquivos da branch `portfoliolimavirtual`, sem alteração do código de produção.
+
+### 12.1 Catálogo efetivamente publicado no código
+
+A página `index.html` contém um card de software para SecPulse Studio e cards educacionais para:
+- Programação Assistida por IA (100h);
+- Inteligência Artificial Estendida;
+- Desenvolvimento Web com IA (100h);
+- IA Aplicada aos Negócios (40h propostas);
+- SWIRI Academy (20h, ambiente independente em implantação);
+- Laboratórios e materiais.
+
+Não foram encontrados cards para AVI+EDI, Alcance Studio, Dataservice, TwoSix English, San Financer, TI Suporte ou Imob Velocity no catálogo examinado. Isso é coerente com a delimitação corrigida: tais projetos não são incluídos como produtos do portal por simples referência histórica.
+
+### 12.2 Estados comerciais explicitamente declarados no portal
+
+- Programação Assistida por IA: “Inscrições em homologação”, com liberação após validação da plataforma.
+- SWIRI Academy: ambiente independente em implantação e inscrições suspensas.
+- Inteligência Artificial Estendida: há link de aquisição Kiwify no código; o fluxo real de compra, provisionamento, renovação e reembolso não foi executado nesta auditoria.
+- Desenvolvimento Web com IA e IA Aplicada aos Negócios: há links de solicitação de matrícula, mas não foi comprovado nesta rodada o ciclo completo de provisionamento.
+- SecPulse Studio: o portal apresenta link para página de produto e domínio externo; a equivalência da versão publicada e os testes E2E não foram verificados aqui.
+
+A nota geral do catálogo já informa que cada formação possui estágio próprio e que disponibilidade/condições devem ser confirmadas antes da compra. Essa transparência é positiva e deve ser preservada.
+
+### 12.3 Achado legal confirmado
+
+Os arquivos atuais do rodapé continuam apontando para documentos intitulados “Termos de Uso — IA Estendida” e “Política de Privacidade — IA Estendida”. O texto dos termos declara documento pré-comercial e descreve especificamente ambientes Professional/Kids Creator. A política ainda contém o campo de controlador “[nome ou razão social, documento e contato a preencher]” e declara que o pacote é demonstração local, não operação comercial configurada.
+
+**Classificação:** bloqueador para comercialização ampla e para uso como política institucional do portal. Não é uma falha técnica de autenticação; é uma inadequação documental e de governança.
+
+### 12.4 Revalidação do componente de autenticação
+
+A leitura estática dos arquivos confirma:
+- configuração Supabase no cliente com chave publishable/anon;
+- PKCE, sessão persistente e renovação automática;
+- RPC server-side `lvc_is_admin` para privilégio administrativo;
+- verificação de acesso por matrícula/validade para cursos, com fluxo específico para IA Estendida;
+- guarda de matrícula habilitada por `requireEnrollment: true`;
+- funções para solicitar matrícula, salvar progresso, solicitar certificado e verificar certificado.
+
+Isso comprova a presença de mecanismos no código, não que políticas RLS, RPCs, webhooks, redirects e todos os cenários estejam funcionando em produção. A própria configuração marca o guard como pré-release e exige teste de matrícula ativa e ativação administrativa antes do deploy.
+
+### 12.5 Matriz de prontidão para decisão operacional
+
+| Área | Estado atual da evidência | Gate necessário para aprovação |
+|---|---|---|
+| Portal estático | HTML/CSS e links revisados no branch de produção | Teste real do domínio, desktop/mobile, TLS, rotas e commit servido |
+| Catálogo | Estados de implantação declarados; catálogo não inclui projetos de referência | Confirmar correspondência entre status exibido e disponibilidade real |
+| Login/conta | Fluxos implementados em código | Testes reais de cadastro, login, OAuth quando aplicável, logout, refresh e recuperação |
+| Administração | RPC server-side identificada | Teste de conta admin e não-admin, inclusive acesso direto às rotas |
+| Matrículas | RPC e consulta de matrículas identificadas; guard pré-release | Testar aluno autorizado, não autorizado, expiração, revogação e renovação |
+| Pagamento IA Estendida | Link Kiwify presente; webhook específico documentado anteriormente | Transação controlada ponta a ponta, idempotência, reembolso e conciliação |
+| Outros cursos | Links de solicitação de matrícula presentes | Confirmar provisionamento administrativo e política de acesso por curso |
+| Progresso/certificados | RPCs presentes no adaptador | Testar persistência, conclusão, emissão e verificação com dados de teste |
+| SecPulse | Card e link externo presentes | Teste independente do domínio, versão servida, autenticação e isolamento |
+| Termos/privacidade | Documentos específicos de IA Estendida, pré-comerciais e com placeholder de controlador | Substituir por documentos institucionais completos e revisar juridicamente |
+| Suporte/continuidade | Contato institucional visível; evidência limitada de SLA e restore | Definir suporte, incidentes, backup/restore e responsáveis |
+
+### 12.6 Critérios de liberação
+
+**Pode ser considerado pronto para apresentação institucional:** o portal tem identidade, navegação, catálogo limitado e contato institucional no código examinado, desde que a versão servida corresponda ao branch aprovado.
+
+**Ainda não há base suficiente para declarar prontidão comercial irrestrita:** documentos legais inadequados/incompletos e ausência de evidência E2E de compra, provisionamento, expiração, reembolso e suporte.
+
+**Aprovação por oferta:** cada curso ou software deve ser liberado individualmente, após fechar seu próprio fluxo e confirmar os termos aplicáveis. O estado de um curso não deve ser inferido a partir do estado de outro.
+
+### 12.7 Plano objetivo de homologação final
+
+1. Abrir o domínio institucional em navegador desktop e Android; registrar commit servido, HTTPS, navegação e erros.
+2. Testar cadastro/login/logout/refresh e recuperação com contas de teste.
+3. Testar conta administrativa e conta comum; confirmar que privilégios são decididos no servidor.
+4. Testar matrícula ativa, pendente, expirada e revogada em cada curso publicado.
+5. Executar compra controlada do curso com checkout ativo; confirmar webhook, provisionamento, evento duplicado, cancelamento e reembolso.
+6. Testar progresso, avaliação, conclusão, certificado e verificação pública.
+7. Testar links do SecPulse e confirmar versão efetivamente publicada.
+8. Substituir os documentos legais atuais por versões institucionais adequadas e específicas por oferta.
+9. Registrar evidência por teste: data, ambiente, conta de teste, resultado esperado, resultado obtido, ID de execução e responsável.
+10. Somente então emitir decisão de prontidão por produto e consolidada.
+
+**Conclusão complementar:** o código atual sustenta a existência de um portal institucional e de mecanismos integrados de LMS. A prontidão de apresentação é positiva em nível de código; a prontidão operacional e comercial permanece condicionada a testes reais de produção/homologação e à correção documental. Nenhum projeto de referência externo foi usado como bloqueador.
