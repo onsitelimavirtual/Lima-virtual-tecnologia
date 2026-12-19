@@ -1,15 +1,44 @@
 LIMA VIRTUAL CURSOS — RELEASE GATE QA
-Data: 29/11/2026
-STATUS: NÃO APROVADO PARA LANÇAMENTO COMERCIAL COMO PLATAFORMA DE ACESSO PAGO.
+Revisão: 19/12/2026
+Branch de produção auditada: portfoliolimavirtual
+Commit auditado: 5bd1b19d362ae4e85feb68e7fdf634353e5d0706
 
-Este pacote inclui o relatório técnico/comercial:
-QA_Auditoria_Comercial_Lima_Virtual_Cursos_2026-11-29.md
+STATUS:
+APROVADO COM RESSALVAS PARA OPERAÇÃO ASSISTIDA.
+NÃO APROVADO PARA LANÇAMENTO COMERCIAL IRRESTRITO DE TODO O CATÁLOGO.
 
-Resumo:
-- ZIP e manifesto SHA-256 do pacote-base validados.
-- 5 arquivos JavaScript e 17 blocos inline passaram na verificação de sintaxe.
-- 6 tabelas LVC consultadas com RLS e políticas.
-- Bloqueadores: requireEnrollment=false, ausência de checkout/webhook confirmado para Programação Assistida por IA, documentos legais em minuta e certificado demonstrativo.
-- Teste visual em navegador não executado (Chromium não instalado).
-- Nenhuma alteração foi feita no banco Supabase durante a auditoria.
-Use o relatório completo e feche os gates comerciais antes de cobrar alunos.
+EVIDÊNCIAS:
+- GitHub Actions smoke test 50443135259: SUCCESS (19/12/2026).
+- GitHub Pages build/deployment 50443133987: SUCCESS (19/12/2026).
+- Supabase LMS piagfpnjiwpngbikkkfp: ACTIVE_HEALTHY.
+- Cursos publicados no banco: Programação Assistida por IA, Desenvolvimento Web com IA, IA Aplicada aos Negócios e IA Estendida.
+- SWIRI Academy permanece DRAFT e fora da liberação comercial do LMS compartilhado.
+- Schema privado lvc_private: 32 módulos e 96 questões.
+- Avaliações e progresso server-side; funções de solicitação/emissão/verificação/revogação de certificados presentes.
+- requireEnrollment=true e autorização administrativa verificada no servidor.
+- Webhook ativo identificado para IA Estendida; não foi comprovada integração de webhook para os novos produtos do LMS.
+
+BLOQUEADORES PARA LIBERAÇÃO IRRESTRITA:
+1. E2E real de cadastro, confirmação de e-mail, recuperação, Google OAuth, sessão e logout.
+2. E2E com aluno e administrador em desktop/Android, incluindo persistência cross-device.
+3. Compra/webhook Kiwify dos novos cursos, idempotência, reembolso e chargeback; até lá, conciliação manual.
+4. Emissão, validação pública e revogação de certificado com conta real.
+5. Regressão específica da IA Estendida.
+6. Revisão pedagógica independente, piloto e acessibilidade assistiva.
+7. Proteção contra senhas comprometidas e revisão dos avisos Supabase documentados.
+8. Revisão legal/comercial e confirmação do domínio personalizado/HTTPS.
+
+SEGURANÇA — INTERPRETAÇÃO DOS AVISOS:
+- O linter reporta funções SECURITY DEFINER executáveis por authenticated; as rotinas administrativas LVC inspecionadas contêm verificações de administrador. Não revogar em bloco sem análise, pois isso pode interromper a operação legítima.
+- lvc_verify_certificate é executável por anon intencionalmente para validação pública por código; manter retorno mínimo.
+- A proteção contra senhas comprometidas está desabilitada e precisa ser habilitada/testada.
+- Há avisos adicionais de performance RLS e search_path em funções de outros domínios do projeto; ver relatório de homologação.
+
+GOVERNANÇA:
+- Não mesclar o PR #2 antigo de certificados sem revisão: suas premissas foram superadas pela implantação do LMS no PR #7 e pela evolução posterior.
+- Não contar matrículas de teste da SWIRI Academy como adoção; foram suspensas intencionalmente e não são falha.
+- Não declarar SWIRI Academy como LMS independente homologado; permanece DRAFT.
+- NAVI permanece em repositório próprio.
+
+Relatório: docs/HOMOLOGACAO_FINAL_STATUS_2026-12-19.md
+Checklist operacional: CHECKLIST_VALIDACAO_COMERCIAL.md
