@@ -368,3 +368,10 @@ As capturas móveis apresentadas em 19/12/2026 mostram:
 **Aprovado para apresentação institucional e demonstração controlada**, conforme evidência visual e funcional relatada.
 
 **Não aprovado ainda para declaração de operação comercial irrestrita.** O caminho de implantação está definido acima; os bloqueadores restantes são objetivos e verificáveis. Nenhuma matrícula, cobrança, permissão, configuração de produção ou dado foi alterado por esta atualização documental.
+
+
+### 13.7 Definição inicial do fornecedor
+
+O responsável confirmou em 19/12/2026 que a oferta institucional será estruturada **inicialmente em nome de pessoa física**. Os documentos legais e comerciais devem, portanto, identificar o fornecedor como pessoa física, sem atribuir a contratação à pessoa jurídica Lima Virtual.
+
+A identificação civil/fiscal, endereço para notificações, canal formal de atendimento e demais dados cadastrais necessários ainda precisam ser fornecidos e confirmados pelo responsável. Nenhum CPF, endereço ou dado não confirmado deve ser presumido ou publicado. Caso a operação migre futuramente para pessoa jurídica, os documentos, checkout, faturamento, privacidade e responsabilidades deverão ser revisados antes da mudança.
