@@ -23,7 +23,7 @@
 6. Mapa mental com objetivo, tópicos e riscos por módulo.
 7. Critérios de verificação e erros comuns explicitados.
 8. Reescrita das 30 questões para cenários de aplicação, com quatro alternativas, chave e justificativa. As posições das respostas corretas variam.
-9. Atualização da versão de conteúdo para 3.0.
+9. Atualização da versão de conteúdo para 3.0.\n10. Balanceamento da avaliação final: quando há dez ou mais módulos publicados, a prova seleciona uma questão aleatória por módulo, evitando que a amostra aleatória deixe unidades inteiras sem representação.
 
 ## Critérios pedagógicos de QA
 
@@ -59,7 +59,7 @@ A migração `20261219_desenv_web_ia_pedagogia_v3` foi aplicada com sucesso ao p
 - 30/30 questões, 30 enunciados únicos, quatro alternativas por questão e quatro posições diferentes para a resposta correta.
 - As 30 justificativas superam 40 caracteres, atendendo ao critério estrutural usado pelo QA do banco.
 - A versão do curso foi atualizada para `3.0`; o estado `published` e a carga de 100h foram preservados.
-- A conta institucional consta em `public.lvc_admins` e a verificação de associação retornou `true`.
+- A conta institucional consta em `public.lvc_admins` e a verificação de associação retornou `true`.\n- A função `lvc_get_final_assessment` foi atualizada para amostrar uma questão por módulo quando existem dez ou mais módulos; para cursos menores, mantém seleção aleatória de dez questões.
 - Nenhuma matrícula, tentativa, progresso ou certificado foi atualizado pela migração. Os IDs das questões foram preservados.
 
 A página pública também foi alinhada à regra efetivamente implementada: três questões por módulo (mínimo de 67%), avaliação final de dez questões (mínimo de 70%) e projeto integrador como portfólio formativo, sem afirmar que o projeto é uma nota automática ou um bloqueio já implementado no fluxo de certificado.
@@ -68,7 +68,7 @@ A página pública também foi alinhada à regra efetivamente implementada: trê
 
 A atualização preserva IDs das questões, portanto mantém a referência de tentativas anteriores. Não altera matrículas, progresso, solicitações ou certificados. O acesso administrativo é validado pelo RPC `lvc_is_admin` e pela tabela `lvc_admins`, não por comparação de e-mail no navegador.
 
-A migração não equivale a teste de navegação real, avaliação por especialista independente, piloto com estudante ou aferição empírica de 100 horas. Esses itens permanecem como validação operacional/pedagógica de campo. O curso não deve receber selo de “homologação integral” antes dessas etapas.
+A amostragem balanceada foi verificada pela definição da função e por consulta de simulação sobre os dez módulos. A migração não equivale a teste de navegação real, avaliação por especialista independente, piloto com estudante ou aferição empírica de 100 horas. Esses itens permanecem como validação operacional/pedagógica de campo. O curso não deve receber selo de “homologação integral” antes dessas etapas.
 
 ## Recomendações de homologação
 
