@@ -375,3 +375,26 @@ As capturas móveis apresentadas em 19/12/2026 mostram:
 O responsável confirmou em 19/12/2026 que a oferta institucional será estruturada **inicialmente em nome de pessoa física**. Os documentos legais e comerciais devem, portanto, identificar o fornecedor como pessoa física, sem atribuir a contratação à pessoa jurídica Lima Virtual.
 
 A identificação civil/fiscal, endereço para notificações, canal formal de atendimento e demais dados cadastrais necessários ainda precisam ser fornecidos e confirmados pelo responsável. Nenhum CPF, endereço ou dado não confirmado deve ser presumido ou publicado. Caso a operação migre futuramente para pessoa jurídica, os documentos, checkout, faturamento, privacidade e responsabilidades deverão ser revisados antes da mudança.
+
+
+### 13.8 Dados comerciais informados e forma de contratação
+
+O responsável informou:
+- **Fornecedor inicial:** pessoa física, Nailson Rodrigues de Lima.
+- **Contato institucional/comercial:** onsite.limavirtual@gmail.com.
+- **CPF:** foi informado de forma parcialmente mascarada (`***.591.911.**`). Esse dado não é suficiente para identificação fiscal ou validação cadastral e não deve ser publicado em repositório, site ou documento público. O número completo deverá ser inserido apenas no ambiente privado e seguro do provedor de checkout/contrato, quando necessário.
+
+**Forma de contratação:** contrato eletrônico com aceite expresso do contratante. A implantação deverá registrar, no mínimo:
+1. versão identificável dos Termos/Contrato aceitos;
+2. identificação do fornecedor e do contratante nos campos apropriados;
+3. oferta, produto/curso, preço, forma de pagamento e prazo de acesso;
+4. escopo, limitações, requisitos técnicos e responsabilidades;
+5. suporte, canais e prazos aplicáveis;
+6. cancelamento, reembolso e tratamento de inadimplência, conforme legislação aplicável;
+7. política de privacidade e tratamento de dados vinculados ao contrato;
+8. manifestação inequívoca de aceite, com data/hora, identificador da transação/contrato e registro íntegro da versão aceita;
+9. disponibilização de cópia do contrato ao contratante.
+
+O aceite deve ser voluntário, informado, destacado e não pré-selecionado. A solução deverá permitir ao contratante consultar e guardar uma cópia. O registro técnico deve evitar armazenar CPF completo em logs ou analytics; limitar o acesso aos dados cadastrais e proteger sua transmissão e armazenamento.
+
+**Pendências antes da publicação:** confirmar os dados cadastrais completos em canal seguro; revisar juridicamente o contrato e as condições específicas de cada oferta; configurar o fluxo de aceite e retenção de evidências; validar a consistência entre contrato, checkout, cobrança, política de privacidade e suporte. Esta anotação não constitui parecer jurídico nem comprova que o mecanismo de aceite já esteja implementado.
