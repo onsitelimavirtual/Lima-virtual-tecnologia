@@ -151,3 +151,27 @@ Nenhum GRANT, REVOKE, política RLS, configuração de Auth ou função de produ
 - `noc_valuation_live_metrics()`: apesar de constar como executável por anon no ACL, a própria função exige identidade específica, e-mail correspondente e provedor Google; portanto a chamada anônima deve falhar pela validação interna. A função expõe métricas comerciais sensíveis apenas após essa checagem; revisar a necessidade de manter privilégio anon, mas não há evidência de acesso anônimo efetivo.
 
 **Conclusão revisada:** os 5 avisos do linter não devem ser tratados como 5 vazamentos confirmados. Dois são agregações com limiar mínimo, dois são verificadores públicos por código e um possui bloqueio interno explícito. Permanecem testes necessários de privacidade, rate limiting, tentativa de enumeração e comportamento real via API. Não foi executada chamada RPC anônima nem alterada ACL.
+
+
+## Correção proposta em migração versionada — Network leads
+
+Arquivo: `supabase/migrations/20261220_network_restrict_lead_updates.sql`.
+
+A policy `lv_network_leads_update` permitia ao proprietário atualizar qualquer coluna da própria oportunidade, desde que preservasse `user_id). Isso deixa possível tentar alterar `partner_id`, `product_id` ou `stage` por chamada direta à API, mesmo sem botão correspondente na interface.
+
+A migração preparada remove a policy de UPDATE para clientes autenticados. Mantém INSERT (parceiro próprio aprovado) e SELECT (proprietário/admin). A interface atual não oferece edição de oportunidades, então não há ação de edição a preservar no fluxo examinado.
+
+**Importante:** a migração está apenas na branch. Não foi executada no Supabase. Antes de aplicar, é obrigatório confirmar que nenhum consumidor externo legítimo depende de UPDATE e executar os testes de regressão listados no próprio SQL. Após a remoção, até administradores autenticados deixam de atualizar leads diretamente; futura edição administrativa deve usar RPC dedicada, com verificação `lvc_is_admin()` e auditoria.
+
+## Revisão de funções SECURITY DEFINER autenticadas
+
+A inspeção das definições confirma que as funções administrativas principais de matrícula e certificados verificam `auth.uid()` e a associação do usuário a `lvc_admins`. As funções da IA Estendida de emissão/rejeição verificam `is_course_admin()`. A administração Pacific usa `pacific_is_admin()`. As funções PLV de licença verificam o usuário autenticado e sua própria licença antes de modificar seleções.
+
+Pontos que exigem validação complementar:
+- `admin_certificate_queue()` usa `is_course_admin()` sem referência textual direta a `auth.uid()`; a função auxiliar verifica o usuário autenticado e a tabela de administradores do curso.
+- `lvc_request_enrollment()` e `request_course_certificate()` são operações de usuário próprio, não administrativas; suas validações são de matrícula/licença e escopo do usuário.
+- `noc_valuation_sync_financials()` exige UID, e-mail e provedor Google específicos antes de sincronizar métricas financeiras. A restrição é forte, mas a identidade fixa e o privilégio de execução devem ser revistos como controle operacional.
+- `pacific_admin_list_users()` e `pacific_admin_set_access()` delegam a autorização à função `pacific_is_admin()`; manter teste negativo com conta autenticada comum.
+- `get_student_state()` retorna apenas o estado do próprio `auth.uid()` e exige acesso ativo; `iae_get_flashcards()` verifica licença ativa.
+
+A triagem textual não substitui testes reais com JWTs de usuários comuns, administradores, alunos licenciados e usuários sem licença. Nenhuma função ou ACL foi alterada no banco.
