@@ -91,7 +91,13 @@
   function renderUser(user) {
     currentUser = user || null;
     if (!currentUser) setAdminNavigation(false);
-    $('lvcUserStatus').textContent = currentUser ? 'Conectado: ' + (currentUser.email || 'conta autenticada') : 'Você ainda não entrou.';
+    const accountLabel = currentUser
+      ? 'Conectado: ' + (currentUser.email || 'conta autenticada')
+      : 'Entrar / Minha conta';
+    btn.textContent = accountLabel;
+    btn.title = accountLabel;
+    btn.setAttribute('aria-label', accountLabel + ' — abrir conta');
+    $('lvcUserStatus').textContent = currentUser ? accountLabel : 'Você ainda não entrou.';
     $('lvcSignOut').hidden = !currentUser;
     $('lvcSignIn').hidden = !!currentUser;
     $('lvcSignUp').hidden = !!currentUser;
@@ -125,7 +131,7 @@
         $('lvcAdminLink').hidden = admin !== true;
         setAdminNavigation(admin === true);
         if (admin === true) {
-          $('lvcUserStatus').textContent = 'Administrador Lima Virtual · acesso integral aos conteúdos habilitado.';
+          $('lvcUserStatus').textContent = 'Conectado: ' + (user.email || 'conta autenticada') + ' · Administrador Lima Virtual.';
           $('lvcUserCourses').textContent = 'Perfil administrativo verificado pelo servidor. Acesso aos materiais de todos os cursos, sem necessidade de matrícula individual.';
         }
       } catch (_) { $('lvcAdminLink').hidden = true; setAdminNavigation(false); }
