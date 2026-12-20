@@ -27,12 +27,12 @@ jobs:
     timeout-minutes: 12
     steps:
       - name: Checkout
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: portfoliolimavirtual
           persist-credentials: false
       - name: Configure Node
-        uses: actions/setup-node@v4.4.0
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
       - name: Install Playwright
@@ -49,7 +49,7 @@ jobs:
           cat dist/qa-report.json
       - name: Upload QA evidence
         if: always() && hashFiles('dist/qa-report.json') != ''
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: Lima-Virtual-Cursos-QA-Report
           path: dist/qa-report.json
@@ -64,7 +64,7 @@ jobs:
                '*/.DS_Store' '*/node_modules/*'
       - name: Upload complete source ZIP
         if: success()
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: Lima-Virtual-Cursos-Completo
           path: dist/Lima_Virtual_Cursos_Completo.zip
