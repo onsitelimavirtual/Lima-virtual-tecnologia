@@ -109,7 +109,7 @@ try {
         if (!script.src && script.textContent.trim()) {
           sources.push({ label: 'inline #' + index, source: script.textContent });
         }
-        if (script.src && new URL(script.src).origin === location.origin && /lvc-.*\\.js(?:\\?|$)/i.test(script.src)) {
+        if (script.src && new URL(script.src).origin === location.origin && /lvc-.*\.js(?:\?|$)/i.test(script.src)) {
           try {
             const response = await fetch(script.src);
             if (!response.ok) throw new Error('HTTP ' + response.status);
