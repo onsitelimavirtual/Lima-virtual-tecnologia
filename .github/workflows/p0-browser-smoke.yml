@@ -1,0 +1,32 @@
+name: P0 browser smoke on audit branch
+on:
+  push:
+    branches:
+      - audit/p0-reconciled-v2-2026-12-20
+    paths:
+      - 'scripts/lvc-portal-smoke.mjs'
+      - '.github/workflows/p0-browser-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout audit branch
+        uses: actions/checkout@v4.4.0
+        with:
+          persist-credentials: false
+      - name: Configure Node
+        uses: actions/setup-node@v4.4.0
+        with:
+          node-version: 24
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright@1.66.1
+          npx playwright install --with-deps chromium
+      - name: Smoke test deployed portal (read-only)
+        env:
+          LVC_PORTAL_URL: https://tecnologia.limavirtual.com.br/
+        run: node scripts/lvc-portal-smoke.mjs
