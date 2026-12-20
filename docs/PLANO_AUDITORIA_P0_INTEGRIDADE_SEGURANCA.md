@@ -116,3 +116,28 @@ O ciclo só pode ser considerado aprovado quando houver:
 - [ ] Homologação de login Google e logout em produção.
 
 **Limite da validação:** os testes acima são estáticos/sintáticos. Ainda não representam teste E2E no navegador nem homologação de produção. As mutações administrativas de parceiros e comissões permanecem protegidas pelas políticas existentes; sua migração para RPCs dedicadas depende de validar os contratos SQL e os fluxos completos antes de alterar.
+
+
+## Revisão adicional de Supabase — findings atuais
+
+Consulta realizada diretamente no projeto compartilhado `piagfpnjiwpngbikkkfp`, em modo somente leitura, em 2026-12-20.
+
+### Advisors de segurança
+- 5 funções `SECURITY DEFINER` executáveis por `anon`; entre elas, `lvc_verify_certificate(text)` e `verify_course_certificate(text)`. A verificação pública de certificados pode ser intencional, mas o retorno e a enumeração por código precisam de teste específico. Não revogar sem analisar o contrato público.
+- 45 funções `SECURITY DEFINER` executáveis por `authenticated`; isso não prova falha de autorização. Cada função precisa ser conferida quanto à validação de identidade, papel administrativo, escopo de dados e efeitos colaterais.
+- Proteção contra senhas vazadas está desabilitada no Auth. É uma melhoria recomendada, mas a configuração não foi alterada.
+- Duas funções aparecem com `search_path` mutável: `plv_enforce_individual_license_default` e `set_updated_at`. Revisar definições e dependências antes de corrigir.
+
+### Network — políticas RLS lidas diretamente
+- Candidatura de parceiro: INSERT exige `user_id = auth.uid()` e status `pending`.
+- Alteração do status do parceiro: UPDATE exige registro do usuário em `lvc_admins`.
+- Comissões: operações administrativas exigem `lvc_admins`; leitura permite o próprio parceiro ou administrador.
+- Leads: INSERT exige usuário autenticado, parceiro próprio aprovado; leitura é restrita ao proprietário ou administrador.
+- Atenção: a política UPDATE de leads permite ao proprietário atualizar a linha se `user_id` continuar sendo o próprio usuário. Como a política não restringe colunas, revisar se o parceiro deve poder alterar `partner_id`, `stage` ou outros campos. A interface atual não expõe edição de leads. Nenhuma política foi modificada.
+
+### Performance/RLS
+- O linter aponta 19 políticas com chamadas de autenticação reavaliadas por linha e 3 casos de políticas permissivas múltiplas.
+- Para a Network, os casos múltiplos listados são SELECT em `lv_network_commissions` e `lv_network_products`. Não são, por si, bypass de segurança; são oportunidades de simplificação após teste de equivalência.
+
+### Decisão
+Nenhum GRANT, REVOKE, política RLS, configuração de Auth ou função de produção foi alterado. Próxima correção de banco deverá ser feita como migração versionada em ambiente isolado, com testes de usuário comum, parceiro aprovado, administrador e usuário anônimo, antes de qualquer merge.
