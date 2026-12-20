@@ -67,7 +67,7 @@ A verificação atual foi documental e de repositório. Não foram executados ne
 | LMS e autenticação | Estrutura e mecanismos documentados | E2E por curso ainda necessário |
 | Programação Assistida por IA (100h) | Estrutura publicada/documentada | Homologar fluxo completo no build candidato e acesso autenticado |
 | Inteligência Artificial Estendida (80h) | Ambiente e checkout identificados | Compra, webhook, matrícula, expiração, reembolso e revogação ainda precisam E2E |
-| Desenvolvimento Web com IA (100h) | Currículo e recursos didáticos atualizados; QA estrutural documentado | PR #13 permanece aberto; revisão de navegador, piloto e aferição prática de carga horária não concluídos |
+| Desenvolvimento Web com IA (100h) | Conteúdo pedagógico v3.0, 10 módulos/100h, 50 flashcards, mapas mentais, 30 questões revisadas e avaliação final balanceada incorporados pelo PR #13 | Entrega pedagógica e QA estrutural aprovados; piloto, teste autenticado em navegador, revisão independente e aferição empírica das 100h continuam como validação de campo |
 | IA Aplicada aos Negócios (40h) | Currículo e carga horária confirmados pelo responsável; apoio didático incorporado | Validar experiência real em navegador e piloto |
 | SWIRI Academy (20h) | Currículo/identidade independentes; ambiente em implantação | Não liberar matrícula ou venda até conclusão do ambiente próprio e E2E |
 | SecPulse Studio | QA estático/documental favorável | Não anunciar prontidão SaaS multiusuário irrestrita sem validar autorização server-side, isolamento, persistência e restore |
@@ -90,7 +90,7 @@ Esses itens não impedem a entrega institucional e a operação assistida no esc
 
 - **PR #17:** incorporado à branch de publicação; recursos didáticos Academia Lima Virtual 2.0.
 - **PR #15:** documentação anterior de prontidão; permanece como histórico de revisão e deve ser substituída por este termo consolidado caso seja encerrada como supersedida.
-- **PR #13:** auditoria pedagógica v3.0 de Desenvolvimento Web com IA; permanece fora da branch de publicação e não é considerado entregue até revisão, integração e validação correspondentes.
+- **PR #13:** incorporado à branch de publicação em 20/12/2026, commit `f03e91865d1f1ca8ed2edafdece9cf8ba6ced2be`; página pública, migrações versionadas, auditoria pedagógica, laudo técnico e parecer indicativo do ativo educacional foram integrados. A aplicação das migrações no Supabase já constava como executada no registro do PR; o merge não foi tratado como execução de migração.
 
 Nenhuma mudança de DNS, Supabase, RLS, autenticação global, pagamento, matrícula ou produção operacional é autorizada por este termo.
 
@@ -113,3 +113,25 @@ Considera-se formalizada a entrega institucional do portal Lima Virtual Tecnolog
 
 **Responsável pelo aceite do produto:** titular/responsável do projeto, conforme validações relatadas.  
 **Natureza deste registro:** termo técnico-documental de entrega e prontidão; não substitui contrato, parecer jurídico, pentest, certificação ou SLA.
+
+
+## 9. Aditivo de conclusão — PR #13 (20/12/2026)
+
+O responsável informou que o PR #13 estava concluído e solicitou sua aplicação. A revisão confirmou que o PR estava aberto, direcionado à branch `portfoliolimavirtual`, com estado de merge limpo e seis arquivos alterados. O PR foi incorporado com sucesso em 20/12/2026.
+
+**PR:** https://github.com/onsitelimavirtual/Lima-virtual-tecnologia/pull/13  
+**Commit de merge:** `f03e91865d1f1ca8ed2edafdece9cf8ba6ced2be`
+
+### Entregas incorporadas
+- Página pública da formação Desenvolvimento Web com IA (100h) atualizada para refletir os critérios avaliativos efetivamente implementados.
+- Conteúdo pedagógico v3.0 documentado: 10 módulos, 100h estimadas, 50 flashcards, mapas mentais, laboratórios e planos de estudo.
+- Banco de 30 questões revisadas, com quatro alternativas, justificativas e seleção final balanceada por módulo.
+- Migrações SQL versionadas e laudo técnico/auditoria pedagógica incluídos no repositório.
+- Parecer indicativo de valor do ativo educacional incluído, explicitamente sem caráter de avaliação independente ou garantia de preço.
+
+### Evidência e limite
+O PR registrava que as migrações de conteúdo e avaliação já haviam sido aplicadas ao projeto Supabase `piagfpnjiwpngbikkkfp`, com consultas estruturais posteriores aprovadas. O merge incorporou os arquivos à branch de publicação; não executou novamente as migrações nem modificou dados do Supabase.
+
+A aprovação desta etapa é **pedagógica e estrutural**. Permanecem como validação de campo: navegação autenticada com cursista, execução real de tentativas e persistência, revisão independente por especialista, piloto e aferição empírica da carga horária. A aprovação do PR não deve ser interpretada como comprovação desses testes.
+
+**Situação do PR #13: MERGED — entrega pedagógica v3.0 incorporada à branch de publicação.**
