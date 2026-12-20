@@ -1,4 +1,5 @@
 import { chromium } from 'playwright';
+import { Script } from 'node:vm';
 // Smoke QA: portal, learning routes, licensed resources and admin release-gate entry point.
 
 const base = (process.env.LVC_PORTAL_URL || 'https://tecnologia.limavirtual.com.br/').replace(/\/$/, '') + '/';
@@ -100,22 +101,29 @@ try {
     const response = await page.goto(base + route, { waitUntil: 'domcontentloaded' });
     if (!response?.ok()) failures.push(route + ' retornou HTTP ' + response?.status());
     await page.waitForTimeout(900);
-    const scriptSyntax = await page.evaluate(async () => {
-      const errors = [];
+    // Fetch source in the browser, but parse it in Node's VM. Function/eval
+    // inside the page is blocked by production CSP and creates false QA failures.
+    const scriptInspection = await page.evaluate(async () => {
+      const sources = [], errors = [];
       for (const [index, script] of [...document.scripts].entries()) {
         if (!script.src && script.textContent.trim()) {
-          try { new Function(script.textContent); } catch (e) { errors.push('inline #' + index + ': ' + e.message); }
+          sources.push({ label: 'inline #' + index, source: script.textContent });
         }
-        if (script.src && new URL(script.src).origin === location.origin && /lvc-.*\.js(?:\?|$)/i.test(script.src)) {
+        if (script.src && new URL(script.src).origin === location.origin && /lvc-.*\\.js(?:\\?|$)/i.test(script.src)) {
           try {
             const response = await fetch(script.src);
             if (!response.ok) throw new Error('HTTP ' + response.status);
-            new Function(await response.text());
+            sources.push({ label: script.src, source: await response.text() });
           } catch (e) { errors.push(script.src + ': ' + e.message); }
         }
       }
-      return errors;
+      return { sources, errors };
     });
+    const scriptSyntax = scriptInspection.errors;
+    for (const item of scriptInspection.sources) {
+      try { new Script(item.source, { filename: item.label }); }
+      catch (e) { scriptSyntax.push(item.label + ': ' + e.message); }
+    }
     if (scriptSyntax.length) failures.push('Erro de sintaxe JavaScript em ' + route + ': ' + scriptSyntax.join('; '));
     const data = await page.evaluate(() => ({
       title: document.title,
