@@ -175,3 +175,40 @@ Pontos que exigem validação complementar:
 - `get_student_state()` retorna apenas o estado do próprio `auth.uid()` e exige acesso ativo; `iae_get_flashcards()` verifica licença ativa.
 
 A triagem textual não substitui testes reais com JWTs de usuários comuns, administradores, alunos licenciados e usuários sem licença. Nenhuma função ou ACL foi alterada no banco.
+
+
+## Integridade acadêmica — resultado da etapa seguinte
+
+### Cursos e motores identificados
+
+Consulta ao catálogo ativo do Supabase:
+- Desenvolvimento Web com IA: publicado, 10 módulos publicados, 100h.
+- IA Aplicada aos Negócios: publicado, 8 módulos publicados, 40h.
+- Programação Assistida por IA: publicado, 10 módulos publicados, 100h.
+- Inteligência Artificial Estendida: publicado, 8 módulos no catálogo, mas utiliza fluxo legado separado; não possui módulos no catálogo privado novo.
+- SWIRI Academy: rascunho, 4 módulos esperados e nenhum publicado. Não deve entrar em homologação de aluno até publicação e revisão.
+
+### Achados concretos
+
+1. **Motor novo:** `lvc_save_progress` calcula no servidor o percentual dos quatro slugs novos, usando conclusão de módulos e aprovação da avaliação final. A emissão padrão também verifica matrícula e evidências de conclusão. A Programação Assistida usa esse motor e solicita certificado após sincronizar o estado.
+2. **IA Estendida (legado):** `save_student_state` persiste um JSON enviado pelo navegador. O front-end calcula `done`, notas e atividade localmente; a RPC exige autenticação e licença, mas registra expressamente que o progresso informado pelo cliente não comprova carga horária. `request_course_certificate` confere oito flags `done` desse JSON. Isso é evidência insuficiente para provar aprendizagem/carga horária por si só, embora exista análise administrativa antes da emissão.
+3. **Compatibilidade:** o fluxo IAE possui dados e certificados próprios, importação/exportação demonstrativa e estado legado. Substituir imediatamente esse fluxo por regras do motor novo poderia invalidar registros históricos ou interromper o curso. Não foi feita essa alteração.
+4. **Catálogo:** SWIRI Academy está em rascunho; não deve ser tratado como curso comercial ou apto a certificação até completar publicação, conteúdo e avaliação.
+5. **Dados agregados consultados:** a tabela `lvc_progress` retornou apenas 2 registros de Programação Assistida por IA, ambos abaixo de 100%. Nenhum registro legado com 100% apareceu nessa tabela. Isso não representa o estado legado da IAE, que é armazenado em `iae_student_state`.
+
+### Decisão técnica
+
+Não alterar globalmente `lvc_save_progress` nem o fluxo de certificados nesta etapa. A correção responsável exige:
+- preservar a continuidade dos dados legados;
+- introduzir eventos/evidências de aprendizagem verificados no servidor para IAE;
+- manter uma transição compatível com o histórico, sem converter automaticamente antigas flags `done` em prova de horas;
+- exigir revisão humana das evidências antes de emissão, mantendo o fluxo atual enquanto a transição não estiver homologada.
+
+Foi adicionado o diagnóstico somente leitura `supabase/audit/20261220_progress_certificate_integrity_read_only.sql`. Ele contém consultas agregadas e não altera dados. Nenhuma migração foi aplicada ao banco.
+
+### Próxima validação necessária
+
+- Testar o fluxo IAE com conta licenciada, conta sem licença e administrador.
+- Verificar salvamento/carregamento, avaliações, atividades, recuperação de sessão e pedido de certificado.
+- Testar que manipulação direta do JSON não resulta em emissão automática; a emissão deve permanecer condicionada à revisão humana e evidência.
+- Executar Playwright nos fluxos do portal e dos cursos, se o ambiente de execução estiver disponível.
