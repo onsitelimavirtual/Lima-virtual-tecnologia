@@ -1,0 +1,96 @@
+# Plano de auditoria P0 — Lima Virtual Tecnologia
+
+**Branch:** `audit/p0-integridade-seguranca-2026-12-20`  
+**Base:** `portfoliolimavirtual`  
+**Natureza:** auditoria e correções isoladas; nenhuma alteração aplicada à produção.
+
+## Objetivo
+
+Tratar os riscos confirmados na revisão do Muse sem interromper cursos, matrículas, certificados ou aplicações que compartilham o projeto Supabase.
+
+## Evidências verificadas em 20/12/2026
+
+1. O projeto Supabase consultado contém tabelas, políticas RLS e RPCs `lvc_*` e `lv_network_*`. A ausência desses objetos no ZIP não prova ausência no banco.
+2. As políticas de `lv_network_partners` limitam a aprovação/atualização administrativa a usuários presentes em `lvc_admins`. As políticas de leitura e atualização de leads restringem registros ao proprietário ou administrador.
+3. As tabelas `lv_network_*` apresentam grants amplos para `anon` e `authenticated`; o efeito efetivo depende de RLS, privilégios de coluna, funções e configuração. É necessária revisão de menor privilégio e teste negativo com sessão anônima e usuário comum. Não revogar grants globalmente sem mapear consumidores.
+4. `lvc_save_progress` valida matrícula no servidor. Para `desenvolvimento-web-com-ia`, `ia-aplicada-aos-negocios`, `swiri-academy` e `programacao-assistida-ia`, calcula conclusão com base em avaliações e módulos registrados. Para outros cursos, aceita `p_completion_percent` recebido do cliente.
+5. `save_student_state` do IAE exige autenticação e acesso ativo, mas registra estado fornecido pelo cliente e declara expressamente que isso não comprova carga horária.
+6. As funções de avaliação final e de módulo validam matrícula e corrigem respostas no servidor. A avaliação final exige dez respostas e módulos concluídos.
+7. A versão do SDK Supabase é referenciada como `@supabase/supabase-js@2` em páginas verificadas; não há pin de versão exata no padrão observado.
+8. A configuração efetiva de CSP, HSTS, X-Content-Type-Options e demais headers não pode ser concluída por inspeção do repositório. Exige resposta HTTP do domínio e validação de compatibilidade.
+
+## Plano P0 — ordem de execução
+
+### P0.1 — Baseline e proteção contra regressão
+- Exportar inventário de tabelas, colunas, RLS, policies, grants, funções, triggers e migrations.
+- Mapear todos os consumidores do projeto Supabase compartilhado.
+- Criar fixtures de teste com usuário anônimo, aluno A, aluno B e administrador.
+- Executar testes de isolamento em homologação, sem alterar registros reais.
+
+**Aceite:** aluno A não lê nem altera dados de B; usuário anônimo não executa operações privadas; apenas administrador pode aprovar parceiro, alterar comissão ou consultar auditoria administrativa.
+
+### P0.2 — Progresso e certificação
+- Inventariar todos os slugs e fluxos de progresso existentes, inclusive IAE.
+- Definir regra de conclusão por curso com fonte server-side verificável.
+- Implementar RPC versionada para cursos legados somente após validar módulos, tentativas, estados históricos e critérios de conclusão.
+- Reconciliar certificados emitidos e solicitações pendentes antes de qualquer migração.
+- Preservar progresso histórico e permitir recuperação em caso de divergência.
+
+**Aceite:** alterar o percentual no navegador não altera o percentual persistido; certificado só pode ser solicitado após critérios server-side; dados históricos permanecem íntegros.
+
+### P0.3 — Network
+- Testar aprovação de parceiro, atualização de lead, alteração de comissão e consulta de auditoria com os quatro perfis de teste.
+- Migrar operações administrativas para RPCs específicas, com autorização no servidor, validação de transição de estado e gravação atômica de auditoria.
+- Aplicar privilégios mínimos somente após inventário de chamadas diretas e homologação.
+
+**Aceite:** nenhuma ação administrativa é autorizada apenas por ocultação de botão ou estado de interface; tentativas não autorizadas falham no servidor.
+
+### P0.4 — Autenticação e dependências
+- Inventariar todos os pontos que carregam Supabase JS.
+- Selecionar versão exata após teste de compatibilidade e fixá-la de modo consistente.
+- Validar PKCE, retorno OAuth, refresh, logout, múltiplas abas e sessão expirada.
+- Não migrar para SSR neste ciclo sem requisito comprovado.
+
+**Aceite:** login, renovação, logout e retorno OAuth aprovados em desktop e Android, sem regressão nos cursos.
+
+### P0.5 — Headers e conteúdo
+- Capturar headers HTTP reais de cada rota pública e autenticada.
+- Aplicar CSP inicialmente em modo Report-Only; mapear scripts inline e origens externas.
+- Sanitizar conteúdo dinâmico com allowlist de tags/atributos e protocolos seguros.
+- Otimizar imagens e recursos pesados sem alterar conteúdo pedagógico.
+
+**Aceite:** CSP sem violações inesperadas, nenhum script/event handler injetável via conteúdo editável e redução mensurável de peso sem regressão visual.
+
+## Não fazer neste ciclo
+
+- Não alterar diretamente o banco de produção.
+- Não revogar grants em massa.
+- Não apagar ou recriar tabelas.
+- Não reescrever a autenticação inteira.
+- Não alterar ou invalidar certificados existentes.
+- Não publicar alterações sem testes de regressão e aprovação do PR.
+
+## Estado inicial
+
+- Branch de auditoria criada a partir da produção.
+- Consultas ao banco realizadas em modo somente leitura.
+- Nenhuma migration executada.
+- Nenhuma alteração de produção realizada.
+- Correções de aplicação aguardam baseline e testes isolados; não serão simuladas como concluídas.
+
+## Referências de implementação
+
+- `lvc-platform.js`: cliente Supabase, matrícula, acesso, progresso e certificado.
+- `lvc-course-runtime.js`: avaliação e fluxo de aprendizagem.
+- `network/index.html`: interface de parceiros, leads, comissões e administração.
+- `lvc-certificate.html`: renderização do certificado após verificação server-side.
+- `supabase/migrations/`: migrations versionadas do repositório.
+
+## Critério de encerramento
+
+O ciclo só pode ser considerado aprovado quando houver:
+1. migrations versionadas e aplicadas primeiro em homologação;
+2. testes automatizados positivos e negativos;
+3. comparação do estado antes/depois;
+4. evidência de regressão dos fluxos essenciais;
+5. revisão do diff e PR para aprovação explícita.
