@@ -28,7 +28,7 @@ $('apply').onclick=async()=>{if(!user)return;const row={user_id:user.id,legal_na
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>{x.classList.remove('active');x.classList.add('secondary')});b.classList.add('active');b.classList.remove('secondary');renderPartnerTab(b.dataset.tab)});
 async function boot(){const {data:{user:u}}=await db.auth.getUser();user=u;if(!u)return;$('auth').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');
 let p=await db.from('lv_network_partners').select('*').eq('user_id',u.id).maybeSingle();partner=p.data;
-const a=await db.from('lvc_admins').select('user_id').eq('user_id',u.id).maybeSingle();admin=!!a.data;
+const a=await db.rpc('lvc_is_admin');admin=!a.error&&a.data===true;
 if(partner){$('application').classList.add('hidden');$('partnerDash').classList.toggle('hidden',partner.status!=='approved');if(partner.status==='pending')msg('globalmsg','Sua candidatura está em análise. O catálogo, oportunidades e comissões serão liberados após aprovação.');else if(partner.status==='approved')msg('globalmsg','Parceiro aprovado. Utilize o painel conforme suas permissões.');else msg('globalmsg','Acesso comercial indisponível. Situação da candidatura: '+partner.status,true)}
 if(admin){$('admin').classList.remove('hidden');await renderAdmin()}
 if(partner?.status==='approved')renderPartnerTab('leads');
@@ -61,5 +61,5 @@ const abox=$('auditTable');if(ar.error)abox.textContent='Auditoria indisponível
 }
 function table(head,rows){return '<div class="tablewrap"><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((x,i)=>'<td data-label="'+esc(head[i]||'')+'">'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-db.auth.onAuthStateChange((_e,s)=>{if(s?.user)boot()});boot();
+db.auth.onAuthStateChange((_e,s)=>{if(s?.user){boot();return;}user=null;partner=null;admin=false;$('auth').classList.remove('hidden');$('app').classList.add('hidden');$('logout').classList.add('hidden');$('admin').classList.add('hidden');$('partnerDash').classList.add('hidden');$('application').classList.remove('hidden');});boot();
 </script></body></html>
