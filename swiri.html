@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a2d">
+<meta name="description" content="SWIRI 3.11 — plataforma de gestão, triagem e inteligência operacional assistida da Lima Virtual.">
+<title>SWIRI 3.11 — Lima Virtual Tecnologia</title>
+<style>
+:root{color-scheme:dark;--bg:#071a2d;--panel:#102a43;--cyan:#48d9d2;--gold:#e7bf70;--text:#f5f8fc;--muted:#b9cbd9;--line:#ffffff20}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,Segoe UI,Arial,sans-serif}.wrap{width:min(960px,calc(100% - 32px));margin:auto}header{padding:22px 0;border-bottom:1px solid var(--line)}a{color:#79e3dc;text-decoration:none;font-weight:750}a:hover{text-decoration:underline}.hero{padding:62px 0 38px}.kicker{color:#7ee3dc;font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}h1{font-size:clamp(40px,7vw,64px);line-height:1.05;letter-spacing:-.05em;margin:14px 0}h2{font-size:25px;margin:0 0 10px}p{color:var(--muted);margin:8px 0 16px}.status{display:inline-block;border:1px solid #e7bf7066;background:#e7bf7012;color:#f4d99e;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:850}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:25px 0}.card{padding:22px;border:1px solid var(--line);background:linear-gradient(155deg,#142f4b,#0c2036);border-radius:17px}.card p{margin-bottom:0}.actions{display:flex;gap:14px;flex-wrap:wrap;margin:25px 0}.btn{display:inline-block;padding:12px 17px;border-radius:12px;background:linear-gradient(135deg,#f0d18d,#d6a64e);color:#172a3b}.btn.secondary{border:1px solid #ffffff40;background:transparent;color:#f5f8fc}.notice{font-size:13px;border-left:3px solid var(--gold);padding:10px 15px;background:#ffffff08}footer{border-top:1px solid var(--line);margin-top:55px;padding:25px 0;color:#aebfcd;font-size:13px}@media(max-width:650px){.grid{grid-template-columns:1fr}.hero{padding-top:42px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="./">← Lima Virtual Tecnologia</a></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="kicker">Software · Cibersegurança · Inteligência operacional</div>
+<h1>SWIRI 3.11</h1>
+<p>Plataforma de gestão, triagem e inteligência operacional assistida para organizar evidências, analisar telemetria e apoiar decisões de segurança em ambientes segmentados por workspace.</p>
+<span class="status">Entrega funcional 3.11 aprovada no escopo documentado</span>
+<div class="actions"><a class="btn" href="https://github.com/onsitelimavirtual/swiri" target="_blank" rel="noopener noreferrer">Repositório oficial do SWIRI ↗</a><a class="btn secondary" href="https://github.com/onsitelimavirtual/swiri/blob/portfoliolimavirtual/docs/ENTREGA_SWIRI_3.11_CONSOLIDACAO.md" target="_blank" rel="noopener noreferrer">Termo de entrega 3.11 ↗</a></div>
+</section>
+<section>
+<h2>Escopo funcional</h2>
+<div class="grid">
+<article class="card"><h2>Gestão e telemetria</h2><p>Autenticação, autorização por workspace, cadastro de ativos e integrações, ingestão autenticada de telemetria.</p></article>
+<article class="card"><h2>Análise e evidências</h2><p>Regras determinísticas, detecções, evidências, investigação e correlação exploratória baseada nos dados disponíveis.</p></article>
+<article class="card"><h2>Inteligência local e UEBA 2.0</h2><p>Análise comportamental com critérios explícitos de maturidade da baseline. O score representa desvio de frequência, não probabilidade calibrada de ameaça.</p></article>
+<article class="card"><h2>Assistência operacional</h2><p>Assistente somente leitura e playbooks assistidos, com aprovação humana. A aprovação registra a decisão e não executa comandos externos.</p></article>
+</div>
+</section>
+<section>
+<h2>Limites e transparência</h2>
+<p class="notice">O SWIRI não é apresentado como EDR, SIEM universal, SOAR autônomo, MDR ou SOC gerenciado. O Collector é um adaptador/piloto de referência, não um agente universal. Não há promessa de prevenção garantida, resposta automática, cobertura universal, certificação independente ou disponibilidade/SLA sem evidência e contrato próprios.</p>
+<p>A aprovação formal refere-se à entrega funcional 3.11 dentro do escopo descrito. Pentest independente, teste real de restauração com RPO/RTO medidos e revisão de MFA/proteção contra senhas vazadas no Supabase compartilhado permanecem controles externos sem conclusão independente documentada. A revisão jurídica e operacional de LGPD, retenção, suboperadores, contrato, suporte e SLA também deve ser concluída conforme o modelo de oferta.</p>
+<p>O SWIRI é um produto independente. Não se confunde com a SWIRI Academy, que é uma formação educacional separada e permanece em implantação.</p>
+</section>
+<section>
+<h2>Documentação e contato</h2>
+<p><a href="https://github.com/onsitelimavirtual/swiri/blob/portfoliolimavirtual/docs/ADENDO_DOCUMENTAL_SWIRI_3.11_ACEITE_FINAL.md" target="_blank" rel="noopener noreferrer">Adendo documental e aceite final ↗</a></p>
+<p><a href="https://github.com/onsitelimavirtual/swiri/blob/portfoliolimavirtual/docs/RELATORIO_TECNICO_SWIRI_3.11.md" target="_blank" rel="noopener noreferrer">Relatório técnico 3.11 ↗</a></p>
+<p>Para informações comerciais, licenciamento e demonstração: <a href="mailto:onsite.limavirtual@gmail.com?subject=SWIRI%203.11%20-%20Informacoes">onsite.limavirtual@gmail.com</a>.</p>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Lima Virtual — Tecnologia e Educação. <a href="./">Voltar ao portal</a></div></footer>
+</body></html>
