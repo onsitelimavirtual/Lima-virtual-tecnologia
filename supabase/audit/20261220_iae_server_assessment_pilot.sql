@@ -108,6 +108,10 @@ begin
   if p_module_index <> 0 then raise exception 'Modulo fora do piloto'; end if;
   if p_answers is null or jsonb_typeof(p_answers) <> 'object' then raise exception 'Respostas invalidas'; end if;
 
+  -- Serializa tentativas por usuário/módulo para impedir que submissões concorrentes
+  -- ultrapassem o limite de cinco tentativas em quinze minutos.
+  perform pg_advisory_xact_lock(hashtextextended(v_user::text || ':' || p_module_index::text, 0));
+
   if exists (
     select 1 from public.iae_assessment_attempts a
     where a.user_id=v_user and a.module_index=p_module_index
