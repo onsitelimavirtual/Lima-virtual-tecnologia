@@ -1,0 +1,36 @@
+name: P0 static integrity checks
+on:
+  push:
+    branches:
+      - audit/p0-reconciled-v2-2026-12-20
+    paths:
+      - 'network/**'
+      - 'supabase/audit/**'
+      - 'scripts/p0-static-validation.mjs'
+      - '.github/workflows/p0-static-validation.yml'
+  pull_request:
+    branches:
+      - portfoliolimavirtual
+    paths:
+      - 'network/**'
+      - 'supabase/audit/**'
+      - 'scripts/p0-static-validation.mjs'
+      - '.github/workflows/p0-static-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4.4.0
+        with:
+          persist-credentials: false
+      - name: Configure Node
+        uses: actions/setup-node@v4.4.0
+        with:
+          node-version: 24
+      - name: Validate Network and IAE pilot invariants
+        run: node scripts/p0-static-validation.mjs
