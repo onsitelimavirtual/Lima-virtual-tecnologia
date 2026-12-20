@@ -94,3 +94,25 @@ O ciclo só pode ser considerado aprovado quando houver:
 3. comparação do estado antes/depois;
 4. evidência de regressão dos fluxos essenciais;
 5. revisão do diff e PR para aprovação explícita.
+
+
+## Execução na branch de auditoria — 2026-12-20
+
+### Correção aplicada: autenticação administrativa da Network
+- Arquivo: `network/index.html`.
+- A interface deixou de consultar diretamente `lvc_admins` para descobrir se o usuário é administrador.
+- A verificação visual agora utiliza a RPC existente `lvc_is_admin`, alinhando a interface ao mecanismo de autorização já usado pela plataforma.
+- O listener de autenticação agora limpa o estado visual e oculta as áreas privadas quando recebe `SIGNED_OUT`; em sessão autenticada, inicializa novamente a área.
+- A alteração não cria privilégios, não altera RLS e não modifica o banco de dados.
+
+### Verificações executadas
+- [x] Arquivo relido após o commit.
+- [x] Confirmação de que a consulta direta à tabela `lvc_admins` foi removida da página.
+- [x] Confirmação de chamada à RPC `lvc_is_admin`.
+- [x] Confirmação de limpeza visual no evento `SIGNED_OUT`.
+- [x] Verificação sintática do JavaScript inline: aprovada.
+- [ ] Teste funcional com conta comum, conta administradora e sessão expirada no navegador.
+- [ ] Teste RLS independente das operações administrativas e financeiras.
+- [ ] Homologação de login Google e logout em produção.
+
+**Limite da validação:** os testes acima são estáticos/sintáticos. Ainda não representam teste E2E no navegador nem homologação de produção. As mutações administrativas de parceiros e comissões permanecem protegidas pelas políticas existentes; sua migração para RPCs dedicadas depende de validar os contratos SQL e os fluxos completos antes de alterar.
