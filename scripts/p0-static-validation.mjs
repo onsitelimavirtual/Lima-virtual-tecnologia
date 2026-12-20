@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 const network = readFileSync('network/index.html', 'utf8');
 const sql = readFileSync('supabase/audit/20261220_iae_server_assessment_pilot.sql', 'utf8');
 
-const inlineScripts = [...network.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].map(match => match[1]);
+const inlineScripts = [...network.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]);
 assert.ok(inlineScripts.length > 0, 'Network precisa conter script de aplicação.');
 for (const [index, source] of inlineScripts.entries()) {
   assert.doesNotThrow(() => new Function(source), `Network: sintaxe inválida no script inline #${index}.`);
