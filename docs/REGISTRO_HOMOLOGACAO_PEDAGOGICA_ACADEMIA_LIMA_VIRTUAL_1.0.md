@@ -52,3 +52,15 @@ As páginas públicas passam a indicar “Currículo aprovado com ressalvas”. 
 ## Histórico de versão
 
 - 1.0 — 15/12/2026: registro inicial da aprovação pedagógica documental com ressalvas.
+
+
+## Atualização de decisão pedagógica — 19/12/2026
+
+Após revisão pedagógica final e confirmação expressa do responsável pelo projeto, ficam confirmados:
+- IA Aplicada aos Negócios: **40 horas aprovadas**; distribuição modular considerada compatível com a carga horária.
+- Desenvolvimento Web com IA: **100 horas aprovadas**; distribuição modular considerada compatível com a carga horária.
+- SWIRI Academy — Fundamentos de Inteligência Operacional em Cibersegurança: **20 horas aprovadas**; distribuição modular considerada compatível com a carga horária.
+
+A revisão pedagógica e a compatibilidade entre módulos, atividades e cargas horárias ficam **APROVADAS** para o escopo curricular apresentado. Esta atualização supera a ressalva anterior relativa à definição da carga horária de IA Aplicada aos Negócios.
+
+A aprovação pedagógica não equivale à homologação técnica/comercial da plataforma. Autenticação, matrícula, pagamento, webhook, progresso, emissão de certificados, segurança, privacidade, suporte e publicação continuam sujeitos a seus próprios testes e evidências. A prévia SWIRI permanece material demonstrativo e não deve ser confundida com ambiente autenticado de matrícula/certificação.
