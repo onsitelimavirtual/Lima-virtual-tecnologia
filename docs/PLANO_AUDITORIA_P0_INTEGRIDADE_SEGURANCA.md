@@ -141,3 +141,13 @@ Consulta realizada diretamente no projeto compartilhado `piagfpnjiwpngbikkkfp`, 
 
 ### Decisão
 Nenhum GRANT, REVOKE, política RLS, configuração de Auth ou função de produção foi alterado. Próxima correção de banco deverá ser feita como migração versionada em ambiente isolado, com testes de usuário comum, parceiro aprovado, administrador e usuário anônimo, antes de qualquer merge.
+
+
+### Análise individual das 5 funções SECURITY DEFINER executáveis por anon
+- `get_connectivity_observatory_geo_aggregates()`: retorna agregados geográficos arredondados e exige pelo menos 5 contribuidores distintos por grupo. A exposição parece desenhada para estatística pública; confirmar risco de reidentificação por combinações e frequência.
+- `get_connectivity_observatory_public_summary()`: retorna resumo agregado por dia/UF/rede/tipo e exige pelo menos 5 contribuidores distintos. Acesso público parece intencional, sujeito a revisão de privacidade.
+- `lvc_verify_certificate(text)`: retorna dados de validação de certificado a partir do código. A verificação pública é funcionalidade esperada; avaliar rate limiting, entropia do código, enumeração e dados pessoais expostos.
+- `verify_course_certificate(text)`: retorna dados do certificado IA Estendida se o código existir e não estiver revogado. Mesmo conjunto de testes de enumeração, privacidade e limitação de tentativas.
+- `noc_valuation_live_metrics()`: apesar de constar como executável por anon no ACL, a própria função exige identidade específica, e-mail correspondente e provedor Google; portanto a chamada anônima deve falhar pela validação interna. A função expõe métricas comerciais sensíveis apenas após essa checagem; revisar a necessidade de manter privilégio anon, mas não há evidência de acesso anônimo efetivo.
+
+**Conclusão revisada:** os 5 avisos do linter não devem ser tratados como 5 vazamentos confirmados. Dois são agregações com limiar mínimo, dois são verificadores públicos por código e um possui bloqueio interno explícito. Permanecem testes necessários de privacidade, rate limiting, tentativa de enumeração e comportamento real via API. Não foi executada chamada RPC anônima nem alterada ACL.
