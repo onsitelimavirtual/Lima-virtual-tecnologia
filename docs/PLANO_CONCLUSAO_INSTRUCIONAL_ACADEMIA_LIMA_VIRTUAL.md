@@ -32,3 +32,13 @@ Este plano complementa o Registro de Homologação Pedagógica 1.0.
 
 ## Gates independentes
 A homologação pedagógica não substitui testes de autenticação, autorização, pagamento, webhook, matrícula, progresso, certificado, segurança, privacidade, suporte e termos comerciais. Não liberar oferta irrestrita até esses gates serem aprovados.
+
+
+## Encerramento da revisão curricular — 19/12/2026
+
+**Decisão: APROVADO.** O responsável pelo projeto confirmou a revisão pedagógica, as cargas horárias e a compatibilidade dos módulos com o tempo previsto:
+- IA Aplicada aos Negócios — 40h.
+- Desenvolvimento Web com IA — 100h.
+- SWIRI Academy — 20h.
+
+Os gates curriculares de coerência e distribuição de carga horária estão encerrados para a versão analisada. Esta decisão não atesta testes de produção, funcionamento de pagamentos, autenticação, matrícula, progresso, certificados ou demais gates técnicos e comerciais.
