@@ -115,11 +115,15 @@ begin
     group by a.user_id having count(*) >= 5
   ) then raise exception 'Limite temporario de tentativas. Aguarde alguns minutos.'; end if;
 
-  select max(q.version), count(*) into v_expected, v_count
+  select max(q.version) into v_expected
   from public.iae_assessment_questions q
   where q.module_index=p_module_index and q.active=true;
   if v_expected is null or v_expected <> p_version then raise exception 'Versao da avaliacao desatualizada'; end if;
 
+  select count(*) into v_count
+  from public.iae_assessment_questions q
+  where q.module_index=p_module_index and q.version=p_version and q.active=true;
+  if v_count < 1 then raise exception 'Avaliacao indisponivel'; end if;
   if jsonb_object_length(p_answers) <> v_count then raise exception 'Quantidade de respostas invalida'; end if;
 
   for v_q in
