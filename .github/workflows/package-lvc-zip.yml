@@ -10,14 +10,16 @@ permissions:
 jobs:
   package:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with:
           ref: portfoliolimavirtual
+          persist-credentials: false
       - name: Create complete ZIP from committed source
         run: git archive --format=zip --output=/tmp/Lima_Virtual_Cursos_Completo.zip HEAD
       - name: Upload ZIP
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: Lima-Virtual-Cursos-Completo
           path: /tmp/Lima_Virtual_Cursos_Completo.zip
