@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10283f">
 <title>Programação Assistida por IA | Formação Profissional · Lima Virtual</title>
@@ -404,7 +404,7 @@ load();document.getElementById("welcome").textContent=state.name?("Olá, "+state
 </script>
 
 <div id="lvcSyncStatus" aria-live="polite" style="position:fixed;bottom:14px;left:14px;z-index:5000;max-width:min(92vw,430px);padding:9px 13px;border-radius:12px;background:#102b45;color:#eaf4fb;font:12px/1.45 system-ui;box-shadow:0 8px 24px #0002;display:none"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
 <script src="../lvc-config.js"></script>
 <script src="../lvc-platform.js"></script>
 <script src="../lvc-programacao-official.js?v=1.0.0"></script>
@@ -416,7 +416,7 @@ load();document.getElementById("welcome").textContent=state.name?("Olá, "+state
  const originalPersist=persist;persist=function(){const ok=originalPersist();if(ok){try{localStorage.setItem('lvc-sync-local-ts:'+COURSE,String(Date.now()));clearTimeout(syncTimer);syncTimer=setTimeout(()=>LVCPlatform.saveProgress(COURSE,state,pct()).then(()=>status('Progresso sincronizado com sua conta.')).catch(e=>status('Salvo neste dispositivo; sincronização pendente: '+(e.message||'matrícula ativa necessária'))),1100);}catch(e){status('Progresso salvo localmente.');}}return ok;};
  const signOutBtn=document.getElementById('courseSignOut'),welcome=document.getElementById('welcome');
   function reflectSession(user){signOutBtn.hidden=!user;if(!user&&welcome)welcome.textContent='Área do estudante';}
-  signOutBtn.addEventListener('click',async()=>{signOutBtn.disabled=true;try{const {error}=await LVCPlatform.getClient().auth.signOut();if(error)throw error;reflectSession(null);status('Você saiu da sua conta. O progresso já sincronizado permanece salvo; alterações não sincronizadas ficam neste dispositivo.',true);}catch(e){status('Não foi possível sair: '+(e.message||'tente novamente.'),true);}finally{signOutBtn.disabled=false;}});
+  signOutBtn.addEventListener('click',async()=>{signOutBtn.disabled=true;try{const {error}=await LVCPlatform.getClient().auth.signOut({scope:'global'});if(error)throw error;reflectSession(null);location.reload();}catch(e){status('Não foi possível sair: '+(e.message||'tente novamente.'),true);signOutBtn.disabled=false;}});
   LVCPlatform.getClient().auth.onAuthStateChange((_event,session)=>reflectSession(session?.user||null));
   async function init(){try{const guard=await LVCPlatform.showCourseGuard(COURSE);if(guard?.enforced&&guard.allowed===false){status('Acesso não liberado. Entre no portal, conclua a inscrição e aguarde a confirmação do pagamento ou da matrícula.',true);return;}const user=await LVCPlatform.getUser();reflectSession(user);if(!user){status('Você está estudando sem sessão autenticada. O progresso permanece local até entrar no portal.',true);return;}const enrollment=await LVCPlatform.getEnrollment(COURSE);if(!enrollment||!['active','completed'].includes(enrollment.status)){status('Conta conectada, mas sua matrícula ainda não está ativa. O acesso ao conteúdo permanece bloqueado até a confirmação.',true);return;}const remote=await LVCPlatform.loadProgress(COURSE),localTs=Number(localStorage.getItem('lvc-sync-local-ts:'+COURSE)||0);if(remote&&(!localTs||Date.parse(remote.updated_at)>=localTs)){state={...state,...(remote.state||{})};localStorage.setItem(KEY,JSON.stringify(state));load();renderModuleCards('homeModules');renderModules();renderLab();renderQuiz();loadProject();updateStats();status('Progresso recuperado da sua conta.');}else{await LVCPlatform.saveProgress(COURSE,state,pct());localStorage.setItem('lvc-sync-local-ts:'+COURSE,String(Date.now()));status('Progresso local sincronizado com sua conta.');}}catch(e){status('Modo de continuidade: progresso local preservado. Sincronização: '+(e.message||'indisponível'));}}
  // The existing preview remains intact. Official issuance is a separate reviewed request.

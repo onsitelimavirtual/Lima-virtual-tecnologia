@@ -99,7 +99,12 @@
     $('lvcFullName').hidden = !!currentUser;
     $('lvcUserCourses').textContent = '';
   }
-  async function refresh() {
+  let refreshPromise = null;
+  function refresh() {
+    if (!refreshPromise) refreshPromise = refreshInternal().finally(() => { refreshPromise = null; });
+    return refreshPromise;
+  }
+  async function refreshInternal() {
     try {
       const user = await LVCPlatform.getUser();
       renderUser(user);
@@ -116,8 +121,7 @@
       }
       try { if (await LVCPlatform.canAccess('inteligencia-artificial-estendida')) $('lvcUserCourses').textContent += ' · Inteligência Artificial Estendida — acesso ativo'; } catch (_) {}
       try {
-        const { data: admin, error: adminError } = await c.rpc('lvc_is_admin');
-        if (adminError) throw adminError;
+        const admin = await LVCPlatform.isAdmin();
         $('lvcAdminLink').hidden = admin !== true;
         setAdminNavigation(admin === true);
         if (admin === true) {
@@ -236,11 +240,18 @@
   });
 
   $('lvcSignOut').addEventListener('click', async () => {
+    let signOutError = null;
     try {
-      const { error } = await LVCPlatform.getClient().auth.signOut();
+      const { error } = await LVCPlatform.getClient().auth.signOut({ scope: 'global' });
       if (error) throw error;
-      renderUser(null); msg('Você saiu da conta.');
-    } catch (e) { msg(friendly(e)); }
+    } catch (e) { signOutError = e; }
+    sessionStorage.removeItem('lvc.pendingCourse');
+    $('lvcFullName').value = '';
+    $('lvcEmail').value = '';
+    $('lvcPassword').value = '';
+    $('lvcAdminLink').hidden = true;
+    renderUser(null);
+    msg(signOutError ? 'Você saiu neste navegador, mas a revogação no servidor falhou: ' + friendly(signOutError) : 'Você saiu da conta.');
   });
 
   const form = $('enrollForm');
